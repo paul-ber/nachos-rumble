@@ -12,7 +12,7 @@
 
 ## Implementation and evidence
 
-Each row describes the linked branch. None of these drafts has been merged. The core work can be tested independently with .NET while BOOT1 and BOOT2 are pending.
+Each row describes the linked branch. Codex reviews and merges its own PRs. The core work can be tested independently with .NET while BOOT1 and BOOT2 are pending.
 
 | Check | State | Evidence |
 | --- | --- | --- |
@@ -29,11 +29,12 @@ Each row describes the linked branch. None of these drafts has been merged. The 
 
 ## Needs Paul
 
-1. Use the [Mac bootstrap instructions](../README.md) on the editor branch. Verify the generated scene, stable GUIDs, compiled project, EditMode and PlayMode results and MCP console, Play mode and screenshot.
+1. Start a Mac-local agent with [the preview handoff](https://github.com/paul-ber/nachos-rumble/blob/feat/mac-playtest/docs/mac-agent.md). It can install Unity and run local checks. Handle any macOS approval dialogs, Unity sign-in and Personal activation. The local run works independently of GitHub Actions secrets.
 2. After activating Unity Personal, follow [GameCI activation](https://game.ci/docs/github/activation/) to configure `UNITY_LICENSE`, `UNITY_EMAIL` and `UNITY_PASSWORD` privately in [GitHub Actions secrets](https://github.com/paul-ber/nachos-rumble/settings/secrets/actions). Never share values or license files in chat, commits or logs.
-3. Review and merge PRs individually when ready. The clock PR is stacked on CORE1. Retarget it to develop after CORE1 merges.
 
 ## Next verification
+
+Use [the Mac test branch](https://github.com/paul-ber/nachos-rumble/tree/feat/mac-playtest) for integrated testing only. [Movement](https://github.com/paul-ber/nachos-rumble/pull/6) and [Plaza Sprint](https://github.com/paul-ber/nachos-rumble/pull/7) have [hosted simulation evidence](https://github.com/paul-ber/nachos-rumble/actions/runs/49012747153). Test the actual Unity player and recover the editor-generated files on the corresponding feature branches. Codex should retarget each stacked PR to develop after its prerequisite lands and verify the resulting diff before merging.
 
 Repeat the hosted checks once the generated files and credentials are available. Verify both job names and enforce the [full ruleset](../.github/rulesets/branch-rulesets.json) only after the checks can run. Confirm the three develop artifacts. Keep new gameplay work in review until the prerequisites pass.
 

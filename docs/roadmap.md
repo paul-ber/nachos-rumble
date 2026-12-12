@@ -14,7 +14,7 @@
 
 **First work after approval** · Finish M0 first. Then separate the simulation assemblies and validate the 14 source models in independent PRs. Test the multiplayer adapter and avatar before spending time on content variants. If a service cannot guarantee €0, keep LAN tests running and record internet join as blocked. Do not claim the friends milestone from LAN results.
 
-**Working agreement** · One isolated branch per task. Map each acceptance criterion to a check before implementing. Submit a squash PR to develop with the task and design attached. Paul reviews and merges. Findings from friends go back into the vision. No gameplay implementation before Gate 2.
+**Working agreement** · One isolated branch per task. Map each acceptance criterion to a check before implementing. Submit a squash PR to develop with the task and design attached. Codex reviews the diff and evidence, then squash-merges its own PRs when ready. Paul decides game direction and publishes releases. Findings from friends go back into the vision.
 
 ## Frame budget
 

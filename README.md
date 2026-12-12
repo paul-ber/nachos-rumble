@@ -14,7 +14,7 @@ Paul has chosen to leave the repository without a `LICENSE` file for now. Origin
 
 ## Quickstart (macOS Apple Silicon)
 
-While [the bootstrap PR](https://github.com/paul-ber/nachos-rumble/pull/5) is open, use its `feat/editor-bootstrap` branch for the first editor run. From the repo root, run `./scripts/setup-mac.sh`. Open Unity Hub, sign in, activate Personal and close the project before running `./scripts/verify-bootstrap`. Keep account details and local logs private. See [status](docs/STATUS.md) for verification requirements.
+The [Mac playtest branch](https://github.com/paul-ber/nachos-rumble/tree/feat/mac-playtest) combines the course and the editor bootstrap for testing. Give the [Mac agent handoff](https://github.com/paul-ber/nachos-rumble/blob/feat/mac-playtest/docs/mac-agent.md) to a local Codex session. It can run `./scripts/setup-mac.sh` to install the tools. Sign in to Unity Hub and activate Personal when prompted. With the project closed, run `./scripts/mac-playtest` on that branch. Use `--report` only if you authorize a public commit status.
 
 ## Opening Unsigned Builds (Friends / Playtesters)
 

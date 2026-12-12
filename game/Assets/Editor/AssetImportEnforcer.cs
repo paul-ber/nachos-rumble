@@ -20,6 +20,9 @@ namespace NachosRumble.Editor
             {
                 pluginImporter.SetCompatibleWithAnyPlatform(false);
                 pluginImporter.SetCompatibleWithEditor(false);
+                pluginImporter.SetCompatibleWithPlatform(BuildTarget.StandaloneWindows64, false);
+                pluginImporter.SetCompatibleWithPlatform(BuildTarget.StandaloneLinux64, false);
+                pluginImporter.SetCompatibleWithPlatform(BuildTarget.StandaloneOSX, false);
                 string[] labels = AssetDatabase.GetLabels(pluginImporter);
                 if (!labels.Contains("RoslynAnalyzer"))
                 {

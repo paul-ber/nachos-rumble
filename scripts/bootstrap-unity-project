@@ -9,13 +9,13 @@ logs="$REPO_ROOT/artifacts/logs"
 mkdir -p "$logs"
 
 # Clones without LFS filters may still contain pointers in the working tree.
-if git lfs ls-files | grep ' - game/Assets/' >/dev/null; then
+if git lfs ls-files | grep ' - ' >/dev/null; then
   gh auth status --hostname github.com >/dev/null 2>&1
   if [[ "$(gh api user --jq .login)" != "paul-ber" ]]; then
     echo 'FAIL: select paul-ber before materializing Git LFS assets.' >&2
     exit 1
   fi
-  git lfs pull --include="game/Assets/**"
+  git lfs pull
 fi
 git lfs fsck
 for pass in 1 2; do

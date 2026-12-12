@@ -1,0 +1,231 @@
+# Asset Provenance, License, and Redistribution Manifest
+#
+# EVERY binary asset committed under game/Assets/ or assets-src/ MUST have an entry here.
+# Enforced deterministically by scripts/asset-hygiene (pre-commit hook + fast-tier CI).
+#
+# Required fields per asset entry:
+#   path: repository-relative path (e.g. game/Assets/Art/Props/Taco/taco.glb)
+#   source: URL or origin description (e.g. "Generated locally", "https://polyhaven.com/...")
+#   tool_or_model: tool/model & exact version used (e.g. "Blender 5.2 LTS", "Kokoro-82M v1.0", "CC0 library")
+#   license: exact SPDX or license name (e.g. "CC0-1.0", "Original-Author", "Apache-2.0", "MIT")
+#   commercial_use: true | false (must be true)
+#   eu_valid: true | false (must be true — no EU-excluded models)
+#   output_owner: who owns the output (e.g. "Project Author", "Public Domain")
+#   attribution: "None" or exact required credit line
+#   redistributable_public_repo: true | false (must be true for any committed file)
+#   prompt: exact generation prompt or "N/A"
+#   date: YYYY-MM-DD
+#   approved_by: "Paul" (required for imported third-party/old-project assets)
+
+schema_version: 1
+assets:
+  - path: game/Assets/Art/Characters/Original/Player.fbx
+    source: "paul-ber/projetS2 @ 1deba2fe31d279b771796d872cf95c039dd6b304 / nachos_rumble/Assets/OtherAssets/Player.fbx"
+    source_sha256: "cdd16d04b8a86b4f790077ee8a0d29496a02f960116b7322bea6edc83fbd7cf7"
+    sha256: "cdd16d04b8a86b4f790077ee8a0d29496a02f960116b7322bea6edc83fbd7cf7"
+    tool_or_model: "Blender (author reported), FBX export via Blender 3.0.0"
+    modification: "None"
+    license: "Original-Author"
+    commercial_use: true
+    eu_valid: true
+    output_owner: "Paul"
+    attribution: "None"
+    redistributable_public_repo: true
+    prompt: "N/A"
+    date: "2026-12-12"
+    approved_by: "Paul"
+  - path: game/Assets/Art/Characters/Original/Sombrero.fbx
+    source: "paul-ber/projetS2 @ 1deba2fe31d279b771796d872cf95c039dd6b304 / nachos_rumble/Assets/OtherAssets/Hat + Mustache/Sombrero.fbx"
+    source_sha256: "33b051c907e9a1e5a9c8d4ab87d75cd77a819ef5250506336b5d257e617ff2f3"
+    sha256: "605b8bda03dc42ca22d595cd0c3ff579b3a86ebb08b70c07ae40417c31d6b47d"
+    tool_or_model: "Blender (author reported), FBX export via Maya 2019 (201902)"
+    modification: "Local paths removed from four FBX header properties"
+    license: "Original-Author"
+    commercial_use: true
+    eu_valid: true
+    output_owner: "Paul"
+    attribution: "None"
+    redistributable_public_repo: true
+    prompt: "N/A"
+    date: "2026-12-12"
+    approved_by: "Paul"
+  - path: game/Assets/Art/Characters/Original/Mustache.fbx
+    source: "paul-ber/projetS2 @ 1deba2fe31d279b771796d872cf95c039dd6b304 / nachos_rumble/Assets/OtherAssets/Hat + Mustache/Mustache.fbx"
+    source_sha256: "b4ae8135dc3196ccc36cc95352955a54011d57d1247b4d2327106a27144bc48c"
+    sha256: "6300cd588a38828e6b78cfc57da6bb64d7e50214b84447ed947b224babc3f0f0"
+    tool_or_model: "Blender (author reported), FBX export via Maya 2019 (201902)"
+    modification: "Local paths removed from four FBX header properties"
+    license: "Original-Author"
+    commercial_use: true
+    eu_valid: true
+    output_owner: "Paul"
+    attribution: "None"
+    redistributable_public_repo: true
+    prompt: "N/A"
+    date: "2026-12-12"
+    approved_by: "Paul"
+  - path: "game/Assets/Art/Items/Original/AK-47.fbx"
+    source: "paul-ber/projetS2 @ 1deba2fe31d279b771796d872cf95c039dd6b304 / nachos_rumble/Assets/OtherAssets/3D Guns/Meshes/Guns/AK-47.FBX"
+    source_sha256: "b04301fe85be19a94fc270115b75434ff2450973fee2e2ed5894833918d47447"
+    sha256: "568dabdafc172ae5788a382e76d86cc1d2cb08a086d99e33a53dc845ed8de2a1"
+    tool_or_model: "Blender (author reported), FBX export metadata 3ds Max 2017"
+    modification: "Removed absolute paths. External palette excluded."
+    license: "Original-Author"
+    commercial_use: true
+    eu_valid: true
+    output_owner: "Paul"
+    attribution: "None"
+    redistributable_public_repo: true
+    prompt: "N/A"
+    date: "2026-12-12"
+    approved_by: "Paul"
+  - path: "game/Assets/Art/Items/Original/Desert Eagle.fbx"
+    source: "paul-ber/projetS2 @ 1deba2fe31d279b771796d872cf95c039dd6b304 / nachos_rumble/Assets/OtherAssets/3D Guns/Meshes/Guns/Desert Eagle.FBX"
+    source_sha256: "0d2d9b965a41293e0a639ce8d77fd8e199bfecab5f74988d02dd1f5509008053"
+    sha256: "dd2b7f67c01ab5fa15edb5b563dc18c1b398f8ebab931d00eba4cfbda754ebef"
+    tool_or_model: "Blender (author reported), FBX export metadata 3ds Max 2017"
+    modification: "Removed absolute paths. External palette excluded."
+    license: "Original-Author"
+    commercial_use: true
+    eu_valid: true
+    output_owner: "Paul"
+    attribution: "None"
+    redistributable_public_repo: true
+    prompt: "N/A"
+    date: "2026-12-12"
+    approved_by: "Paul"
+  - path: "game/Assets/Art/Items/Original/Double Barrel.fbx"
+    source: "paul-ber/projetS2 @ 1deba2fe31d279b771796d872cf95c039dd6b304 / nachos_rumble/Assets/OtherAssets/3D Guns/Meshes/Guns/Double Barrel.FBX"
+    source_sha256: "a836f80080595da9e8ee571dd442eb6a61362e75c33cdffd2f7e7c6e7b3d6a4f"
+    sha256: "b1a7c458bb6ceb605a2d3c1b65423816a8f948614a26ca350ef048e703f39b0a"
+    tool_or_model: "Blender (author reported), FBX export metadata 3ds Max 2017"
+    modification: "Removed absolute paths. External palette excluded."
+    license: "Original-Author"
+    commercial_use: true
+    eu_valid: true
+    output_owner: "Paul"
+    attribution: "None"
+    redistributable_public_repo: true
+    prompt: "N/A"
+    date: "2026-12-12"
+    approved_by: "Paul"
+  - path: "game/Assets/Art/Items/Original/Dragunov.fbx"
+    source: "paul-ber/projetS2 @ 1deba2fe31d279b771796d872cf95c039dd6b304 / nachos_rumble/Assets/OtherAssets/3D Guns/Meshes/Guns/Dragunov.FBX"
+    source_sha256: "3b81fa2e7d1c34c5bf0644e861a6d0ef4bfc7900005e6a2491c1c2d84719dda0"
+    sha256: "6e4f20d77520fe3a6e236e796651a27df8f9ed2070e5fb4059619858761f3178"
+    tool_or_model: "Blender (author reported), FBX export metadata 3ds Max 2017"
+    modification: "Removed absolute paths. External palette excluded."
+    license: "Original-Author"
+    commercial_use: true
+    eu_valid: true
+    output_owner: "Paul"
+    attribution: "None"
+    redistributable_public_repo: true
+    prompt: "N/A"
+    date: "2026-12-12"
+    approved_by: "Paul"
+  - path: "game/Assets/Art/Items/Original/M16.fbx"
+    source: "paul-ber/projetS2 @ 1deba2fe31d279b771796d872cf95c039dd6b304 / nachos_rumble/Assets/OtherAssets/3D Guns/Meshes/Guns/M16.FBX"
+    source_sha256: "8e6cc07d439e76983f07e87c847574dfc8b27e11cb86bfd3a5979f51a99f315f"
+    sha256: "8083e4985929f0500c1717c19adbb9cccd5b3491340b7b8ef354d55d16096ee6"
+    tool_or_model: "Blender (author reported), FBX export metadata 3ds Max 2017"
+    modification: "Removed absolute paths. External palette excluded."
+    license: "Original-Author"
+    commercial_use: true
+    eu_valid: true
+    output_owner: "Paul"
+    attribution: "None"
+    redistributable_public_repo: true
+    prompt: "N/A"
+    date: "2026-12-12"
+    approved_by: "Paul"
+  - path: "game/Assets/Art/Items/Original/M79.fbx"
+    source: "paul-ber/projetS2 @ 1deba2fe31d279b771796d872cf95c039dd6b304 / nachos_rumble/Assets/OtherAssets/3D Guns/Meshes/Guns/M79.FBX"
+    source_sha256: "9fc8be74b13c1f38d6bad7d960c856796673d4571e2bd2103beb6f79d38b1df7"
+    sha256: "1ff7ee8f82fe12776a714d48ffc2a81d8316a7595482180d0a1a36b321b47f0f"
+    tool_or_model: "Blender (author reported), FBX export metadata 3ds Max 2017"
+    modification: "Removed absolute paths. External palette excluded."
+    license: "Original-Author"
+    commercial_use: true
+    eu_valid: true
+    output_owner: "Paul"
+    attribution: "None"
+    redistributable_public_repo: true
+    prompt: "N/A"
+    date: "2026-12-12"
+    approved_by: "Paul"
+  - path: "game/Assets/Art/Items/Original/Minigun.fbx"
+    source: "paul-ber/projetS2 @ 1deba2fe31d279b771796d872cf95c039dd6b304 / nachos_rumble/Assets/OtherAssets/3D Guns/Meshes/Guns/Minigun.FBX"
+    source_sha256: "72c83df96f363efd6884e489a6d0cfbd193ed72a6582dc9d75b88dc03d355bb9"
+    sha256: "7ac1def7ecab2991327cd3932af80829608bf30c7bf32061c3e0f03d98ae108f"
+    tool_or_model: "Blender (author reported), FBX export metadata 3ds Max 2017"
+    modification: "Removed absolute paths. External palette excluded."
+    license: "Original-Author"
+    commercial_use: true
+    eu_valid: true
+    output_owner: "Paul"
+    attribution: "None"
+    redistributable_public_repo: true
+    prompt: "N/A"
+    date: "2026-12-12"
+    approved_by: "Paul"
+  - path: "game/Assets/Art/Items/Original/Revolver.fbx"
+    source: "paul-ber/projetS2 @ 1deba2fe31d279b771796d872cf95c039dd6b304 / nachos_rumble/Assets/OtherAssets/3D Guns/Meshes/Guns/Revolver.FBX"
+    source_sha256: "7208367b77393e387a9b9621bfd13819c6a7fe317b06a6664a66b952db14b5e5"
+    sha256: "f8debf99973d10e62b59236e66998a78ae861258c451334b5552106d18574ca7"
+    tool_or_model: "Blender (author reported), FBX export metadata 3ds Max 2017"
+    modification: "Removed absolute paths. External palette excluded."
+    license: "Original-Author"
+    commercial_use: true
+    eu_valid: true
+    output_owner: "Paul"
+    attribution: "None"
+    redistributable_public_repo: true
+    prompt: "N/A"
+    date: "2026-12-12"
+    approved_by: "Paul"
+  - path: "game/Assets/Art/Items/Original/Shotgun.fbx"
+    source: "paul-ber/projetS2 @ 1deba2fe31d279b771796d872cf95c039dd6b304 / nachos_rumble/Assets/OtherAssets/3D Guns/Meshes/Guns/Shotgun.FBX"
+    source_sha256: "61d4330aad9947f3cca84086bfddb7dc5595f7e3638a89ed4c66054abb825cce"
+    sha256: "c4416b975590189f7e3f38c262904db84d8536183004324f986bf755908fde08"
+    tool_or_model: "Blender (author reported), FBX export metadata 3ds Max 2017"
+    modification: "Removed absolute paths. External palette excluded."
+    license: "Original-Author"
+    commercial_use: true
+    eu_valid: true
+    output_owner: "Paul"
+    attribution: "None"
+    redistributable_public_repo: true
+    prompt: "N/A"
+    date: "2026-12-12"
+    approved_by: "Paul"
+  - path: "game/Assets/Art/Items/Original/Tech9.fbx"
+    source: "paul-ber/projetS2 @ 1deba2fe31d279b771796d872cf95c039dd6b304 / nachos_rumble/Assets/OtherAssets/3D Guns/Meshes/Guns/Tech9.FBX"
+    source_sha256: "5aba8731c703ee86bc1aa6947e35cbc6870fe1b4399c1b976200a1235e16246d"
+    sha256: "de93e65aae668c4bca4c7aba9169722537d80a35eb4197fe4a9fc1933288805a"
+    tool_or_model: "Blender (author reported), FBX export metadata 3ds Max 2017"
+    modification: "Removed absolute paths. External palette excluded."
+    license: "Original-Author"
+    commercial_use: true
+    eu_valid: true
+    output_owner: "Paul"
+    attribution: "None"
+    redistributable_public_repo: true
+    prompt: "N/A"
+    date: "2026-12-12"
+    approved_by: "Paul"
+  - path: "game/Assets/Art/Items/Original/Uzi.fbx"
+    source: "paul-ber/projetS2 @ 1deba2fe31d279b771796d872cf95c039dd6b304 / nachos_rumble/Assets/OtherAssets/3D Guns/Meshes/Guns/Uzi.FBX"
+    source_sha256: "6d18927ac9719a38773c6fcf738885ac37c13de4b8915fc98da0bfc842492ee5"
+    sha256: "8abcccd57d6834c18e4e836684c4c0ed673e93d9f288b970acd12b07b5735cb4"
+    tool_or_model: "Blender (author reported), FBX export metadata 3ds Max 2017"
+    modification: "Removed absolute paths. External palette excluded."
+    license: "Original-Author"
+    commercial_use: true
+    eu_valid: true
+    output_owner: "Paul"
+    attribution: "None"
+    redistributable_public_repo: true
+    prompt: "N/A"
+    date: "2026-12-12"
+    approved_by: "Paul"

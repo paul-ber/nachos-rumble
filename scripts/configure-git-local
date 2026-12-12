@@ -1,0 +1,42 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# Configure local-only git settings for paul-ber/nachos-rumble (NEVER global).
+
+REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+cd "$REPO_ROOT"
+
+APPROVED_EMAIL="95321894+paul-ber@users.noreply.github.com"
+
+git config --local user.name "Paul"
+git config --local user.email "$APPROVED_EMAIL"
+git config --local commit.gpgsign false
+git config --local tag.gpgsign false
+git config --local core.hooksPath .githooks
+git config --local credential.https://github.com.helper '!gh auth git-credential'
+
+# Configure UnityYAMLMerge driver locally when Unity is installed on macOS or Linux.
+yaml_merge=""
+for candidate in \
+  "/Applications/Unity/Hub/Editor/6000.7.0f1/Unity.app/Contents/Tools/UnityYAMLMerge" \
+  "/Applications/Unity/Hub/Editor/"*"/Unity.app/Contents/Tools/UnityYAMLMerge" \
+  "$HOME/Unity/Hub/Editor/"*"/Editor/Data/Tools/UnityYAMLMerge"; do
+  if [[ -x "$candidate" ]]; then
+    yaml_merge="$candidate"
+    break
+  fi
+done
+
+if [[ -n "$yaml_merge" ]]; then
+  git config --local merge.unityyamlmerge.name "Unity SmartMerge"
+  git config --local merge.unityyamlmerge.driver "\"$yaml_merge\" merge -p \"\$BASE\" \"\$REMOTE\" \"\$LOCAL\" \"\$MERGED\""
+  git config --local merge.unityyamlmerge.trustExitCode false
+  echo "Configured local UnityYAMLMerge: $yaml_merge"
+else
+  echo "INFO: UnityYAMLMerge binary not found locally yet; re-run scripts/configure-git-local after installing Unity 6.7 LTS."
+fi
+
+# Install filters only. The versioned pre-push hook chains to Git LFS.
+git lfs install --local --skip-repo
+
+echo "PASS: local git config set for Paul (${APPROVED_EMAIL}), hooks=.githooks, HTTPS via gh."

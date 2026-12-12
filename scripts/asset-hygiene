@@ -1,0 +1,303 @@
+#!/usr/bin/env python3
+"""Deterministic asset hygiene checker for Nachos Rumble 2.
+
+Checks (fast tier, no Unity required, no LFS binary download required):
+1. Every file and non-empty directory under game/Assets/ has a matching .meta file.
+2. No orphan .meta files exist under game/Assets/.
+3. No duplicate Unity GUIDs exist across all .meta files under game/Assets/.
+4. Every binary asset under game/Assets/ or assets-src/ is tracked by Git LFS
+   according to .gitattributes (and not accidentally committed as a raw blob
+   when already in git).
+5. Every binary asset under game/Assets/ or assets-src/ is listed in
+   assets/manifest.yaml with valid commercial_use, eu_valid, and
+   redistributable_public_repo flags, plus required provenance metadata.
+6. Every manifest entry points to an existing file (no stale entries).
+"""
+
+from __future__ import annotations
+
+import argparse
+import os
+import re
+import subprocess
+import sys
+from pathlib import Path
+
+REPO_ROOT = Path(__file__).resolve().parent.parent
+GAME_ASSETS_DIR = REPO_ROOT / "game" / "Assets"
+ASSETS_SRC_DIR = REPO_ROOT / "assets-src"
+MANIFEST_PATH = REPO_ROOT / "assets" / "manifest.yaml"
+
+BINARY_EXTENSIONS = {
+    ".fbx", ".glb", ".gltf", ".obj", ".dae", ".3ds", ".blend",
+    ".png", ".jpg", ".jpeg", ".tga", ".tif", ".tiff", ".psd",
+    ".exr", ".hdr", ".bmp", ".webp", ".cubemap",
+    ".wav", ".ogg", ".mp3", ".flac", ".aif", ".aiff",
+    ".ttf", ".otf", ".mp4", ".webm",
+    ".dll", ".so", ".dylib", ".bundle", ".zip",
+}
+
+REQUIRED_MANIFEST_FIELDS = {
+    "path",
+    "source",
+    "tool_or_model",
+    "license",
+    "commercial_use",
+    "eu_valid",
+    "output_owner",
+    "attribution",
+    "redistributable_public_repo",
+    "prompt",
+    "date",
+}
+
+GUID_RE = re.compile(r"^guid:\s*([0-9a-fA-F]{32})\s*$", re.MULTILINE)
+
+
+def parse_simple_manifest(path: Path) -> list[dict[str, object]]:
+    """Parse assets/manifest.yaml without requiring third-party PyYAML."""
+    if not path.exists():
+        raise FileNotFoundError(f"Manifest missing: {path}")
+
+    try:
+        import yaml  # type: ignore
+
+        data = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
+        assets = data.get("assets", [])
+        if not isinstance(assets, list):
+            raise ValueError("manifest.yaml 'assets' must be a list")
+        return assets
+    except ModuleNotFoundError:
+        pass
+
+    entries: list[dict[str, object]] = []
+    current: dict[str, object] | None = None
+    in_assets = False
+    for raw_line in path.read_text(encoding="utf-8").splitlines():
+        line = raw_line.split("#", 1)[0].rstrip()
+        if not line.strip():
+            continue
+        if line.strip() == "assets: []":
+            return []
+        if line.strip() == "assets:":
+            in_assets = True
+            continue
+        if not in_assets:
+            continue
+        stripped = line.lstrip()
+        if stripped.startswith("- "):
+            if current is not None:
+                entries.append(current)
+            current = {}
+            stripped = stripped[2:].strip()
+            if stripped:
+                k, v = stripped.split(":", 1)
+                current[k.strip()] = _coerce_scalar(v.strip())
+        elif current is not None and ":" in stripped:
+            k, v = stripped.split(":", 1)
+            current[k.strip()] = _coerce_scalar(v.strip())
+    if current is not None:
+        entries.append(current)
+    return entries
+
+
+def _coerce_scalar(val: str) -> object:
+    if (val.startswith('"') and val.endswith('"')) or (
+        val.startswith("'") and val.endswith("'")
+    ):
+        return val[1:-1]
+    low = val.lower()
+    if low == "true":
+        return True
+    if low == "false":
+        return False
+    return val
+
+
+def is_lfs_tracked(rel_path: str) -> bool:
+    result = subprocess.run(
+        ["git", "check-attr", "filter", "--", rel_path],
+        cwd=REPO_ROOT,
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    return ": filter: lfs" in result.stdout
+
+
+def check_index_pointer(rel_path: str, entry: dict[str, object], errors: list[str]) -> None:
+    """Check the staged blob even when the working copy holds the full model."""
+    spec = f":{rel_path}"
+    size = subprocess.run(
+        ["git", "cat-file", "-s", spec], cwd=REPO_ROOT, capture_output=True, text=True
+    )
+    if size.returncode:
+        # A local asset can be reviewed before it is staged.
+        if subprocess.check_output(["git", "ls-files", "--", rel_path], cwd=REPO_ROOT):
+            errors.append(f"Cannot read indexed binary: {rel_path}")
+        return
+    if int(size.stdout) > 1024:
+        errors.append(f"Raw binary in Git index, expected LFS pointer: {rel_path}")
+        return
+    blob = subprocess.check_output(["git", "cat-file", "blob", spec], cwd=REPO_ROOT)
+    pointer = re.fullmatch(
+        rb"version https://git-lfs.github.com/spec/v1\noid sha256:([0-9a-f]{64})\nsize [0-9]+\n",
+        blob,
+    )
+    if not pointer:
+        errors.append(f"Invalid Git LFS pointer in index: {rel_path}")
+    elif "sha256" in entry and entry["sha256"] != pointer[1].decode("ascii"):
+        errors.append(f"Manifest SHA-256 differs from Git LFS pointer: {rel_path}")
+
+
+def check_unity_metas(errors: list[str], allow_bootstrap_uninitialized: bool) -> tuple[int, int]:
+    if not GAME_ASSETS_DIR.exists():
+        return 0, 0
+
+    guid_map: dict[str, list[str]] = {}
+    asset_count = 0
+    meta_count = 0
+    missing_metas: list[str] = []
+
+    for root, dirs, files in os.walk(GAME_ASSETS_DIR):
+        root_path = Path(root)
+        dirs[:] = [d for d in dirs if not d.startswith(".")]
+
+        for d in dirs:
+            dir_path = root_path / d
+            # Skip completely empty placeholder dirs
+            if not any(dir_path.iterdir()):
+                continue
+            meta_path = Path(f"{dir_path}.meta")
+            if not meta_path.exists():
+                missing_metas.append(str(dir_path.relative_to(REPO_ROOT)))
+
+        for f in files:
+            if f.startswith(".") or f == ".gitkeep":
+                continue
+            full = root_path / f
+            rel = str(full.relative_to(REPO_ROOT))
+            if f.endswith(".meta"):
+                meta_count += 1
+                target = Path(str(full)[:-5])
+                if not target.exists():
+                    errors.append(f"Orphan .meta file (target missing): {rel}")
+                content = full.read_text(encoding="utf-8", errors="replace")
+                match = GUID_RE.search(content)
+                if not match:
+                    errors.append(f"Malformed .meta file (no valid 32-hex guid): {rel}")
+                else:
+                    guid = match.group(1).lower()
+                    guid_map.setdefault(guid, []).append(rel)
+            else:
+                asset_count += 1
+                meta_path = Path(f"{full}.meta")
+                if not meta_path.exists():
+                    missing_metas.append(rel)
+
+    if missing_metas:
+        if allow_bootstrap_uninitialized and meta_count == 0:
+            print(
+                f"WARN: {len(missing_metas)} Unity asset(s) have no .meta files yet "
+                "(allowed only under --allow-uninitialized-metas before first Unity Editor import)."
+            )
+        else:
+            for m in sorted(missing_metas):
+                errors.append(f"Missing .meta file for Unity asset/folder: {m}")
+
+    for guid, paths in guid_map.items():
+        if len(paths) > 1:
+            errors.append(f"Duplicate Unity GUID {guid} across: {', '.join(sorted(paths))}")
+
+    return asset_count, meta_count
+
+
+def check_binaries_and_manifest(errors: list[str]) -> int:
+    try:
+        entries = parse_simple_manifest(MANIFEST_PATH)
+    except Exception as exc:
+        errors.append(f"Failed to parse {MANIFEST_PATH.relative_to(REPO_ROOT)}: {exc}")
+        return 0
+
+    manifest_by_path: dict[str, dict[str, object]] = {}
+    for idx, entry in enumerate(entries):
+        missing_fields = sorted(REQUIRED_MANIFEST_FIELDS - set(entry.keys()))
+        entry_path = str(entry.get("path", f"<entry #{idx}>"))
+        if missing_fields:
+            errors.append(
+                f"Manifest entry '{entry_path}' missing required fields: {', '.join(missing_fields)}"
+            )
+            continue
+        if entry_path in manifest_by_path:
+            errors.append(f"Duplicate manifest entry for path: {entry_path}")
+        manifest_by_path[entry_path] = entry
+
+        if entry.get("commercial_use") is not True:
+            errors.append(f"Manifest entry '{entry_path}' does not allow commercial_use: true")
+        if entry.get("eu_valid") is not True:
+            errors.append(f"Manifest entry '{entry_path}' is not marked eu_valid: true")
+        if entry.get("redistributable_public_repo") is not True:
+            errors.append(
+                f"Manifest entry '{entry_path}' is not marked redistributable_public_repo: true"
+            )
+        for str_field in ("source", "tool_or_model", "license", "output_owner", "date"):
+            if not str(entry.get(str_field, "")).strip():
+                errors.append(f"Manifest entry '{entry_path}' has empty '{str_field}'")
+
+        if not (REPO_ROOT / entry_path).exists():
+            errors.append(f"Stale manifest entry (file does not exist): {entry_path}")
+
+    binary_count = 0
+    for base_dir in (GAME_ASSETS_DIR, ASSETS_SRC_DIR):
+        if not base_dir.exists():
+            continue
+        for root, dirs, files in os.walk(base_dir):
+            dirs[:] = [d for d in dirs if d != "heavy-masters" and not d.startswith(".")]
+            for f in files:
+                if f.startswith(".") or f.endswith(".meta"):
+                    continue
+                full = Path(root) / f
+                if full.suffix.lower() not in BINARY_EXTENSIONS:
+                    continue
+                binary_count += 1
+                rel = str(full.relative_to(REPO_ROOT)).replace("\\", "/")
+                if not is_lfs_tracked(rel):
+                    errors.append(f"Binary asset is NOT tracked in Git LFS (.gitattributes): {rel}")
+                if rel not in manifest_by_path:
+                    errors.append(
+                        f"Binary asset missing from assets/manifest.yaml: {rel}"
+                    )
+                else:
+                    check_index_pointer(rel, manifest_by_path[rel], errors)
+
+    return binary_count
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description="Verify Unity asset & license hygiene.")
+    parser.add_argument(
+        "--allow-uninitialized-metas",
+        action="store_true",
+        help="Allow missing .meta files ONLY when zero .meta files exist yet (pre-Unity bootstrap).",
+    )
+    args = parser.parse_args()
+
+    errors: list[str] = []
+    asset_count, meta_count = check_unity_metas(errors, args.allow_uninitialized_metas)
+    binary_count = check_binaries_and_manifest(errors)
+
+    if errors:
+        print("FAIL: asset-hygiene found issues:", file=sys.stderr)
+        for err in errors:
+            print(f"  - {err}", file=sys.stderr)
+        return 1
+
+    print(
+        f"PASS: asset-hygiene clean "
+        f"({asset_count} Unity files, {meta_count} .meta files, {binary_count} manifest-verified LFS binaries)."
+    )
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

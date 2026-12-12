@@ -1,0 +1,37 @@
+name: Playtest Bug Report
+description: Report a bug or feel issue from a playtest session (attach copied game logs)
+title: "[Playtest] "
+labels: ["playtest", "bug"]
+body:
+  - type: input
+    id: version
+    attributes:
+      label: Build Version
+      description: Tag or commit from the main menu (e.g. v0.1.0)
+      placeholder: v0.1.0
+    validations:
+      required: true
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Platform
+      options:
+        - macOS (Apple Silicon)
+        - Windows 11/10 (x64)
+        - Linux (x64)
+        - Steam Deck
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: What happened & how to reproduce
+      placeholder: Steps, player count, host vs client, expected vs actual behavior
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Game Logs (use the in-game "Copy Logs" button or attach Player.log)
+      description: Please remove any personal info before posting — this repository is public.
+      render: text

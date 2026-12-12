@@ -1,0 +1,19 @@
+{
+  "name": "NachosRumble.Editor",
+  "rootNamespace": "NachosRumble.Editor",
+  "references": [
+    "NachosRumble.Core",
+    "NachosRumble.Bootstrap"
+  ],
+  "includePlatforms": [
+    "Editor"
+  ],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": true,
+  "defineConstraints": [],
+  "versionDefines": [],
+  "noEngineReferences": false
+}

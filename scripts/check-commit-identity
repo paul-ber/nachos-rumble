@@ -1,0 +1,91 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# Deterministic guardrail: verify that git commit identity matches Paul's approved
+# GitHub noreply address. Works both in pre-commit (local git config) and in CI
+# (inspecting all commits in a push or PR range).
+
+APPROVED_EMAIL="95321894+paul-ber@users.noreply.github.com"
+APPROVED_NAME="Paul"
+
+mode="local"
+range=""
+
+while [[ $# -gt 0 ]]; do
+  case "$1" in
+    --range)
+      mode="range"
+      range="${2:-}"
+      shift 2
+      ;;
+    --local)
+      mode="local"
+      shift
+      ;;
+    -h|--help)
+      cat <<'USAGE'
+Usage: scripts/check-commit-identity [--local | --range <git-rev-range>]
+
+Checks that commit author/committer emails match the approved personal GitHub
+noreply address (95321894+paul-ber@users.noreply.github.com).
+USAGE
+      exit 0
+      ;;
+    *)
+      echo "FAIL: unknown argument '$1'" >&2
+      exit 2
+      ;;
+  esac
+done
+
+if [[ "$mode" == "local" ]]; then
+  author_email="${GIT_AUTHOR_EMAIL:-$(git config --get user.email || true)}"
+  committer_email="${GIT_COMMITTER_EMAIL:-$(git config --get user.email || true)}"
+  author_name="${GIT_AUTHOR_NAME:-$(git config --get user.name || true)}"
+
+  failed=0
+  if [[ "$author_email" != "$APPROVED_EMAIL" ]]; then
+    echo "FAIL: git author email is '${author_email}', expected '${APPROVED_EMAIL}'." >&2
+    failed=1
+  fi
+  if [[ "$committer_email" != "$APPROVED_EMAIL" ]]; then
+    echo "FAIL: git committer email is '${committer_email}', expected '${APPROVED_EMAIL}'." >&2
+    failed=1
+  fi
+  if [[ -z "$author_name" ]]; then
+    echo "FAIL: git user.name is empty (expected '${APPROVED_NAME}')." >&2
+    failed=1
+  fi
+  if [[ "$failed" -ne 0 ]]; then
+    echo "Fix with: scripts/configure-git-local" >&2
+    exit 1
+  fi
+  echo "PASS: local commit identity matches approved noreply email (${APPROVED_EMAIL})."
+  exit 0
+fi
+
+if [[ -z "$range" ]]; then
+  if git rev-parse --verify HEAD >/dev/null 2>&1; then
+    range="HEAD"
+  else
+    echo "PASS: no commits in repository yet."
+    exit 0
+  fi
+fi
+
+failed=0
+count=0
+while IFS=$'\t' read -r sha ae ce; do
+  [[ -z "$sha" ]] && continue
+  count=$((count + 1))
+  if [[ "$ae" != "$APPROVED_EMAIL" || "$ce" != "$APPROVED_EMAIL" ]]; then
+    echo "FAIL: commit ${sha} has author='${ae}', committer='${ce}' (expected '${APPROVED_EMAIL}')." >&2
+    failed=1
+  fi
+done < <(git log --format='%H%x09%ae%x09%ce' "$range")
+
+if [[ "$failed" -ne 0 ]]; then
+  exit 1
+fi
+
+echo "PASS: verified ${count} commit(s) in range '${range}' use approved email (${APPROVED_EMAIL})."

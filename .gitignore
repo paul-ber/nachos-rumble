@@ -1,0 +1,76 @@
+# OS & editor noise
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+.idea/
+.vscode/
+!.vscode/extensions.json
+!.vscode/settings.json
+
+# Local secrets & environment (NEVER commit)
+.env
+.env.*
+!.env.example
+*.ulf
+
+# Local temporary / tool caches
+.tools/
+.tmp/
+tmp/
+
+# Unity generated folders (under game/)
+/[Gg]ame/[Ll]ibrary/
+/[Gg]ame/[Tt]emp/
+/[Gg]ame/[Oo]bj/
+/[Gg]ame/[Bb]uild/
+/[Gg]ame/[Bb]uilds/
+/[Gg]ame/[Ll]ogs/
+/[Gg]ame/[Uu]ser[Ss]ettings/
+/[Gg]ame/[Mm]emory[Cc]aptures/
+/[Gg]ame/[Rr]ecordings/
+/[Gg]ame/Assets/AssetStoreTools*
+/[Gg]ame/Assets/AddressableAssetsData/*/*.bin*
+/[Gg]ame/Assets/StreamingAssets/aa.meta
+/[Gg]ame/Assets/StreamingAssets/aa/*
+
+# Unity / Rider / VS generated project files
+/[Gg]ame/*.csproj
+/[Gg]ame/*.unityproj
+/[Gg]ame/*.sln
+/[Gg]ame/*.slnx
+/[Gg]ame/*.suo
+/[Gg]ame/*.tmp
+/[Gg]ame/*.user
+/[Gg]ame/*.userprefs
+/[Gg]ame/*.pidb
+/[Gg]ame/*.booproj
+/[Gg]ame/*.svd
+/[Gg]ame/*.pdb
+/[Gg]ame/*.mdb
+/[Gg]ame/*.opendb
+/[Gg]ame/*.VC.db
+/[Gg]ame/*.pidb.meta
+/[Gg]ame/*.pdb.meta
+/[Gg]ame/*.mdb.meta
+/[Gg]ame/sysinfo.txt
+/[Gg]ame/Crashlytics*
+
+# Build & test artifacts
+artifacts/
+builds/
+TestResults*.xml
+coverage/
+
+# Heavy local source masters kept outside Git LFS (see docs/research/tooling.md)
+assets-src/heavy-masters/
+*.blend1
+*.blend2
+*.autosave
+
+# Python / Node tooling caches
+__pycache__/
+*.pyc
+.venv/
+node_modules/

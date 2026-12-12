@@ -1,0 +1,63 @@
+using System.IO;
+using NachosRumble.Bootstrap;
+using UnityEditor;
+using UnityEditor.SceneManagement;
+using UnityEngine;
+using UnityEngine.SceneManagement;
+
+namespace NachosRumble.Editor
+{
+    public static class BootstrapSceneGenerator
+    {
+        private const string ScenesFolder = "Assets/Scenes";
+        private const string BootstrapScenePath = "Assets/Scenes/Bootstrap.unity";
+
+        [MenuItem("Nachos Rumble/Bootstrap/Generate Bootstrap Scene & Project Settings")]
+        public static void GenerateAll()
+        {
+            ConfigureProjectSettings();
+            GenerateBootstrapScene();
+            AssetDatabase.SaveAssets();
+            AssetDatabase.Refresh();
+            Debug.Log(
+                "[BootstrapSceneGenerator] Completed project settings and Bootstrap.unity generation."
+            );
+        }
+
+        private static void ConfigureProjectSettings()
+        {
+            EditorSettings.serializationMode = SerializationMode.ForceText;
+            VersionControlSettings.mode = "Visible Meta Files";
+            PlayerSettings.companyName = "NachosRumble";
+            PlayerSettings.productName = "Nachos Rumble 2";
+            PlayerSettings.runInBackground = true;
+        }
+
+        private static void GenerateBootstrapScene()
+        {
+            if (!Directory.Exists(ScenesFolder))
+            {
+                Directory.CreateDirectory(ScenesFolder);
+            }
+
+            Scene scene = EditorSceneManager.NewScene(
+                NewSceneSetup.EmptyScene,
+                NewSceneMode.Single
+            );
+
+            var bootstrapObject = new GameObject("Bootstrap");
+            bootstrapObject.AddComponent<BootstrapEntryPoint>();
+
+            var cameraObject = new GameObject("Main Camera");
+            cameraObject.tag = "MainCamera";
+            cameraObject.AddComponent<Camera>();
+            cameraObject.AddComponent<AudioListener>();
+
+            EditorSceneManager.SaveScene(scene, BootstrapScenePath);
+            EditorBuildSettings.scenes = new[]
+            {
+                new EditorBuildSettingsScene(BootstrapScenePath, true),
+            };
+        }
+    }
+}

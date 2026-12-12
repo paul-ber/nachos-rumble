@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# Stub for the future headless-server + bot-clients smoke match (Phase 4+).
+# Fails loudly if invoked in --strict mode before the multiplayer milestone is built,
+# and passes with an explicit INCONCLUSIVE/STUB notice in default Phase 0 mode.
+
+if [[ "${1:-}" == "--strict" ]]; then
+  echo "FAIL (BLOCKED): headless server + bot smoke match is not yet implemented (scheduled after Gate 2)." >&2
+  exit 1
+fi
+
+echo "PASS (STUB — Phase 0): smoke harness wired; full headless server + bot match activates in M1."

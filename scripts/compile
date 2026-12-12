@@ -1,0 +1,34 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# Headless Unity script compilation + analyzer check (warnings as errors in project assemblies).
+
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+# shellcheck source=scripts/_unity-env.sh
+source "${SCRIPT_DIR}/_unity-env.sh"
+
+require_unity_binary
+
+LOG_DIR="${REPO_ROOT}/artifacts/logs"
+mkdir -p "$LOG_DIR"
+LOG_FILE="${LOG_DIR}/compile.log"
+
+echo "Running headless Unity compile on ${UNITY_PROJECT} using ${UNITY_BIN}..."
+set +e
+"$UNITY_BIN" \
+  -batchmode \
+  -nographics \
+  -quit \
+  -projectPath "$UNITY_PROJECT" \
+  -executeMethod NachosRumble.Editor.BuildPipelineTools.VerifyCompile \
+  -logFile "$LOG_FILE"
+rc=$?
+set -e
+
+if [[ $rc -ne 0 ]] || grep -qE "error CS[0-9]+:|error UNT[0-9]+:|Compilation failed|Scripts have compiler errors" "$LOG_FILE"; then
+  echo "FAIL: Unity compilation failed (exit=${rc}). See ${LOG_FILE}:" >&2
+  grep -E "error CS[0-9]+:|error UNT[0-9]+:|Compilation failed|Scripts have compiler errors" "$LOG_FILE" | tail -n 40 >&2 || true
+  exit 1
+fi
+
+echo "PASS: Unity headless compile succeeded (0 compiler/analyzer errors). Log: ${LOG_FILE}"

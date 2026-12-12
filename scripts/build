@@ -1,0 +1,53 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# Headless Unity player build wrapper: scripts/build <windows|linux|macos>
+
+if [[ $# -lt 1 ]]; then
+  echo "Usage: scripts/build <windows|linux|macos>" >&2
+  exit 2
+fi
+
+TARGET_RAW="$(echo "$1" | tr '[:upper:]' '[:lower:]')"
+case "$TARGET_RAW" in
+  windows|win64) BUILD_TARGET="StandaloneWindows64"; METHOD="BuildWindows64" ;;
+  linux|linux64) BUILD_TARGET="StandaloneLinux64"; METHOD="BuildLinux64" ;;
+  macos|osx)     BUILD_TARGET="StandaloneOSX"; METHOD="BuildMacOS" ;;
+  *)
+    echo "FAIL: unsupported target '$1'. Expected windows, linux, or macos." >&2
+    exit 2
+    ;;
+esac
+
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+# shellcheck source=scripts/_unity-env.sh
+source "${SCRIPT_DIR}/_unity-env.sh"
+
+require_unity_binary
+
+OUT_DIR="${REPO_ROOT}/builds/${TARGET_RAW}"
+LOG_DIR="${REPO_ROOT}/artifacts/logs"
+mkdir -p "$OUT_DIR" "$LOG_DIR"
+LOG_FILE="${LOG_DIR}/build-${TARGET_RAW}.log"
+
+echo "Building ${BUILD_TARGET} into ${OUT_DIR}..."
+set +e
+"$UNITY_BIN" \
+  -batchmode \
+  -nographics \
+  -quit \
+  -projectPath "$UNITY_PROJECT" \
+  -buildTarget "$BUILD_TARGET" \
+  -executeMethod "NachosRumble.Editor.BuildPipelineTools.${METHOD}" \
+  -customBuildPath "$OUT_DIR" \
+  -logFile "$LOG_FILE"
+rc=$?
+set -e
+
+if [[ $rc -ne 0 ]]; then
+  echo "FAIL: Unity build for ${TARGET_RAW} failed (exit=${rc}). Log: ${LOG_FILE}" >&2
+  tail -n 40 "$LOG_FILE" >&2 || true
+  exit 1
+fi
+
+echo "PASS: Unity build for ${TARGET_RAW} succeeded -> ${OUT_DIR}"

@@ -1,0 +1,64 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# Headless Unity Test Runner wrapper: scripts/test editmode | scripts/test playmode
+
+if [[ $# -lt 1 ]]; then
+  echo "Usage: scripts/test <editmode|playmode>" >&2
+  exit 2
+fi
+
+MODE_RAW="$(echo "$1" | tr '[:upper:]' '[:lower:]')"
+case "$MODE_RAW" in
+  editmode) TEST_PLATFORM="EditMode" ;;
+  playmode) TEST_PLATFORM="PlayMode" ;;
+  *)
+    echo "FAIL: unknown test mode '$1'. Expected 'editmode' or 'playmode'." >&2
+    exit 2
+    ;;
+esac
+
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+# shellcheck source=scripts/_unity-env.sh
+source "${SCRIPT_DIR}/_unity-env.sh"
+
+require_unity_binary
+
+OUT_DIR="${REPO_ROOT}/artifacts/tests"
+mkdir -p "$OUT_DIR"
+RESULTS_XML="${OUT_DIR}/${MODE_RAW}-results.xml"
+LOG_FILE="${OUT_DIR}/${MODE_RAW}.log"
+
+echo "Running Unity ${TEST_PLATFORM} tests..."
+set +e
+"$UNITY_BIN" \
+  -batchmode \
+  -nographics \
+  -projectPath "$UNITY_PROJECT" \
+  -runTests \
+  -testPlatform "$TEST_PLATFORM" \
+  -testResults "$RESULTS_XML" \
+  -logFile "$LOG_FILE"
+rc=$?
+set -e
+
+if [[ ! -f "$RESULTS_XML" ]]; then
+  echo "FAIL: Unity ${TEST_PLATFORM} test run produced no XML results (exit=${rc}). Log: ${LOG_FILE}" >&2
+  exit 1
+fi
+
+python3 - "$RESULTS_XML" "$TEST_PLATFORM" "$rc" <<'PY'
+import sys, xml.etree.ElementTree as ET
+xml_path, platform, rc = sys.argv[1], sys.argv[2], int(sys.argv[3])
+root = ET.parse(xml_path).getroot()
+total = int(root.attrib.get("total", "0"))
+passed = int(root.attrib.get("passed", "0"))
+failed = int(root.attrib.get("failed", "0"))
+inconclusive = int(root.attrib.get("inconclusive", "0"))
+skipped = int(root.attrib.get("skipped", "0"))
+result = root.attrib.get("result", "Unknown")
+if rc != 0 or failed > 0 or inconclusive > 0 or total == 0:
+    print(f"FAIL: {platform} tests result={result} total={total} passed={passed} failed={failed} inconclusive={inconclusive} skipped={skipped}", file=sys.stderr)
+    sys.exit(1)
+print(f"PASS: {platform} tests result={result} total={total} passed={passed} failed={failed} skipped={skipped} ({xml_path})")
+PY

@@ -1,0 +1,46 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# Deterministic guardrail: block hand-edits to Unity serialized files listed as
+# code-generated in AGENTS.md unless explicitly tagged with ALLOW_GENERATED_EDIT=1
+# (used only when Unity Editor / generator scripts legitimately regenerate them).
+
+GENERATED_PATTERNS=(
+  '^game/Assets/Scenes/Bootstrap\.unity$'
+  '^game/Assets/Prefabs/Generated/.*\.prefab$'
+  '^game/Assets/Scenes/Generated/.*\.unity$'
+)
+
+if [[ "${ALLOW_GENERATED_EDIT:-0}" == "1" ]]; then
+  echo "PASS: generated-file guard bypassed via ALLOW_GENERATED_EDIT=1."
+  exit 0
+fi
+
+files=()
+if [[ $# -gt 0 ]]; then
+  files=("$@")
+else
+  while IFS= read -r f; do
+    [[ -n "$f" ]] && files+=("$f")
+  done < <(git diff --cached --name-only --diff-filter=ACMR 2>/dev/null || true)
+fi
+
+blocked=()
+for f in "${files[@]}"; do
+  for pat in "${GENERATED_PATTERNS[@]}"; do
+    if [[ "$f" =~ $pat ]]; then
+      blocked+=("$f")
+    fi
+  done
+done
+
+if [[ ${#blocked[@]} -gt 0 ]]; then
+  echo "FAIL: direct edit to generated Unity serialized file(s) blocked:" >&2
+  for b in "${blocked[@]}"; do
+    echo "  - $b" >&2
+  done
+  echo "Regenerate via Unity Editor generator scripts (see AGENTS.md) and commit with ALLOW_GENERATED_EDIT=1." >&2
+  exit 1
+fi
+
+echo "PASS: no unauthorized edits to generated Unity serialized files."

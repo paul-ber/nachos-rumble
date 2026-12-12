@@ -1,0 +1,80 @@
+# Enforce LF line endings for cross-platform determinism (macOS / Linux / Windows)
+* text=auto eol=lf
+*.cs text diff=csharp
+*.shader text
+*.hlsl text
+*.cginc text
+*.uxml text
+*.uss text
+*.json text
+*.yaml text
+*.yml text
+*.asmdef text
+*.asmref text
+*.inputactions text
+*.meta text
+*.sh text eol=lf
+*.py text eol=lf
+
+# Unity YAML merge driver (configured locally via scripts/configure-git-local)
+*.unity merge=unityyamlmerge text
+*.prefab merge=unityyamlmerge text
+*.mat merge=unityyamlmerge text
+*.asset merge=unityyamlmerge text
+*.controller merge=unityyamlmerge text
+*.anim merge=unityyamlmerge text
+*.overrideController merge=unityyamlmerge text
+*.physicMaterial merge=unityyamlmerge text
+*.physicsMaterial2D merge=unityyamlmerge text
+*.playable merge=unityyamlmerge text
+*.mask merge=unityyamlmerge text
+*.lighting merge=unityyamlmerge text
+*.terrainlayer merge=unityyamlmerge text
+
+# Git LFS tracking for binary game assets
+# Keep heavy raw masters (.blend high-res masters, uncompressed 4K source layers) out of LFS
+# under assets-src/heavy-masters/ (gitignored) to stay well within GitHub Free's 10 GiB LFS quota.
+
+# 3D models
+*.fbx filter=lfs diff=lfs merge=lfs -text
+*.glb filter=lfs diff=lfs merge=lfs -text
+*.gltf filter=lfs diff=lfs merge=lfs -text
+*.obj filter=lfs diff=lfs merge=lfs -text
+*.dae filter=lfs diff=lfs merge=lfs -text
+*.3ds filter=lfs diff=lfs merge=lfs -text
+*.blend filter=lfs diff=lfs merge=lfs -text
+
+# Textures & images
+*.png filter=lfs diff=lfs merge=lfs -text
+*.jpg filter=lfs diff=lfs merge=lfs -text
+*.jpeg filter=lfs diff=lfs merge=lfs -text
+*.tga filter=lfs diff=lfs merge=lfs -text
+*.tif filter=lfs diff=lfs merge=lfs -text
+*.tiff filter=lfs diff=lfs merge=lfs -text
+*.psd filter=lfs diff=lfs merge=lfs -text
+*.exr filter=lfs diff=lfs merge=lfs -text
+*.hdr filter=lfs diff=lfs merge=lfs -text
+*.bmp filter=lfs diff=lfs merge=lfs -text
+*.webp filter=lfs diff=lfs merge=lfs -text
+*.cubemap filter=lfs diff=lfs merge=lfs -text
+
+# Audio
+*.wav filter=lfs diff=lfs merge=lfs -text
+*.ogg filter=lfs diff=lfs merge=lfs -text
+*.mp3 filter=lfs diff=lfs merge=lfs -text
+*.flac filter=lfs diff=lfs merge=lfs -text
+*.aif filter=lfs diff=lfs merge=lfs -text
+*.aiff filter=lfs diff=lfs merge=lfs -text
+
+# Fonts & video
+*.ttf filter=lfs diff=lfs merge=lfs -text
+*.otf filter=lfs diff=lfs merge=lfs -text
+*.mp4 filter=lfs diff=lfs merge=lfs -text
+*.webm filter=lfs diff=lfs merge=lfs -text
+
+# Compiled native plugins / archives (only if redistributable & approved via ADR)
+*.dll filter=lfs diff=lfs merge=lfs -text
+*.so filter=lfs diff=lfs merge=lfs -text
+*.dylib filter=lfs diff=lfs merge=lfs -text
+*.bundle filter=lfs diff=lfs merge=lfs -text
+*.zip filter=lfs diff=lfs merge=lfs -text

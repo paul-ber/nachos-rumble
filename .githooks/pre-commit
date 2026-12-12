@@ -1,0 +1,42 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+REPO_ROOT="$(git rev-parse --show-toplevel)"
+cd "$REPO_ROOT"
+
+# 1. Commit identity check (must match Paul's personal GitHub noreply email)
+./scripts/check-commit-identity --local
+
+# 2. Block unauthorized hand-edits to generated Unity serialized files
+./scripts/check-generated-files
+
+# 3. Format staged C# files with CSharpier and re-stage them
+staged_cs=()
+while IFS= read -r f; do
+  [[ -n "$f" && -f "$f" ]] && staged_cs+=("$f")
+done < <(git diff --cached --name-only --diff-filter=ACMR -- '*.cs')
+
+if [[ ${#staged_cs[@]} -gt 0 ]]; then
+  ./scripts/format "${staged_cs[@]}"
+  git add "${staged_cs[@]}"
+fi
+
+# 4. Scan staged changes for secrets with gitleaks
+GITLEAKS_BIN="${GITLEAKS_BIN:-$(command -v gitleaks || true)}"
+if [[ -z "$GITLEAKS_BIN" && -x "/tmp/nr-tools/bin/gitleaks" ]]; then
+  GITLEAKS_BIN="/tmp/nr-tools/bin/gitleaks"
+fi
+if [[ -z "$GITLEAKS_BIN" ]]; then
+  echo "FAIL: gitleaks not installed; cannot verify staged files are secret-free." >&2
+  exit 1
+fi
+"$GITLEAKS_BIN" protect --staged --no-banner --redact
+
+# 5. Asset & provenance manifest hygiene
+# Note: if game/Assets has zero .meta files yet (pre-Unity bootstrap on non-Unity host),
+# pass ALLOW_UNINITIALIZED_METAS=1 explicitly; otherwise missing .meta files fail commit.
+hygiene_args=()
+if [[ "${ALLOW_UNINITIALIZED_METAS:-0}" == "1" ]]; then
+  hygiene_args+=("--allow-uninitialized-metas")
+fi
+./scripts/asset-hygiene "${hygiene_args[@]}"

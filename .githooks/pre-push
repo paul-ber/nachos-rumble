@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+REPO_ROOT="$(git rev-parse --show-toplevel)"
+cd "$REPO_ROOT"
+
+echo "Running fast-tier checks before push..."
+hygiene_args=()
+if [[ "${ALLOW_UNINITIALIZED_METAS:-0}" == "1" ]]; then
+  hygiene_args+=("--allow-uninitialized-metas")
+fi
+
+# Preserve Git's ref list on stdin for the LFS upload hook.
+./scripts/lint --ci "${hygiene_args[@]}" </dev/null
+git lfs pre-push "$@"

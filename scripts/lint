@@ -1,0 +1,65 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# Fast-tier repository lint (runs locally and in Ubuntu CI without Unity or LFS downloads):
+# 1. CSharpier formatting check
+# 2. Gitleaks secret scan
+# 3. Commit identity check
+# 4. Asset & license manifest hygiene
+# 5. Generated serialized Unity file guard (when files are staged)
+
+REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+cd "$REPO_ROOT"
+
+HYGIENE_ARGS=()
+IDENTITY_ARGS=("--local")
+GITLEAKS_MODE="dir"
+
+while [[ $# -gt 0 ]]; do
+  case "$1" in
+    --ci)
+      IDENTITY_ARGS=("--range" "${COMMIT_RANGE:-HEAD}")
+      GITLEAKS_MODE="git"
+      shift
+      ;;
+    --allow-uninitialized-metas)
+      HYGIENE_ARGS+=("--allow-uninitialized-metas")
+      shift
+      ;;
+    *)
+      echo "FAIL: unknown argument '$1'" >&2
+      exit 2
+      ;;
+  esac
+done
+
+GITLEAKS_BIN="${GITLEAKS_BIN:-$(command -v gitleaks || true)}"
+if [[ -z "$GITLEAKS_BIN" && -x "/tmp/nr-tools/bin/gitleaks" ]]; then
+  GITLEAKS_BIN="/tmp/nr-tools/bin/gitleaks"
+fi
+
+echo "[1/5] CSharpier check..."
+./scripts/format --check
+
+echo "[2/5] Gitleaks secret scan..."
+if [[ -z "$GITLEAKS_BIN" ]]; then
+  echo "FAIL: gitleaks not found. Install with 'brew install gitleaks'." >&2
+  exit 1
+fi
+if [[ "$GITLEAKS_MODE" == "git" ]] && git rev-parse --verify HEAD >/dev/null 2>&1; then
+  "$GITLEAKS_BIN" git --no-banner --redact --verbose .
+else
+  "$GITLEAKS_BIN" dir --no-banner --redact .
+fi
+echo "PASS: gitleaks found no secrets."
+
+echo "[3/5] Commit identity check..."
+./scripts/check-commit-identity "${IDENTITY_ARGS[@]}"
+
+echo "[4/5] Asset & manifest hygiene check..."
+./scripts/asset-hygiene "${HYGIENE_ARGS[@]}"
+
+echo "[5/5] Generated Unity serialized file guard..."
+./scripts/check-generated-files
+
+echo "PASS: all fast-tier lint checks succeeded."

@@ -1,0 +1,37 @@
+# Advisory mirror of .githooks/ for developers who prefer the `pre-commit` runner.
+# Primary deterministic enforcement uses local git config `core.hooksPath = .githooks`.
+repos:
+  - repo: local
+    hooks:
+      - id: commit-identity
+        name: Verify approved personal GitHub noreply commit email
+        entry: ./scripts/check-commit-identity --local
+        language: system
+        always_run: true
+        pass_filenames: false
+
+      - id: generated-unity-files
+        name: Block hand-edits to generated Unity serialized files
+        entry: ./scripts/check-generated-files
+        language: system
+        pass_filenames: true
+
+      - id: csharpier
+        name: Format C# files with CSharpier
+        entry: ./scripts/format
+        language: system
+        files: \.cs$
+
+      - id: gitleaks-staged
+        name: Block secrets with gitleaks
+        entry: gitleaks protect --staged --no-banner --redact
+        language: system
+        always_run: true
+        pass_filenames: false
+
+      - id: asset-hygiene
+        name: Verify Unity .meta files, LFS tracking, and asset license manifest
+        entry: ./scripts/asset-hygiene
+        language: system
+        always_run: true
+        pass_filenames: false

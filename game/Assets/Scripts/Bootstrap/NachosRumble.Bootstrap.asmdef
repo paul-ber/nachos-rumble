@@ -1,0 +1,16 @@
+{
+  "name": "NachosRumble.Bootstrap",
+  "rootNamespace": "NachosRumble.Bootstrap",
+  "references": [
+    "NachosRumble.Core"
+  ],
+  "includePlatforms": [],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": true,
+  "defineConstraints": [],
+  "versionDefines": [],
+  "noEngineReferences": false
+}

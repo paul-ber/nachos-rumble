@@ -1,0 +1,54 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# Format C# source files using CSharpier.
+# Usage: scripts/format [--check] [paths...]
+
+REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+cd "$REPO_ROOT"
+
+CSHARPIER_BIN="${CSHARPIER_BIN:-$(command -v csharpier || true)}"
+if [[ -z "$CSHARPIER_BIN" && -x "/tmp/nr-tools/bin/csharpier" ]]; then
+  CSHARPIER_BIN="/tmp/nr-tools/bin/csharpier"
+  export DOTNET_ROOT="${DOTNET_ROOT:-/tmp/nr-tools/dotnet}"
+fi
+
+if [[ -z "$CSHARPIER_BIN" ]]; then
+  echo "FAIL: csharpier not found. Install with 'dotnet tool install -g csharpier'." >&2
+  exit 1
+fi
+
+mode="format"
+if [[ "${1:-}" == "--check" ]]; then
+  mode="check"
+  shift
+fi
+
+targets=("$@")
+if [[ ${#targets[@]} -eq 0 ]]; then
+  if [[ -d "game/Assets" ]]; then
+    targets=("game/Assets")
+  else
+    echo "PASS: no C# directories to format."
+    exit 0
+  fi
+fi
+
+# Check if any .cs files exist under targets
+cs_count="$(find "${targets[@]}" -name '*.cs' -type f 2>/dev/null | wc -l | tr -d ' ')"
+if [[ "$cs_count" == "0" ]]; then
+  echo "PASS: no .cs files found under targets."
+  exit 0
+fi
+
+extra_args=()
+if [[ "$mode" == "format" ]]; then
+  extra_args+=("--no-cache")
+fi
+
+if "$CSHARPIER_BIN" "$mode" "${extra_args[@]}" "${targets[@]}"; then
+  echo "PASS: CSharpier ${mode} clean (${cs_count} C# file(s))."
+else
+  echo "FAIL: CSharpier ${mode} detected formatting issues. Run 'scripts/format'." >&2
+  exit 1
+fi

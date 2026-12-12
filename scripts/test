@@ -26,7 +26,7 @@ require_unity_binary
 
 OUT_DIR="${REPO_ROOT}/artifacts/tests"
 mkdir -p "$OUT_DIR"
-RESULTS_XML="${OUT_DIR}/${MODE_RAW}-results.xml"
+RESULTS_XML="$(mktemp -d "${OUT_DIR}/${MODE_RAW}.XXXXXX")/results.xml"
 LOG_FILE="${OUT_DIR}/${MODE_RAW}.log"
 
 echo "Running Unity ${TEST_PLATFORM} tests..."
@@ -57,7 +57,7 @@ failed = int(root.attrib.get("failed", "0"))
 inconclusive = int(root.attrib.get("inconclusive", "0"))
 skipped = int(root.attrib.get("skipped", "0"))
 result = root.attrib.get("result", "Unknown")
-if rc != 0 or failed > 0 or inconclusive > 0 or total == 0:
+if rc != 0 or result != "Passed" or failed or inconclusive or skipped or total <= 0 or passed != total:
     print(f"FAIL: {platform} tests result={result} total={total} passed={passed} failed={failed} inconclusive={inconclusive} skipped={skipped}", file=sys.stderr)
     sys.exit(1)
 print(f"PASS: {platform} tests result={result} total={total} passed={passed} failed={failed} skipped={skipped} ({xml_path})")

@@ -1,0 +1,83 @@
+#!/usr/bin/env bash
+# Run only from a personal, reviewed checkout. No subscription to arbitrary PRs.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+export PATH="$HOME/.dotnet/tools:$PATH"
+repo=paul-ber/nachos-rumble
+branch=feat/mac-playtest
+report=false
+case "${1:-}" in
+  "") ;;
+  --report) report=true ;;
+  *) echo 'Usage: ./scripts/mac-playtest [--report]' >&2; exit 2 ;;
+esac
+if [[ "$(uname -s)" != Darwin ]]; then
+  echo "BLOCKED: run on the Mac with a locally activated Unity Editor." >&2
+  exit 1
+fi
+sha="$(git rev-parse HEAD)"
+if [[ "$(git remote get-url origin)" != "https://github.com/$repo.git" ]]; then
+  echo 'Use the personal HTTPS checkout.' >&2
+  exit 1
+fi
+
+personal_github() {
+  gh auth status --hostname github.com >/dev/null 2>&1 || return 1
+  [[ "$(gh api user --jq .login)" == paul-ber ]] || return 1
+  gh auth status --hostname github.com >/dev/null 2>&1 || return 1
+  gh "$@"
+}
+
+publish_result() {
+  local state="$1" description="$2"
+  printf '%s %s %s\n' "$sha" "$state" "$description" | tee artifacts/mac-check.txt
+  if [[ "$report" == true ]]; then
+    personal_github api --method POST "repos/$repo/statuses/$sha" \
+      -f state="$state" -f context='Mac / Plaza Sprint' -f description="$description" --silent
+  fi
+}
+if [[ "$report" == true ]]; then
+  if [[ -n "$(git status --porcelain)" ]]; then
+    echo 'Use a fresh worktree to report results for an exact commit. Local runs can omit --report.' >&2
+    exit 1
+  fi
+  head="$(personal_github api "repos/$repo/branches/$branch" --jq .commit.sha)"
+  if [[ "$sha" != "$head" ]]; then
+    echo "Refusing to report a different checkout as the Mac preview." >&2
+    exit 1
+  fi
+fi
+mkdir -p artifacts
+step='environment'
+finish_mac_check() {
+  local rc=$?
+  if [[ $rc -ne 0 ]]; then
+    publish_result failure "Stopped at $step" || echo 'GitHub reporting unavailable. Local report retained.' >&2
+  fi
+  exit "$rc"
+}
+trap finish_mac_check EXIT
+publish_result pending 'Mac verification started'
+step='analyzer verification'
+./tools/install-unity-analyzers.sh
+step='simulation replay'
+./scripts/test-simulation
+step='editor import and GUID stability'
+./scripts/bootstrap-unity-project
+step='strict lint'
+./scripts/lint
+step='Unity compile'
+./scripts/compile
+step='EditMode'
+./scripts/test editmode
+step='PlayMode'
+./scripts/test playmode
+step='macOS build'
+./scripts/build macos
+app="builds/macos/NachosRumble.app"
+test -d "$app/Contents/MacOS"
+grep -Fq '[BuildPipelineTools] PASS: built' artifacts/logs/build-macos.log
+test "$(git rev-parse HEAD)" = "$sha"
+trap - EXIT
+publish_result success 'Import, lint, compile, both test suites and Mac build passed'
+printf 'Ready to play. Run open "%s"\n' "$app"

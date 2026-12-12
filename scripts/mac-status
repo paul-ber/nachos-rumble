@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+set -euo pipefail
+repo=paul-ber/nachos-rumble
+personal_github() {
+  gh auth status --hostname github.com >/dev/null 2>&1 || return 1
+  [[ "$(gh api user --jq .login)" == paul-ber ]] || return 1
+  gh auth status --hostname github.com >/dev/null 2>&1 || return 1
+  gh "$@"
+}
+sha="$(personal_github api "repos/$repo/branches/feat/mac-playtest" --jq .commit.sha)"
+printf '%s ' "$sha"
+personal_github api "repos/$repo/commits/$sha/status" \
+  --jq '([.statuses[] | select(.context == "Mac / Plaza Sprint")][0] | if . == null then "No Mac report yet" else [.state,.description,.updated_at] | @tsv end)'

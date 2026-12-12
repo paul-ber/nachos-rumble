@@ -100,7 +100,7 @@ namespace NachosRumble.Editor
                         if (
                             property.propertyType == SerializedPropertyType.ObjectReference
                             && property.objectReferenceValue == null
-                            && property.objectReferenceInstanceIDValue != 0
+                            && property.objectReferenceEntityIdValue != EntityId.None
                         )
                         {
                             issues.Add(

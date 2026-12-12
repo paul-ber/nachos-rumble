@@ -1,6 +1,7 @@
 using System.IO;
 using NachosRumble.Bootstrap;
 using UnityEditor;
+using UnityEditor.Build.Profile;
 using UnityEditor.SceneManagement;
 using UnityEditor.VersionControl;
 using UnityEngine;
@@ -44,6 +45,13 @@ namespace NachosRumble.Editor
             PlayerSettings.companyName = "NachosRumble";
             PlayerSettings.productName = "Nachos Rumble 2";
             PlayerSettings.runInBackground = true;
+
+            const int newInputSystem = 1;
+            using var settings = new SerializedObject(
+                BuildProfile.GetActiveComponent<PlayerSettings>()
+            );
+            settings.FindProperty("activeInputHandler").intValue = newInputSystem;
+            settings.ApplyModifiedPropertiesWithoutUndo();
         }
 
         private static void GenerateBootstrapScene()

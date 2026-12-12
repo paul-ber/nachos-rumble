@@ -1,29 +1,38 @@
-# Nachos Rumble 2
+# Plaza Sprint · Mac preview
 
-**Gate 1 approved on 2026-12-12.** Phase 3 design is in progress. Gameplay waits for Gate 2. See the [decision record](00-intent/gate-1-packet.md), [vision](00-intent/vision.md) and [source audit](research/old-project-audit.md).
+**Gate 2 is approved. Phase 4 is in progress.** This branch is a standalone integration preview for a Mac Codex session. Follow [the Mac handoff](mac-agent.md). Use the [Gate 2 record](https://github.com/paul-ber/nachos-rumble/blob/docs/gate-2-design/docs/design/gate-2-packet.md) and [task index](https://github.com/paul-ber/nachos-rumble/blob/docs/gate-2-design/docs/backlog-index.md) for scope. The owner reviews and merges the individual PRs. Keep this preview out of develop.
 
-## Completed
+## Implemented
 
-- Phase 0 scaffolding includes Unity editor scripts, assembly definitions, hooks, command wrappers, CI and release workflows. The public repo is under the approved personal account.
-- Phase 1 produced the [direction study](research/game-direction.md), [feel research](research/feel-references.md), [tool evaluations](research/tooling.md), [review](research/red-team-review.md), [cost audit](research/license-cost-audit.md) and [12 ADRs](adr/).
-- Paul confirmed his GitHub noreply identity, the public repository name and no project LICENSE. Fourteen original FBXs have owner approval and [manifest entries](../assets/manifest.yaml). No old source code or third-party animation pack was imported.
-- M1 includes both cameras and twelve choices. Target 120 FPS on a mid-range desktop and 240 FPS as a stretch goal. Both use native 1080p. Casting is deferred.
+- [Player motion](https://github.com/paul-ber/nachos-rumble/pull/6) includes fixed-step running, sprinting, crouching, air control, jump buffering and a short grace window at ledges.
+- [Plaza Sprint](https://github.com/paul-ber/nachos-rumble/pull/7) wires six sequential pickups, the original fighter, a timer, session record, retries, shoulder camera and first-person view into the generated scene.
+- [Editor setup](https://github.com/paul-ber/nachos-rumble/pull/5) supplies the approved analyzer, CLI installation and import verification. GitHub workflow permission was refreshed. [Hosted Unity CI](https://github.com/paul-ber/nachos-rumble/pull/2) still needs Unity credentials. A local Mac run is independent of those secrets.
 
-## Verification and blockers
+## Evidence
 
 | Check | State | Evidence |
 | --- | --- | --- |
-| FBX preservation | Passed | 3,604 arrays matched the read-only originals after sanitization. The palette is separate and remains excluded. |
-| Pre-bootstrap checks | Passed | Local lint in the existing pre-import mode, owner identity, and negative tests for raw Git blobs and mismatched LFS hashes. |
-| Strict hygiene | Failed | 45 files or folders await Unity-generated metadata. Keep the strict CI check. |
-| Editor, MCP, tests, builds and performance | Blocked | No editor or GPU on the Linux ARM64 host. The Mac specifications were supplied privately. |
-| Live Unity jobs | Blocked | No Unity secrets configured at inspection. |
-| Voice quality | Inconclusive | No takes auditioned. |
+| Movement and course rules | Passed | [Hosted .NET run](https://github.com/paul-ber/nachos-rumble/actions/runs/49012747153) and local replay at 60, 120, 144 and 240 render FPS. The terrain provider is synthetic. |
+| Mac handoff script | Passed under simulation | Stubbed command tests exercised no-report default, dirty and outdated checkout rejection, failure forwarding, and fixed status descriptions. No Mac was connected to the Linux host. |
+| Strict lint | Failed before editor import | The preview still needs 74 Unity-generated metadata paths. Run the editor bootstrap twice and compare the actual GUIDs. |
+| Editor, PlayMode, visuals, local player and performance | Blocked | Awaiting an activated Mac run. Check the capsule on stairs, the 100 camera changes, UI legibility, model pose, materials and the complete route. |
 
 ## Needs Paul
 
-Unity Hub sign-in and Personal activation on the Mac, then the Unity CI secrets in GitHub. Do not paste credentials in chat. Run the [bootstrap procedure](../README.md) on the Mac, generate real metadata and the bootstrap scene, and verify the editor and MCP before treating Phase 0 as complete.
+Use a personal Mac Codex session with the [handoff instructions](mac-agent.md). Handle Unity sign-in and activation. Public reporting is optional. Only enable it for reviewed revisions. No local logs or credentials belong on GitHub.
 
-## Publishing status
+## Sources
 
-GitHub rejected the initial branch update because the personal CLI lacks workflow permission. The four Actions files are held locally for a separate commit. Hosted checks and branch rules are pending.
+[Approved design](https://github.com/paul-ber/nachos-rumble/pull/1) · [Editor PR](https://github.com/paul-ber/nachos-rumble/pull/5) · [Course PR](https://github.com/paul-ber/nachos-rumble/pull/7)
+
+## Assumptions
+
+The practice course is single-player. Combat and internet sessions are future work.
+
+## Open Questions
+
+How does the project import and play on the target Mac?
+
+## Confidence
+
+Only the simulation logic and development checks have been exercised. Rendered frame rates are unmeasured.

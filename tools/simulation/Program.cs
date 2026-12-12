@@ -14,6 +14,10 @@ internal static class Program
     public static void Main()
     {
         ClockScenarios.Boundaries();
+        MovementScenarios.Run();
+        Console.WriteLine(
+            "PASS: movement replay, low clearance, jump buffer, ledge grace, sprint and braking."
+        );
         foreach (int fps in new[] { 60, 120, 144, 240 })
         {
             ClockScenarios.Replay(fps, false);

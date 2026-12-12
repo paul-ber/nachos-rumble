@@ -8,7 +8,7 @@ A friend joins with one code and can play on ordinary home internet.
 
 ## Approach and rejected alternatives
 
-Propose FishNet Free with a LAN transport first. Use a replaceable Relay adapter for private sessions after validation. Avoid paid hosting, accounts for friends and a persistent backend. A dedicated public service would add recurring operational risk.
+Start with the approved FishNet Free LAN transport. Use a replaceable Relay adapter for private sessions after validation. Avoid paid hosting, accounts for friends and a persistent backend. A dedicated public service would add recurring operational risk.
 
 Host creates an anonymous session and private listing, allocates seven guest places and shares a short lobby code. Client checks capacity, build and catalog before receiving the connection allocation. Show joining, timeout, expired, full and version-mismatch states with a return to entry. Cancel cleans up reservations. On host loss return everyone to a re-host prompt. A departing guest frees the slot. No mid-match migration in M1.
 

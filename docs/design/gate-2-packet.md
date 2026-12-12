@@ -1,12 +1,14 @@
 # Gate 2 · Design approval
 
-**Awaiting Paul.** Gate 1 approved the vision. This packet proposes how to build it. No gameplay has been implemented.
+**Approved by Paul on 2026-12-12.** Phase 4 implementation is authorized. Track evidence for each change in its PR.
 
 ## Decisions
 
-1. **Approve the [design and roadmap](../roadmap.md)?** I recommend one LAN match on the practice range first, then internet play and the full plaza. The internal session tests both cameras early. M1 still requires 12 playable choices, both modes, six modifiers and seven rounds.
-2. **Approve FishNet Free as the first new runtime dependency?** I recommend a pinned package after license and compatibility checks, with its local transport first. If declined, hold the networking task and continue offline features. Keep Relay, its adapter, Unity services, Animation Rigging, AI Navigation, VContainer, UniTask and Steam Audio pending separate review. No hosted account or license acceptance follows from this decision.
-3. **Approve the proposed playtest rules?** Use eight familiar arcade choices and four party originals, one inactive card per modifier slot and the last-place player as picker. The alternative is twelve familiar choices with the party effects confined to rule cards. Keep voices subtitled pending a successful audition.
+1. **Design and roadmap approved.** Start with a LAN match on the practice range, then test internet play and the full plaza. M1 retains both cameras, 12 weapons, both modes, six modifiers and seven rounds.
+2. **FishNet Free approved as the first new runtime dependency.** Pin the package after checking the exact release, license and Unity compatibility. Test its local transport first. Relay, its adapter, Unity services, Animation Rigging, AI Navigation, VContainer, UniTask and Steam Audio require separate review. No hosted service or new account has been authorized.
+3. **Playtest rules approved.** Use eight familiar arcade choices and four party originals. Offer one inactive card per modifier slot and let the last-place player pick. Keep subtitles while voice casting is deferred.
+
+Paul separately accepted the MIT terms for Microsoft.Unity.Analyzers 1.28.0 and approved storing the compile-time DLL and notice in Git LFS.
 
 ## What the first match proves
 
@@ -28,8 +30,8 @@ A pull request is the review unit. Paul publishes any release manually.
 
 ## Open Questions
 
-The decisions above remain with Paul. Separate follow-up approvals cover additional dependencies and external services.
+Which pinned FishNet release passes the LAN compatibility test? Additional dependencies and external services require separate approval.
 
 ## Confidence
 
-The proposal is ready for review. The largest unknowns are two-view content effort, cross-network join reliability and frame-time variance on the host.
+The largest unknowns are two-view content effort, cross-network join reliability and frame-time variance on the host.

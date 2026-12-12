@@ -2,11 +2,11 @@
 
 A multiplayer shooter built in **Unity 6.7 LTS (`6000.7.0f1`)** with URP and an agent-first engineering workflow, on a permanent **€0** budget.
 
-**Gate 1 approved.** Two to eight friends, first- and third-person views, and a choice between Classic free-for-all and seven rounds of changing rules. The player in last place gets the next pick.
+**Design approved.** Two to eight friends, first- and third-person views, and a choice between Classic free-for-all and seven rounds of changing rules. The player in last place gets the next pick.
 
-[Review Gate 2](docs/design/gate-2-packet.md) · [Roadmap](docs/roadmap.md) · [Tasks](docs/backlog-index.md) · [Build status and blockers](docs/STATUS.md)
+[Gate 2 decisions](docs/design/gate-2-packet.md) · [Roadmap](docs/roadmap.md) · [Tasks](docs/backlog-index.md) · [Build status and blockers](docs/STATUS.md)
 
-This is a pre-production project. Gameplay implementation awaits design approval. No playable build is available yet.
+Implementation has started with the simulation clock and assembly boundaries. No playable build is available yet.
 
 ## Code License
 
@@ -14,13 +14,7 @@ Paul has chosen to leave the repository without a `LICENSE` file for now. Origin
 
 ## Quickstart (macOS Apple Silicon)
 
-```bash
-./scripts/setup-mac.sh
-./scripts/bootstrap-unity-project
-./scripts/lint
-./scripts/compile
-./scripts/test editmode
-```
+While [the bootstrap PR](https://github.com/paul-ber/nachos-rumble/pull/5) is open, use its `feat/editor-bootstrap` branch for the first editor run. From the repo root, run `./scripts/setup-mac.sh`. Open Unity Hub, sign in, activate Personal and close the project before running `./scripts/verify-bootstrap`. Keep account details and local logs private. See [status](docs/STATUS.md) for verification requirements.
 
 ## Opening Unsigned Builds (Friends / Playtesters)
 

@@ -2,10 +2,39 @@
 
 Every third-party library, runtime package, model, or asset that requires license retention or attribution (such as Apache-2.0, MIT, BSD-3-Clause, or CC BY 4.0) is recorded here and cross-referenced against `assets/manifest.yaml` and `docs/adr/`.
 
-> **Status:** Pre-production (Phase 0–2). No third-party runtime packages or binary assets have been bundled into builds yet. Entries below will be populated as each approved dependency or asset enters `game/`.
+## Microsoft.Unity.Analyzers 1.28.0
 
-## Planned / Pending Gate Approval
+[NuGet release](https://www.nuget.org/packages/Microsoft.Unity.Analyzers/1.28.0) · [Upstream MIT terms](https://github.com/microsoft/Microsoft.Unity.Analyzers/blob/fd250c39b858921df0f9479926338b0bad6259fb/LICENSE)
 
-- **CoplayDev MCP for Unity (`v10.3.0`)** — MIT License (Editor-only dev tool, not shipped in player builds).
-- **Microsoft.Unity.Analyzers (`v1.28.0`)** — MIT License (Editor/compile-time Roslyn analyzer, not shipped in player builds).
-- Runtime dependencies (`FishNet` Apache-2.0, `VContainer` MIT, `UniTask` MIT, `Steam Audio` Apache-2.0, etc.) require Paul's approval before addition to `game/Packages/manifest.json`.
+Paul approved this development tool for compile-time use only. Keep the [notice](tools/notices/Microsoft.Unity.Analyzers.txt) with the DLL. Player builds must exclude it.
+
+```text
+The MIT License (MIT)
+
+Copyright (c) Microsoft Corporation.
+
+All rights reserved.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```
+
+## Other tools
+
+- CoplayDev MCP for Unity is an external MIT editor tool referenced via the package manager.
+- FishNet Free has design approval. Confirm the exact revision and license before import.

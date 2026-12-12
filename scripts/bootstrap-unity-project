@@ -1,29 +1,52 @@
 #!/usr/bin/env bash
+# Run twice and compare the metadata Unity actually produced.
 set -euo pipefail
-
-# Run once on a Unity-capable machine (macOS Apple Silicon or x86_64 Linux) after
-# installing Unity 6.7 LTS and activating the free Personal license.
-# Generates authentic Unity .meta files (never hand-written!) and creates the
-# empty Bootstrap.unity scene via the code-first editor generator.
-
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-# shellcheck source=scripts/_unity-env.sh
 source "${SCRIPT_DIR}/_unity-env.sh"
-
 require_unity_binary
+cd "$REPO_ROOT"
+logs="$REPO_ROOT/artifacts/logs"
+mkdir -p "$logs"
 
-LOG_DIR="${REPO_ROOT}/artifacts/logs"
-mkdir -p "$LOG_DIR"
-LOG_FILE="${LOG_DIR}/bootstrap-unity.log"
-
-echo "Bootstrapping Unity project at ${UNITY_PROJECT} using ${UNITY_BIN}..."
-"$UNITY_BIN" \
-  -batchmode \
-  -nographics \
-  -quit \
-  -projectPath "$UNITY_PROJECT" \
-  -executeMethod NachosRumble.Editor.BootstrapSceneGenerator.GenerateAll \
-  -logFile "$LOG_FILE"
-
-echo "PASS: Unity project bootstrapped (.meta files and Bootstrap.unity generated). Log: ${LOG_FILE}"
-echo "Now verify with: ./scripts/compile && ./scripts/test editmode && ./scripts/lint"
+# Clones without LFS filters may still contain pointers in the working tree.
+if git lfs ls-files | grep ' - ' >/dev/null; then
+  gh auth status --hostname github.com >/dev/null 2>&1
+  if [[ "$(gh api user --jq .login)" != "paul-ber" ]]; then
+    echo 'FAIL: select paul-ber before materializing Git LFS assets.' >&2
+    exit 1
+  fi
+  git lfs pull
+fi
+git lfs fsck
+for pass in 1 2; do
+  log="$logs/bootstrap-$pass.log"
+  echo "Unity import and bootstrap pass $pass of 2"
+  if ! "$UNITY_BIN" -batchmode -nographics -quit -projectPath "$UNITY_PROJECT" \
+    -executeMethod NachosRumble.Editor.BootstrapSceneGenerator.GenerateAll -logFile "$log"; then
+    echo "FAIL: Unity import failed. Inspect $log" >&2
+    exit 1
+  fi
+  if ! grep -Fq '[BootstrapSceneGenerator] Completed' "$log"; then
+    echo "FAIL: editor did not confirm bootstrap generation. Inspect $log" >&2
+    exit 1
+  fi
+  ./scripts/asset-hygiene
+  python3 - "$logs/bootstrap-$pass.guids" <<'PY'
+import pathlib, re, sys
+assets = pathlib.Path("game/Assets")
+scene = assets / "Scenes/Bootstrap.unity"
+if not scene.is_file() or not scene.stat().st_size:
+    sys.exit("FAIL: no generated Bootstrap scene")
+with open(sys.argv[1], "w", encoding="utf-8") as output:
+    for path in sorted(assets.rglob("*.meta")):
+        guid = re.search(r"^guid:\s*([0-9a-fA-F]{32})\s*$", path.read_text(), re.M)
+        if not guid:
+            sys.exit(f"FAIL: invalid GUID in {path}")
+        print(path, guid[1], file=output)
+PY
+done
+if ! diff -u "$logs/bootstrap-1.guids" "$logs/bootstrap-2.guids"; then
+  echo 'FAIL: Unity changed asset paths or GUIDs on the second import.' >&2
+  exit 1
+fi
+echo 'PASS: Unity imported twice with stable GUIDs and one enabled bootstrap scene.'

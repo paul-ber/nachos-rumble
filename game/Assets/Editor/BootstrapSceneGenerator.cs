@@ -5,6 +5,8 @@ using UnityEditor.SceneManagement;
 using UnityEditor.VersionControl;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.Rendering;
+using UnityEngine.Rendering.Universal;
 using UnityEngine.SceneManagement;
 
 namespace NachosRumble.Editor
@@ -18,6 +20,7 @@ namespace NachosRumble.Editor
         public static void GenerateAll()
         {
             ConfigureProjectSettings();
+            ConfigureRendering();
             GenerateBootstrapScene();
             AssetDatabase.SaveAssets();
             AssetDatabase.Refresh();
@@ -35,6 +38,37 @@ namespace NachosRumble.Editor
             Debug.Log(
                 "[BootstrapSceneGenerator] Completed project settings and Bootstrap.unity generation."
             );
+        }
+
+        private static void ConfigureRendering()
+        {
+            const string folder = "Assets/Settings";
+            const string rendererPath = folder + "/PlazaRenderer.asset";
+            const string pipelinePath = folder + "/PlazaPipeline.asset";
+            if (!AssetDatabase.IsValidFolder(folder))
+                AssetDatabase.CreateFolder("Assets", "Settings");
+            var renderer = AssetDatabase.LoadAssetAtPath<UniversalRendererData>(rendererPath);
+            if (!renderer)
+            {
+                renderer = ScriptableObject.CreateInstance<UniversalRendererData>();
+                AssetDatabase.CreateAsset(renderer, rendererPath);
+            }
+            var pipeline = AssetDatabase.LoadAssetAtPath<UniversalRenderPipelineAsset>(
+                pipelinePath
+            );
+            if (!pipeline)
+            {
+                pipeline = UniversalRenderPipelineAsset.Create(renderer);
+                pipeline.shadowDistance = 44f;
+                pipeline.msaaSampleCount = 2;
+                pipeline.supportsHDR = false;
+                AssetDatabase.CreateAsset(pipeline, pipelinePath);
+            }
+            PlayerSettings.colorSpace = ColorSpace.Linear;
+            GraphicsSettings.defaultRenderPipeline = pipeline;
+            QualitySettings.renderPipeline = pipeline;
+            if (GraphicsSettings.currentRenderPipeline != pipeline)
+                throw new System.InvalidOperationException("Plaza URP asset was not assigned.");
         }
 
         private static void ConfigureProjectSettings()

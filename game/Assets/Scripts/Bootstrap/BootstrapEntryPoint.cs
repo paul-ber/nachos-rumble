@@ -174,8 +174,13 @@ namespace NachosRumble.Bootstrap
                 : Mathf.MoveTowards(displayHeight, movement.Height, 7 * Time.unscaledDeltaTime);
             Vector3 feet = Vector3.Lerp(previous, current, clock.Interpolation);
             model.localScale = new Vector3(1, displayHeight / movement.Height, 1);
-            view.Present(feet, displayHeight, Time.unscaledDeltaTime);
             plaza.Animate(run.Next, Time.time);
+            view.Present(
+                feet,
+                displayHeight,
+                Time.unscaledDeltaTime,
+                run.Finished ? (Vector3?)null : plaza.ChipCenter
+            );
             hud.Show(
                 run,
                 view.ThirdPerson,

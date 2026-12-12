@@ -1,14 +1,20 @@
 # Mac playtest handoff
 
-Use the **feat/mac-playtest** branch of the personal public repo. It combines the course, simulation and editor fixes for a local test only. Keep review and merging in the individual PRs. This branch may contain unverified Unity code.
+The persistent Linux workspace owns implementation, simulation, visual and HUD changes, integration, review and merging. The Mac owns Unity verification and playtests only. Linux can keep coding while the Mac sleeps. Resume Mac checks when the laptop is awake.
+
+Use a fresh worktree at the exact integration revision supplied by the lead. The visual revision must include the approved import fixes from `63c81af`. Do not test a visual branch alone. Check that `game/Assets/Analyzers/Microsoft.Unity.Analyzers.dll.meta` exists before starting Unity. Stop and report a missing importer rather than creating a GUID.
 
 ## Task for a local Codex session
 
 1. Work only with the personal GitHub CLI account `paul-ber`. Check `gh auth status` before GitHub operations. Switch accounts if needed. Use the HTTPS repo `https://github.com/paul-ber/nachos-rumble.git`. Never post credentials, local paths, screenshots or raw logs.
 2. Use a fresh clone or isolated worktree of the owner-approved preview commit. Read AGENTS.md. Install missing tools with `./scripts/setup-mac.sh` if needed. Confirm the Unity editor version in `game/ProjectSettings/ProjectVersion.txt`. Let Paul handle Unity Hub sign-in, activation and any pending license acceptance. If tools are already installed, run `./scripts/configure-git-local`.
-3. With the project closed in Unity, run `./scripts/mac-playtest`. If Paul explicitly authorizes reporting, run `./scripts/mac-playtest --report` instead. It writes a GitHub commit status for the current preview SHA with a fixed stage description. No output files are uploaded. No GitHub Actions secrets are needed for this local run.
+3. With the project closed in Unity, run `./scripts/mac-playtest`. Use `--report` only for the published `feat/mac-playtest` head when Paul authorizes reporting. For separate integration revisions report via the confirmed Herdr thread instead. It writes a GitHub commit status for the current preview SHA with a fixed stage description. No output files are uploaded. No GitHub Actions secrets are needed for this local run.
 4. On success, open `builds/macos/NachosRumble.app` for Paul. Test the controls below. Inspect the console, Play mode and game view through MCP when available. Keep captures local. A passing build alone leaves visuals, camera feel and frame rates unverified.
-5. If blocked, record the exact failing step. Return a short sanitized diagnosis to Paul. Keep generated files for review in this worktree. Never handwrite Unity metadata or push generated files without review.
+5. Return a short sanitized result to the workspace session via Herdr. Include tested SHA, step, error code or pass counts, route time and any visual issues. Keep generated artifacts for review in the worktree. Leave code changes to Linux. Never handwrite Unity metadata or publish logs, builds or personal details.
+
+## Visual verification
+
+Run the new bootstrap twice. Confirm that the pipeline and renderer assets are stable and URP is active. Check the timer, pickup count, hint, both control rows and marker at 1280×800, 1920×1080 and a narrow window. Verify no overlap while paused, running or finished. Follow all six chips in both views. Test the sombrero from both shoulders, pass under the stage canopy, and check that the arch is legible in shadow. Record any missing materials and check for abrupt visibility transitions. Screenshots stay on the Mac unless explicitly approved.
 
 ## Two-way coordination
 

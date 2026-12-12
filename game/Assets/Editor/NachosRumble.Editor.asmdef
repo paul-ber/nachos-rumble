@@ -4,7 +4,9 @@
   "references": [
     "NachosRumble.Core",
     "NachosRumble.Bootstrap",
-    "Unity.InputSystem"
+    "Unity.InputSystem",
+    "Unity.RenderPipelines.Core.Runtime",
+    "Unity.RenderPipelines.Universal.Runtime"
   ],
   "includePlatforms": [
     "Editor"

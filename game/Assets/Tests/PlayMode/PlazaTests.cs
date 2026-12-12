@@ -3,8 +3,10 @@ using NachosRumble.Presentation;
 using NachosRumble.Simulation;
 using NUnit.Framework;
 using UnityEngine;
+using UnityEngine.Rendering;
 using UnityEngine.SceneManagement;
 using UnityEngine.TestTools;
+using UnityEngine.UIElements;
 
 namespace NachosRumble.Tests.PlayMode
 {
@@ -24,6 +26,35 @@ namespace NachosRumble.Tests.PlayMode
                 Assert.That(root, Is.Not.Null);
                 Assert.That(root.transform.Find("Golden nacho"), Is.Not.Null);
                 Assert.That(root.transform.Find("Sprint HUD"), Is.Not.Null);
+                var hud = root
+                    .transform.Find("Sprint HUD")
+                    .GetComponent<UIDocument>()
+                    .rootVisualElement;
+                yield return null;
+                var controls = hud.Q<Label>("movement-keys");
+                var shortcuts = hud.Q<Label>("view-keys");
+                Assert.That(controls.text, Does.Contain("SHIFT"));
+                Assert.That(shortcuts.text, Does.Contain("Shoulder"));
+                if (SystemInfo.graphicsDeviceType != GraphicsDeviceType.Null)
+                {
+                    Assert.That(controls.worldBound.height, Is.GreaterThan(0));
+                    Assert.That(
+                        shortcuts.worldBound.yMax,
+                        Is.LessThanOrEqualTo(hud.worldBound.yMax)
+                    );
+                    Assert.That(
+                        controls.worldBound.yMax,
+                        Is.LessThanOrEqualTo(shortcuts.worldBound.yMin + 1)
+                    );
+                    Assert.That(
+                        hud.Q<Label>("cue").worldBound.Overlaps(hud.Q<Label>("count").worldBound),
+                        Is.False
+                    );
+                    Assert.That(
+                        hud.Q<Label>("cue").worldBound.Overlaps(hud.Q<Label>("timer").worldBound),
+                        Is.False
+                    );
+                }
                 var host = root.transform.Find("Player capsule").gameObject;
                 var capsule = host.GetComponent<CharacterController>();
                 Assert.That(capsule, Is.Not.Null);
@@ -42,6 +73,31 @@ namespace NachosRumble.Tests.PlayMode
                 SceneManager.UnloadSceneAsync(scene);
             }
             yield return null;
+        }
+
+        [Test]
+        public void AvatarGivesWayToTheChipAndReturnsWhenClear()
+        {
+            var model = GameObject.CreatePrimitive(PrimitiveType.Cube);
+            model.layer = 2;
+            var renderer = model.GetComponent<Renderer>();
+            var camera = new GameObject("View").AddComponent<Camera>();
+            try
+            {
+                var view = new RunnerView(camera, model.transform, new ViewProfile());
+                var feet = new Vector3(200, 0, 0);
+                view.Present(feet, 1.85f, 1);
+                var behind = feet + (feet - camera.transform.position);
+                view.Present(feet, 1.85f, 1, behind);
+                Assert.That(renderer.shadowCastingMode, Is.EqualTo(ShadowCastingMode.ShadowsOnly));
+                view.Present(feet, 1.85f, 1, feet + Vector3.right * 8);
+                Assert.That(renderer.shadowCastingMode, Is.EqualTo(ShadowCastingMode.On));
+            }
+            finally
+            {
+                Object.Destroy(model);
+                Object.Destroy(camera.gameObject);
+            }
         }
 
         [UnityTest]

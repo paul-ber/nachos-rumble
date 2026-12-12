@@ -6,8 +6,9 @@ namespace NachosRumble.Presentation
     public sealed class ViewProfile
     {
         public float Sensitivity = 0.105f;
-        public float Distance = 3.3f;
-        public float Shoulder = 0.64f;
+        public float Distance = 3.85f;
+        public float Shoulder = 1.25f;
+        public float Lift = 0.72f;
         public float Recover = 10f;
         public float Fov = 78f;
     }
@@ -17,6 +18,8 @@ namespace NachosRumble.Presentation
         private readonly Camera lens;
         private readonly Transform model;
         private readonly ViewProfile profile;
+        private readonly Renderer[] avatarRenderers;
+        private bool hiddenByTarget;
         private float yaw,
             pitch,
             reach,
@@ -29,6 +32,7 @@ namespace NachosRumble.Presentation
             this.lens = lens;
             this.model = model;
             this.profile = profile;
+            avatarRenderers = model.GetComponentsInChildren<Renderer>(true);
             lens.nearClipPlane = 0.05f;
             lens.fieldOfView = profile.Fov;
             ThirdPerson = true;
@@ -38,7 +42,7 @@ namespace NachosRumble.Presentation
         public void Reset()
         {
             yaw = 0;
-            pitch = 7;
+            pitch = 12;
             reach = 0;
         }
 
@@ -52,11 +56,12 @@ namespace NachosRumble.Presentation
                 side = -side;
         }
 
-        public void Present(Vector3 feet, float height, float dt)
+        public void Present(Vector3 feet, float height, float dt, Vector3? chip = null)
         {
             Vector3 eye = feet + Vector3.up * (height - 0.19f);
             Quaternion rotation = Quaternion.Euler(pitch, yaw, 0);
-            Vector3 arm = rotation * new Vector3(side * profile.Shoulder, 0.28f, -profile.Distance);
+            Vector3 arm =
+                rotation * new Vector3(side * profile.Shoulder, profile.Lift, -profile.Distance);
             float allowed = ThirdPerson ? arm.magnitude : 0;
             Vector3 direction = arm.normalized;
             float halfHeight =
@@ -83,7 +88,41 @@ namespace NachosRumble.Presentation
             if (model.gameObject.activeSelf != visible)
                 model.gameObject.SetActive(visible);
             model.SetPositionAndRotation(feet, Facing);
-            lens.transform.SetPositionAndRotation(eye + direction * reach, rotation);
+            Vector3 position = eye + direction * reach;
+            lens.transform.SetPositionAndRotation(position, rotation);
+            // Hide only the local avatar when it crosses the line to the pickup.
+            // World geometry continues to occlude it. Hysteresis avoids flicker at the brim.
+            if (visible && chip.HasValue)
+            {
+                Vector3 toChip = chip.Value - position;
+                float distance = toChip.magnitude;
+                var ray = new Ray(position, toChip.normalized);
+                bool covered = false;
+                foreach (Renderer part in avatarRenderers)
+                {
+                    Bounds bounds = part.bounds;
+                    bounds.Expand(hiddenByTarget ? 0.32f : 0.12f);
+                    if (bounds.IntersectRay(ray, out float hitDistance) && hitDistance < distance)
+                    {
+                        covered = true;
+                        break;
+                    }
+                }
+                SetOcclusion(covered);
+            }
+            else
+                SetOcclusion(false);
+        }
+
+        private void SetOcclusion(bool covered)
+        {
+            if (hiddenByTarget == covered)
+                return;
+            hiddenByTarget = covered;
+            foreach (Renderer part in avatarRenderers)
+                part.shadowCastingMode = covered
+                    ? UnityEngine.Rendering.ShadowCastingMode.ShadowsOnly
+                    : UnityEngine.Rendering.ShadowCastingMode.On;
         }
     }
 }

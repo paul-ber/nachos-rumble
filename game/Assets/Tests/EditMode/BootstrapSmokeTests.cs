@@ -1,6 +1,7 @@
 using NachosRumble.Core;
 using NUnit.Framework;
 using UnityEditor;
+using UnityEngine.Rendering;
 
 namespace NachosRumble.Tests.EditMode
 {
@@ -46,6 +47,22 @@ namespace NachosRumble.Tests.EditMode
             {
                 Assert.That(importer.GetCompatibleWithPlatform(platform), Is.False);
             }
+        }
+
+        [Test]
+        public void GeneratedPipelineIsActive()
+        {
+            var active = GraphicsSettings.currentRenderPipeline;
+            Assert.That(active, Is.Not.Null);
+            Assert.That(active, Is.EqualTo(GraphicsSettings.defaultRenderPipeline));
+            Assert.That(
+                AssetDatabase.GetAssetPath(active),
+                Is.EqualTo("Assets/Settings/PlazaPipeline.asset")
+            );
+            Assert.That(
+                active.defaultMaterial.shader.name,
+                Does.StartWith("Universal Render Pipeline/")
+            );
         }
 
         [TestCase(0)]

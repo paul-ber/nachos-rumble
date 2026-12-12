@@ -38,12 +38,16 @@ namespace NachosRumble.Presentation
             hint,
             target,
             prompt,
-            record;
+            record,
+            controls,
+            shortcuts,
+            title;
         private readonly VisualElement[] pips;
         private readonly Font font;
         private readonly Color dark = new Color32(36, 24, 50, 244);
         private readonly Color yellow = new Color32(255, 217, 70, 255);
         private readonly VisualElement root;
+        private float markerTop;
         private long lastTime = -1,
             lastBest = -1;
         private int lastNext = -1,
@@ -73,67 +77,96 @@ namespace NachosRumble.Presentation
             document.panelSettings = panel;
             overlay.SetActive(true);
             root = document.rootVisualElement;
+            root.style.position = Position.Absolute;
+            root.style.left = root.style.right = root.style.top = root.style.bottom = 0;
             font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
-            Badge("PLAZA  /  SPRINT", 32, 30, 236, 44, 19, yellow, dark);
-            timer = Badge("0.00", 32, 74, 236, 70, 42, dark, Color.white);
-            record = Badge("", 32, 144, 236, 36, 16, dark, yellow);
-            status = Badge("", -1, 30, 250, 56, 21, dark, Color.white);
-            status.style.right = 32;
+            title = Badge("title", "PLAZA SPRINT", yellow, dark);
+            timer = Badge("timer", "0.00", dark, Color.white);
+            record = Badge("best", "", dark, yellow);
+            status = Badge("count", "", dark, Color.white);
             pips = new VisualElement[count];
             for (int i = 0; i < count; i++)
             {
-                var pip = new VisualElement();
+                var pip = new VisualElement { pickingMode = PickingMode.Ignore };
                 pip.style.position = Position.Absolute;
-                pip.style.right = 32 + (count - i - 1) * 42;
-                pip.style.top = 90;
-                pip.style.width = 40;
-                pip.style.height = 7;
                 root.Add(pip);
                 pips[i] = pip;
             }
-            hint = Badge("", -1, 30, 448, 44, 18, dark, yellow);
-            Center(hint, 448);
-            target = Badge("", 0, 0, 108, 36, 17, yellow, dark);
-            prompt = Badge("", -1, 0, 600, 76, 25, dark, yellow);
-            Center(prompt, 600);
-            prompt.style.top = Length.Percent(42);
-            var help = Badge(
-                "WASD  Move     SHIFT  Sprint     SPACE  Jump     C  Crouch     V  View     Q  Shoulder     R  Retry     ESC  Pause",
-                -1,
-                -1,
-                974,
-                42,
-                16,
+
+            hint = Badge("cue", "", dark, yellow);
+            target = Badge("marker", "", yellow, dark);
+            prompt = Badge("prompt", "", dark, yellow);
+            controls = Badge(
+                "movement-keys",
+                "WASD   Move      SHIFT   Sprint      SPACE   Jump      C   Crouch",
                 dark,
                 Color.white
             );
-            Center(help, 974);
-            help.style.bottom = 24;
+            shortcuts = Badge(
+                "view-keys",
+                "V   View       Q   Shoulder       R   Retry       ESC   Pause",
+                dark,
+                yellow
+            );
+            root.RegisterCallback<GeometryChangedEvent>(OnResize);
+            Layout(1440, 900);
         }
 
-        private static void Center(VisualElement element, int width)
+        private void OnResize(GeometryChangedEvent change)
         {
-            element.style.left = Length.Percent(50);
-            element.style.marginLeft = -width / 2f;
+            Layout(change.newRect.width, change.newRect.height);
         }
 
-        private Label Badge(string text, int x, int y, int w, int h, int size, Color bg, Color fg)
+        // Reserve disjoint bands for the stats, world marker and controls.
+        private void Layout(float width, float height)
         {
-            var label = new Label(text) { pickingMode = PickingMode.Ignore };
+            if (!(width > 0 && height > 0))
+                return;
+            float k = Mathf.Min(1.18f, width / 960f, height / 590f);
+            float w = width / k;
+            float h = height / k;
+            float middle = w * 0.5f;
+            void Place(VisualElement item, float x, float y, float sx, float sy, float size)
+            {
+                var style = item.style;
+                style.left = x * k;
+                style.top = y * k;
+                style.width = sx * k;
+                style.height = sy * k;
+                style.fontSize = size * k;
+            }
+
+            Place(title, 22, 20, 188, 32, 16);
+            Place(timer, 22, 52, 188, 49, 33);
+            Place(record, 22, 101, 188, 28, 15);
+            Place(status, w - 240, 20, 218, 42, 17);
+            for (int i = 0; i < pips.Length; i++)
+            {
+                float pitch = 220f / pips.Length;
+                Place(pips[i], w - 240 + i * pitch, 66, pitch - 2, 6, 1);
+            }
+            Place(hint, middle - 198, 20, 396, 42, 17);
+            Place(prompt, middle - 285, h * 0.48f - 35, 570, 70, 24);
+            Place(controls, middle - 332, h - 90, 664, 36, 17);
+            Place(shortcuts, middle - 332, h - 54, 664, 34, 16);
+            Place(target, 0, 0, 100, 34, 17);
+            markerTop = 144 * k;
+        }
+
+        private Label Badge(string name, string text, Color bg, Color fg)
+        {
+            var label = new Label(text) { name = name, pickingMode = PickingMode.Ignore };
             var style = label.style;
             style.position = Position.Absolute;
-            if (x >= 0)
-                style.left = x;
-            if (y >= 0)
-                style.top = y;
-            style.width = w;
-            style.height = h;
-            style.fontSize = size;
+            style.whiteSpace = WhiteSpace.NoWrap;
+            style.overflow = Overflow.Hidden;
             style.unityFont = font;
             style.unityFontStyleAndWeight = FontStyle.Bold;
             style.unityTextAlign = TextAnchor.MiddleCenter;
             style.backgroundColor = bg;
             style.color = fg;
+            style.paddingLeft = style.paddingRight = style.paddingTop = style.paddingBottom = 0;
+            style.marginLeft = style.marginRight = style.marginTop = style.marginBottom = 0;
             root.Add(label);
             return label;
         }
@@ -167,7 +200,8 @@ namespace NachosRumble.Presentation
                         + "     "
                         + TimeText(run.Elapsed)
                         + " s     /     R to retry";
-                target.style.display = run.Finished ? DisplayStyle.None : DisplayStyle.Flex;
+                target.style.display =
+                    run.Finished || !captured ? DisplayStyle.None : DisplayStyle.Flex;
                 lastDistance = -1;
             }
             if (lastTime != run.Elapsed)
@@ -180,7 +214,7 @@ namespace NachosRumble.Presentation
                 lastBest = run.Best;
                 record.text = lastBest == 0 ? "BEST    —" : "BEST    " + TimeText(lastBest);
             }
-            if (run.Finished || root.layout.width <= 0 || float.IsNaN(root.layout.width))
+            if (run.Finished || !captured || !(markerTop > 0) || !(root.layout.width > 0))
                 return;
             Vector3 v = camera.WorldToViewportPoint(destination);
             int direction =
@@ -190,13 +224,14 @@ namespace NachosRumble.Presentation
                 : 0;
             if (v.z < 0)
                 v = new Vector3(direction, 0.5f, 0);
-            float x = Mathf.Clamp(v.x * root.layout.width, 75, root.layout.width - 75);
+            float k = markerTop / 144f;
+            float x = Mathf.Clamp(v.x * root.layout.width, 68 * k, root.layout.width - 68 * k);
             float y = Mathf.Clamp(
-                (1 - v.y) * root.layout.height - 88,
-                120,
-                root.layout.height - 125
+                (1 - v.y) * root.layout.height - 82 * k,
+                markerTop,
+                root.layout.height - 140 * k
             );
-            target.style.left = x - 54;
+            target.style.left = x - 50 * k;
             target.style.top = y;
             int metres = Mathf.CeilToInt(Vector3.Distance(camera.transform.position, destination));
             int key = Mathf.Clamp(metres, 0, 63) * 3 + direction + 1;

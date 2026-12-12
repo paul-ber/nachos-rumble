@@ -11,6 +11,7 @@ The repository is the system of record. Read `docs/STATUS.md` first to resume wi
    - Always check `gh auth status` (`paul-ber` active) before GitHub operations.
    - Use HTTPS remotes authenticated via `gh auth git-credential`, never SSH.
    - Local git config only (never global): `user.name = "Paul"`, `user.email = "95321894+paul-ber@users.noreply.github.com"`, `core.hooksPath = .githooks`. Run `./scripts/configure-git-local`.
+   - All authors and ordinary committers must use the personal noreply address. For an owner-authored PR from this repo, use `gh pr merge --squash --match-head-commit <reviewed-sha> --author-email 95321894+paul-ber@users.noreply.github.com` and end the subject with `(#<PR number>)`. Only a verified GitHub-signed single-parent merge into develop or main by the owner may use GitHub as committer. See `scripts/check-commit-identity`. Unavailable verification fails the check.
    - Never register self-hosted CI runners on this public repo.
 4. **Approval gates & human judgment.**
    - Paul approved Gate 2 and delegated code review and merging to Codex. Review the diff, verify the task criteria and squash-merge the reviewed commit into `develop` via a PR. Do not bypass branch protections or failed checks. Keep branches unless Paul authorizes deletion.

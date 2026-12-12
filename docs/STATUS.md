@@ -16,6 +16,8 @@ Each row describes the linked branch. Codex reviews and merges its own PRs. The 
 
 | Check | State | Evidence |
 | --- | --- | --- |
+| Merge identity | Passed locally | [PR #1](https://github.com/paul-ber/nachos-rumble/pull/1) was squash-merged into develop at `83b1aad`. GitHub verified its own signature and the personal author identity. Check the signed merge against the [GitHub signature fields](https://docs.github.com/en/graphql/reference/git#gitsignature) and the [merged PR](https://docs.github.com/en/graphql/reference/pulls#pullrequest). |
+| Mac preview | Local fixes reported | The Mac agent reported a failed clean import at `893c4c1`, then 14 EditMode and 3 PlayMode tests, a local arm64 build and six pickups after local fixes. Reproduce on a clean checkout before declaring the pushed revision green. |
 | Original assets | Passed | The 14 FBXs match 3,604 original data arrays. Personal paths were sanitized. The separate palette stays excluded. |
 | BOOT1 tooling | Passed locally | [PR #5](https://github.com/paul-ber/nachos-rumble/pull/5) includes the approved MIT analyzer, notice, SHA-256 checks and a two-pass bootstrap. Verified LFS and rejection of a modified DLL. |
 | BOOT1 live editor | Blocked | No supported Unity Editor on the Linux ARM64 host. The Mac must generate the scene and metadata. |

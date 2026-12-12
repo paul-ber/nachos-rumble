@@ -25,7 +25,7 @@ jobs:
         with:
           lfs: false
           persist-credentials: false
-      - uses: actions/setup-dotnet@3d04dc14e1ee0c92ce9ffdebc079151d83538df0 # v5.2.0
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
         with:
           dotnet-version: "10.0.x"
       - run: ./scripts/test-simulation

@@ -20,7 +20,7 @@ Every check must be recorded as `passed`, `failed`, `blocked`, or `inconclusive`
 ## Public Repo, License & Cost Checklist
 
 - [ ] Zero secrets, personal emails, local user paths, or work references.
-- [ ] Commit author/committer email is `95321894+paul-ber@users.noreply.github.com`.
+- [ ] Authors and ordinary committers use `95321894+paul-ber@users.noreply.github.com`. GitHub squash merges must pass the signed PR check.
 - [ ] Any new binary asset is tracked in Git LFS and logged in `assets/manifest.yaml` with `commercial_use: true`, `eu_valid: true`, and `redistributable_public_repo: true`.
 - [ ] Any new third-party dependency has an approved ADR (€0 permanently).
 - [ ] `docs/STATUS.md` updated if phase/blockers changed.

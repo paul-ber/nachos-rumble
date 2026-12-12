@@ -1,0 +1,30 @@
+name: Identity policy tests
+on:
+  pull_request:
+    branches: [develop, main]
+    paths:
+      - scripts/check-commit-identity
+      - tools/tests/test_commit_identity.py
+      - .github/workflows/identity.yml
+permissions:
+  contents: read
+  pull-requests: read
+jobs:
+  policy:
+    name: Identity policy and signed merge verification
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          lfs: false
+          persist-credentials: false
+      - run: python3 tools/tests/test_commit_identity.py
+      - name: Check the PR and a real signed squash merge
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BASE: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          ./scripts/check-commit-identity --range "$BASE..$HEAD_SHA"
+          ./scripts/check-commit-identity --range '83b1aad40df4b298b91deda3d9944c001da60125^!'

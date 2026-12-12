@@ -28,6 +28,17 @@ jobs:
       contents: read
       checks: write
     steps:
+      - name: Verify Unity Personal configuration before downloading assets
+        env:
+          HAS_LICENSE: ${{ secrets.UNITY_LICENSE != '' }}
+          HAS_EMAIL: ${{ secrets.UNITY_EMAIL != '' }}
+          HAS_PASSWORD: ${{ secrets.UNITY_PASSWORD != '' }}
+        run: |
+          if [[ "$HAS_LICENSE" != true || "$HAS_EMAIL" != true || "$HAS_PASSWORD" != true ]]; then
+            echo "::error::Unity Personal credentials unavailable. Configure UNITY_LICENSE, UNITY_EMAIL and UNITY_PASSWORD for trusted runs. Never supply secrets to fork PRs."
+            exit 1
+          fi
+
       - name: Checkout repository (without LFS pull)
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -82,7 +93,6 @@ jobs:
           projectPath: ${{ env.UNITY_PROJECT_PATH }}
           unityVersion: auto
           testMode: all
-          coverageEnabled: false
           githubToken: ${{ secrets.GITHUB_TOKEN }}
           checkName: Unity Test Results
 

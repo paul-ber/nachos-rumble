@@ -32,6 +32,12 @@ Each row describes the linked branch. Codex reviews and merges its own PRs. The 
 1. Start a Mac-local agent with [the preview handoff](https://github.com/paul-ber/nachos-rumble/blob/feat/mac-playtest/docs/mac-agent.md). It can install Unity and run local checks. Handle any macOS approval dialogs, Unity sign-in and Personal activation. The local run works independently of GitHub Actions secrets.
 2. After activating Unity Personal, follow [GameCI activation](https://game.ci/docs/github/activation/) to configure `UNITY_LICENSE`, `UNITY_EMAIL` and `UNITY_PASSWORD` privately in [GitHub Actions secrets](https://github.com/paul-ber/nachos-rumble/settings/secrets/actions). Never share values or license files in chat, commits or logs.
 
+## Mac and workspace handoff
+
+Keep the lead Codex session on the persistent workspace. The local agent runs the approved preview when the Mac is awake. It can install Unity through the setup script. Use the [Mac handoff](https://github.com/paul-ber/nachos-rumble/blob/feat/mac-playtest/docs/mac-agent.md) for opt-in commit status reporting. The lead session can read that status with `./scripts/mac-status` on the same branch.
+
+When both agents can reach the same [Herdr server](https://herdr.dev/tui/docs/persistence-remote/), a remote workspace terminal can also read the lead agent’s recent output and submit a short follow-up. Verify the target’s identity with `herdr agent get` first. Herdr pane IDs belong to a server. A local terminal on a different machine may point to an unrelated pane with the same ID. Use a fixed message asking the lead to check the result. Keep terminal contents, user paths and connection details out of the repository. See [Herdr CLI](https://herdr.dev/tui/docs/cli-reference/#agents).
+
 ## Next verification
 
 Use [the Mac test branch](https://github.com/paul-ber/nachos-rumble/tree/feat/mac-playtest) for integrated testing only. [Movement](https://github.com/paul-ber/nachos-rumble/pull/6) and [Plaza Sprint](https://github.com/paul-ber/nachos-rumble/pull/7) have [hosted simulation evidence](https://github.com/paul-ber/nachos-rumble/actions/runs/49012747153). Test the actual Unity player and recover the editor-generated files on the corresponding feature branches. Codex should retarget each stacked PR to develop after its prerequisite lands and verify the resulting diff before merging.

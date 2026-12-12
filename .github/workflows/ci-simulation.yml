@@ -17,3 +17,15 @@ jobs:
           persist-credentials: false
       - run: ./scripts/check-assemblies
       - run: python3 tools/tests/test_assemblies.py
+  simulation:
+    name: Fixed tick replay
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          lfs: false
+          persist-credentials: false
+      - uses: actions/setup-dotnet@3d04dc14e1ee0c92ce9ffdebc079151d83538df0 # v5.2.0
+        with:
+          dotnet-version: "10.0.x"
+      - run: ./scripts/test-simulation

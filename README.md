@@ -2,7 +2,11 @@
 
 A multiplayer shooter built in **Unity 6.7 LTS (`6000.7.0f1`)** with URP and an agent-first engineering workflow, on a permanent **€0** budget.
 
-> **Status:** Pre-production (Phase 0 bootstrap + Phase 1 discovery + Phase 2 intent). No gameplay code is written before Gate 2 approval. See [`docs/STATUS.md`](docs/STATUS.md).
+**Gate 1 approved.** Two to eight friends, first- and third-person views, and a choice between Classic free-for-all and seven rounds of changing rules. The player in last place gets the next pick.
+
+[Review Gate 2](docs/design/gate-2-packet.md) · [Roadmap](docs/roadmap.md) · [Tasks](docs/backlog-index.md) · [Build status and blockers](docs/STATUS.md)
+
+This is a pre-production project. Gameplay implementation awaits design approval. No playable build is available yet.
 
 ## Code License
 
@@ -20,11 +24,7 @@ Paul has chosen to leave the repository without a `LICENSE` file for now. Origin
 
 ## Opening Unsigned Builds (Friends / Playtesters)
 
-Because this project operates at €0 with no paid code-signing certificates, GitHub Release builds are unsigned:
-
-- **macOS (ad-hoc signed, not notarized):** Unzip the archive, move the `.app` to Applications (or Desktop), then either right-click -> **Open** (or open **System Settings -> Privacy & Security -> Open Anyway** after the first Gatekeeper prompt), or remove the quarantine flag in Terminal: `xattr -dr com.apple.quarantine "/path/to/NachosRumble.app"`.
-- **Windows (unsigned, triggers SmartScreen):** Unzip the archive, run `NachosRumble.exe`, click **More info** on the Microsoft Defender SmartScreen prompt, then click **Run anyway**. Always verify the download against the `SHA256SUMS.txt` file attached to the GitHub Release.
-- **Linux / Steam Deck:** Unzip the archive, make the binary executable (`chmod +x NachosRumble.x86_64`), and run `./NachosRumble.x86_64`.
+For the proposed desktop distributions, see [packaging, checksum verification and platform opening steps](docs/design/18-release.md). Paul publishes releases manually.
 
 ## Repository Guide
 

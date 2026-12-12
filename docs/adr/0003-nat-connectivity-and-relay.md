@@ -102,7 +102,7 @@ To ensure automated agents, CI pipelines, and playtests never burn through Unity
 
 - **Never use Unity Relay in CI or automated agent tests**: All automated tests and local editor multi-client runs must default to `Tugboat` on `127.0.0.1`. Gate Relay initialization behind an explicit runtime toggle/environment flag.
 - **No Payment Method Policy**: Leave payment information unset on the Unity Gaming Services organization so any accidental spike triggers a hard service block rather than a bill.
-- **Bandwidth Budget Discipline**: Enforce a client/server tick rate and snapshot compression budget targeting ≤25 KB/s per client (~0.72 GiB/hour for 8 players), and log bytes sent/received per match locally so playtesters can monitor consumption.
+- **Bandwidth Budget Discipline**: Enforce a client/server tick rate and snapshot compression budget targeting ≤25 KB/s per client (~0.59 GiB/hour for seven guests plus the host), and log bytes sent/received per match locally so playtesters can monitor consumption.
 - **Monthly Dashboard Check**: Check the Unity Cloud Dashboard Relay usage metrics before major playtest weekends; if monthly usage exceeds 75% (112 GiB), switch playtests to Direct IP / ZeroTier fallback until the monthly counter resets.
 - **Data & Output Terms**: Relay only forwards opaque gameplay packets and does not store game state or player PII.
 

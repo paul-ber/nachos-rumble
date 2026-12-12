@@ -4,7 +4,9 @@
   "references": [
     "UnityEngine.TestRunner",
     "NachosRumble.Core",
-    "NachosRumble.Bootstrap"
+    "NachosRumble.Bootstrap",
+    "NachosRumble.Presentation",
+    "NachosRumble.Simulation"
   ],
   "includePlatforms": [],
   "excludePlatforms": [],

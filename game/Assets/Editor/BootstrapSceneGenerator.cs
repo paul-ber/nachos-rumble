@@ -2,7 +2,9 @@ using System.IO;
 using NachosRumble.Bootstrap;
 using UnityEditor;
 using UnityEditor.SceneManagement;
+using UnityEditor.VersionControl;
 using UnityEngine;
+using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
 
 namespace NachosRumble.Editor
@@ -46,12 +48,25 @@ namespace NachosRumble.Editor
             );
 
             var bootstrapObject = new GameObject("Bootstrap");
-            bootstrapObject.AddComponent<BootstrapEntryPoint>();
+            var entry = bootstrapObject.AddComponent<BootstrapEntryPoint>();
 
             var cameraObject = new GameObject("Main Camera");
             cameraObject.tag = "MainCamera";
-            cameraObject.AddComponent<Camera>();
+            var camera = cameraObject.AddComponent<Camera>();
             cameraObject.AddComponent<AudioListener>();
+            var controls = AssetDatabase.LoadAssetAtPath<InputActionAsset>(
+                "Assets/Controls/Plaza.inputactions"
+            );
+            var avatar = AssetDatabase.LoadAssetAtPath<GameObject>(
+                "Assets/Art/Characters/Original/Player.fbx"
+            );
+            if (controls == null || avatar == null)
+            {
+                throw new IOException(
+                    "Missing Plaza actions or original Player.fbx. Check the import log and LFS."
+                );
+            }
+            entry.Configure(camera, controls, avatar);
 
             EditorSceneManager.SaveScene(scene, BootstrapScenePath);
             EditorBuildSettings.scenes = new[]

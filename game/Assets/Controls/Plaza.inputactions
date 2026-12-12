@@ -1,0 +1,168 @@
+{
+  "name": "Plaza",
+  "maps": [
+    {
+      "name": "Run",
+      "actions": [
+        {
+          "name": "Move",
+          "type": "Value",
+          "expectedControlType": "Vector2"
+        },
+        {
+          "name": "Look",
+          "type": "Value",
+          "expectedControlType": "Vector2"
+        },
+        {
+          "name": "Jump",
+          "type": "Button",
+          "expectedControlType": "Button"
+        },
+        {
+          "name": "Sprint",
+          "type": "Button",
+          "expectedControlType": "Button"
+        },
+        {
+          "name": "Crouch",
+          "type": "Button",
+          "expectedControlType": "Button"
+        },
+        {
+          "name": "View",
+          "type": "Button",
+          "expectedControlType": "Button"
+        },
+        {
+          "name": "Shoulder",
+          "type": "Button",
+          "expectedControlType": "Button"
+        },
+        {
+          "name": "Restart",
+          "type": "Button",
+          "expectedControlType": "Button"
+        },
+        {
+          "name": "Release",
+          "type": "Button",
+          "expectedControlType": "Button"
+        },
+        {
+          "name": "Capture",
+          "type": "Button",
+          "expectedControlType": "Button"
+        }
+      ],
+      "bindings": [
+        {
+          "name": "WASD",
+          "path": "2DVector",
+          "action": "Move",
+          "isComposite": true,
+          "isPartOfComposite": false
+        },
+        {
+          "name": "up",
+          "path": "<Keyboard>/w",
+          "action": "Move",
+          "isComposite": false,
+          "isPartOfComposite": true
+        },
+        {
+          "name": "down",
+          "path": "<Keyboard>/s",
+          "action": "Move",
+          "isComposite": false,
+          "isPartOfComposite": true
+        },
+        {
+          "name": "left",
+          "path": "<Keyboard>/a",
+          "action": "Move",
+          "isComposite": false,
+          "isPartOfComposite": true
+        },
+        {
+          "name": "right",
+          "path": "<Keyboard>/d",
+          "action": "Move",
+          "isComposite": false,
+          "isPartOfComposite": true
+        },
+        {
+          "name": "",
+          "path": "<Mouse>/delta",
+          "action": "Look",
+          "isComposite": false,
+          "isPartOfComposite": false
+        },
+        {
+          "name": "",
+          "path": "<Keyboard>/space",
+          "action": "Jump",
+          "isComposite": false,
+          "isPartOfComposite": false
+        },
+        {
+          "name": "",
+          "path": "<Keyboard>/leftShift",
+          "action": "Sprint",
+          "isComposite": false,
+          "isPartOfComposite": false
+        },
+        {
+          "name": "",
+          "path": "<Keyboard>/c",
+          "action": "Crouch",
+          "isComposite": false,
+          "isPartOfComposite": false
+        },
+        {
+          "name": "",
+          "path": "<Keyboard>/v",
+          "action": "View",
+          "isComposite": false,
+          "isPartOfComposite": false
+        },
+        {
+          "name": "",
+          "path": "<Keyboard>/q",
+          "action": "Shoulder",
+          "isComposite": false,
+          "isPartOfComposite": false
+        },
+        {
+          "name": "",
+          "path": "<Keyboard>/r",
+          "action": "Restart",
+          "isComposite": false,
+          "isPartOfComposite": false
+        },
+        {
+          "name": "",
+          "path": "<Keyboard>/escape",
+          "action": "Release",
+          "isComposite": false,
+          "isPartOfComposite": false
+        },
+        {
+          "name": "",
+          "path": "<Mouse>/leftButton",
+          "action": "Capture",
+          "isComposite": false,
+          "isPartOfComposite": false
+        },
+        {
+          "name": "",
+          "path": "<Keyboard>/leftCtrl",
+          "action": "Crouch",
+          "isComposite": false,
+          "isPartOfComposite": false
+        }
+      ]
+    }
+  ],
+  "controlSchemes": []
+}

@@ -3,7 +3,8 @@
   "rootNamespace": "NachosRumble.Editor",
   "references": [
     "NachosRumble.Core",
-    "NachosRumble.Bootstrap"
+    "NachosRumble.Bootstrap",
+    "Unity.InputSystem"
   ],
   "includePlatforms": [
     "Editor"

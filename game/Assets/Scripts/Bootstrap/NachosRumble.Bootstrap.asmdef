@@ -2,7 +2,10 @@
   "name": "NachosRumble.Bootstrap",
   "rootNamespace": "NachosRumble.Bootstrap",
   "references": [
-    "NachosRumble.Core"
+    "NachosRumble.Core",
+    "NachosRumble.Presentation",
+    "NachosRumble.Simulation",
+    "Unity.InputSystem"
   ],
   "includePlatforms": [],
   "excludePlatforms": [],

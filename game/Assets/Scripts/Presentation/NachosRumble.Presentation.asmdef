@@ -3,7 +3,8 @@
   "rootNamespace": "NachosRumble.Presentation",
   "references": [
     "NachosRumble.Core",
-    "NachosRumble.Simulation"
+    "NachosRumble.Simulation",
+    "Unity.InputSystem"
   ],
   "includePlatforms": [],
   "excludePlatforms": [],

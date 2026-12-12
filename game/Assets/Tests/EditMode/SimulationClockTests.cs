@@ -18,6 +18,9 @@ namespace NachosRumble.Tests.EditMode
         public void HandlesTimeBoundariesAndDebt() => ClockScenarios.Boundaries();
 
         [Test]
+        public void RunTracksPersonalBest() => RunScenarios.Verify();
+
+        [Test]
         public void MovementIsStableAcrossFrameRates() => MovementScenarios.Run();
     }
 }

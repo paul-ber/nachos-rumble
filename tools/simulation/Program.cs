@@ -15,6 +15,8 @@ internal static class Program
     {
         ClockScenarios.Boundaries();
         MovementScenarios.Run();
+        RunScenarios.Verify();
+        Console.WriteLine("PASS: ordered pickups, timer, restart and personal best.");
         Console.WriteLine(
             "PASS: movement replay, low clearance, jump buffer, ledge grace, sprint and braking."
         );

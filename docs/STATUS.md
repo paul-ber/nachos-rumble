@@ -1,6 +1,6 @@
 # Nachos Rumble 2
 
-**Gate 1 approved on 2026-12-12.** Phase 3 design is in progress. Gameplay waits for Gate 2. See the [decision record](00-intent/gate-1-packet.md), [vision](00-intent/vision.md) and [source audit](research/old-project-audit.md).
+**Phase 4 started on 2026-12-12.** Paul [approved Gate 2](design/gate-2-packet.md) and FishNet Free for the LAN milestone. The package has not been added. M0 remains open. See the [decision record](00-intent/gate-1-packet.md), [vision](00-intent/vision.md) and [source audit](research/old-project-audit.md).
 
 ## Completed
 
@@ -8,22 +8,54 @@
 - Phase 1 produced the [direction study](research/game-direction.md), [feel research](research/feel-references.md), [tool evaluations](research/tooling.md), [review](research/red-team-review.md), [cost audit](research/license-cost-audit.md) and [12 ADRs](adr/).
 - Paul confirmed his GitHub noreply identity, the public repository name and no project LICENSE. Fourteen original FBXs have owner approval and [manifest entries](../assets/manifest.yaml). No old source code or third-party animation pack was imported.
 - M1 includes both cameras and twelve choices. Target 120 FPS on a mid-range desktop and 240 FPS as a stretch goal. Both use native 1080p. Casting is deferred.
+- Phase 3 includes [18 feature designs and budgets](roadmap.md) and [72 tasks](backlog-index.md). The first work is editor bootstrap and hosted verification.
 
-## Verification and blockers
+## Implementation and evidence
+
+Each row describes the linked branch. Codex reviews and merges its own PRs. The core work can be tested independently with .NET while BOOT1 and BOOT2 are pending.
 
 | Check | State | Evidence |
 | --- | --- | --- |
-| FBX preservation | Passed | 3,604 arrays matched the read-only originals after sanitization. The palette is separate and remains excluded. |
-| Pre-bootstrap checks | Passed | Local lint in the existing pre-import mode, owner identity, and negative tests for raw Git blobs and mismatched LFS hashes. |
-| Strict hygiene | Failed | 45 files or folders await Unity-generated metadata. Keep the strict CI check. |
-| Editor, MCP, tests, builds and performance | Blocked | No editor or GPU on the Linux ARM64 host. The Mac specifications were supplied privately. |
-| Live Unity jobs | Blocked | No Unity secrets configured at inspection. |
-| Voice quality | Inconclusive | No takes auditioned. |
+| Original assets | Passed | The 14 FBXs match 3,604 original data arrays. Personal paths were sanitized. The separate palette stays excluded. |
+| BOOT1 tooling | Passed locally | [PR #5](https://github.com/paul-ber/nachos-rumble/pull/5) includes the approved MIT analyzer, notice, SHA-256 checks and a two-pass bootstrap. Verified LFS and rejection of a modified DLL. |
+| BOOT1 live editor | Blocked | No supported Unity Editor on the Linux ARM64 host. The Mac must generate the scene and metadata. |
+| BOOT2 authorization | Passed | The personal CLI now has workflow permission. [PR #2](https://github.com/paul-ber/nachos-rumble/pull/2) published four workflows. [CodeQL passed](https://github.com/paul-ber/nachos-rumble/actions/runs/49011155719). |
+| BOOT2 fast check | Failed | [Strict hygiene](https://github.com/paul-ber/nachos-rumble/actions/runs/49011155638) reported 45 missing metadata paths on the CI branch. New assets on other branches also need their own metadata. |
+| BOOT2 Unity test job | Failed | [Configuration check](https://github.com/paul-ber/nachos-rumble/actions/runs/49011155633) confirmed missing credentials. EditMode, PlayMode and desktop build evidence is blocked. |
+| CORE1 boundaries | Passed for static checks | [PR #3](https://github.com/paul-ber/nachos-rumble/pull/3) checks eight assembly definitions with six positive and negative tests. Unity compilation remains blocked. |
+| CORE2 timing | Passed for .NET | [PR #4](https://github.com/paul-ber/nachos-rumble/pull/4) and [hosted replay](https://github.com/paul-ber/nachos-rumble/actions/runs/49011600766). Run `./scripts/test-simulation` on the clock branch. Eight scenarios at 60, 120, 144 and 240 render FPS reproduced 600 ordered events and identical scores. The 500 ms stall preserved debt. Clock-only allocation was zero across 240,000 calls. |
+| Gameplay performance | Inconclusive | Simulation replay does not measure rendering, networking or GPU work. Both frame-rate goals need real hardware. |
+| Branch protection | Partial | Ruleset 29374484 requires PRs and prevents deletion and force pushes on both branches. Required checks await working workflows. |
 
 ## Needs Paul
 
-Unity Hub sign-in and Personal activation on the Mac, then the Unity CI secrets in GitHub. Do not paste credentials in chat. Run the [bootstrap procedure](../README.md) on the Mac, generate real metadata and the bootstrap scene, and verify the editor and MCP before treating Phase 0 as complete.
+1. Start a Mac-local agent with [the preview handoff](https://github.com/paul-ber/nachos-rumble/blob/feat/mac-playtest/docs/mac-agent.md). It can install Unity and run local checks. Handle any macOS approval dialogs, Unity sign-in and Personal activation. The local run works independently of GitHub Actions secrets.
+2. After activating Unity Personal, follow [GameCI activation](https://game.ci/docs/github/activation/) to configure `UNITY_LICENSE`, `UNITY_EMAIL` and `UNITY_PASSWORD` privately in [GitHub Actions secrets](https://github.com/paul-ber/nachos-rumble/settings/secrets/actions). Never share values or license files in chat, commits or logs.
 
-## Publishing status
+## Mac and workspace handoff
 
-GitHub rejected the initial branch update because the personal CLI lacks workflow permission. The four Actions files are held locally for a separate commit. Hosted checks and branch rules are pending.
+Keep the lead Codex session on the persistent workspace. The local agent runs the approved preview when the Mac is awake. It can install Unity through the setup script. Use the [Mac handoff](https://github.com/paul-ber/nachos-rumble/blob/feat/mac-playtest/docs/mac-agent.md) for opt-in commit status reporting. The lead session can read that status with `./scripts/mac-status` on the same branch.
+
+When both agents can reach the same [Herdr server](https://herdr.dev/tui/docs/persistence-remote/), a remote workspace terminal can also read the lead agent’s recent output and submit a short follow-up. Verify the target’s identity with `herdr agent get` first. Herdr pane IDs belong to a server. A local terminal on a different machine may point to an unrelated pane with the same ID. Use a fixed message asking the lead to check the result. Keep terminal contents, user paths and connection details out of the repository. See [Herdr CLI](https://herdr.dev/tui/docs/cli-reference/#agents).
+
+## Next verification
+
+Use [the Mac test branch](https://github.com/paul-ber/nachos-rumble/tree/feat/mac-playtest) for integrated testing only. [Movement](https://github.com/paul-ber/nachos-rumble/pull/6) and [Plaza Sprint](https://github.com/paul-ber/nachos-rumble/pull/7) have [hosted simulation evidence](https://github.com/paul-ber/nachos-rumble/actions/runs/49012747153). Test the actual Unity player and recover the editor-generated files on the corresponding feature branches. Codex should retarget each stacked PR to develop after its prerequisite lands and verify the resulting diff before merging.
+
+Repeat the hosted checks once the generated files and credentials are available. Verify both job names and enforce the [full ruleset](../.github/rulesets/branch-rulesets.json) only after the checks can run. Confirm the three develop artifacts. Keep new gameplay work in review until the prerequisites pass.
+
+## Sources
+
+[Gate 1 record](00-intent/gate-1-packet.md) · [Design packet](design/gate-2-packet.md) · [Tooling evidence](research/tooling.md)
+
+## Assumptions
+
+The initial editor import is performed on a supported machine.
+
+## Open Questions
+
+Which exact FishNet revision passes the LAN test? Voice casting remains deferred. No hosted account or release has been authorized.
+
+## Confidence
+
+Local structure and original file integrity are verified. Live Unity behavior remains unknown.

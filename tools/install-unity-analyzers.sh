@@ -1,29 +1,38 @@
 #!/usr/bin/env bash
+# Verify the owner-approved compile-time tool. A checkout without smudging may
+# still contain the Git LFS pointer, so permit restoration from the same NuGet.
 set -euo pipefail
+cd "$(dirname "$0")/.."
+python3 - <<'PY'
+import hashlib
+import io
+from pathlib import Path
+from urllib.request import urlopen
+from zipfile import ZipFile
 
-# Downloads Microsoft.Unity.Analyzers (MIT license) from NuGet into game/Assets/Analyzers/
-# for Roslyn compile-time enforcement with -warnaserror.
-# Note: Run on macOS / CI before building if you prefer fetching instead of committing DLLs in LFS.
+dest = Path("game/Assets/Analyzers/Microsoft.Unity.Analyzers.dll")
+version = "1.28.0"
+url = f"https://api.nuget.org/v3-flatcontainer/microsoft.unity.analyzers/{version}/microsoft.unity.analyzers.{version}.nupkg"
+package_hash = "8b5fcfc94090a5d925a84c78b0091962a8accd682ef978c4753cffbc01cefb21"
+dll_hash = "3722b8cf9343594c457867bdf09890443465900239a0ed9fbfcd4754f26652ee"
 
-REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-VERSION="${UNITY_ANALYZERS_VERSION:-1.28.0}"
-DEST="${REPO_ROOT}/game/Assets/Analyzers"
-TMP_DIR="$(mktemp -d)"
-trap 'rm -rf "$TMP_DIR"' EXIT
+if dest.is_file():
+    current = dest.read_bytes()
+    if hashlib.sha256(current).hexdigest() == dll_hash:
+        print(f"PASS: installed Microsoft.Unity.Analyzers {version} verified.")
+        raise SystemExit(0)
+    if not current.startswith(f"version https://git-lfs.github.com/spec/v1\noid sha256:{dll_hash}\n".encode()):
+        raise SystemExit("FAIL: existing analyzer differs from the approved DLL. Refusing to overwrite it.")
 
-URL="https://api.nuget.org/v3-flatcontainer/microsoft.unity.analyzers/${VERSION}/microsoft.unity.analyzers.${VERSION}.nupkg"
-echo "Downloading Microsoft.Unity.Analyzers ${VERSION} (MIT)..."
-curl -fsSL "$URL" -o "${TMP_DIR}/pkg.nupkg"
-python3 - "${TMP_DIR}/pkg.nupkg" "$DEST" <<'PY'
-import pathlib, sys, zipfile
-nupkg, dest = pathlib.Path(sys.argv[1]), pathlib.Path(sys.argv[2])
-dest.mkdir(parents=True, exist_ok=True)
-with zipfile.ZipFile(nupkg) as zf:
-    for name in zf.namelist():
-        if name.startswith("analyzers/dotnet/cs/") and name.endswith(".dll"):
-            out = dest / pathlib.Path(name).name
-            out.write_bytes(zf.read(name))
-            print(f"Extracted {out}")
+with urlopen(url, timeout=45) as response:
+    package = response.read()
+if hashlib.sha256(package).hexdigest() != package_hash:
+    raise SystemExit("FAIL: unexpected analyzer package digest.")
+with ZipFile(io.BytesIO(package)) as archive:
+    dll = archive.read(f"analyzers/dotnet/cs/{dest.name}")
+if hashlib.sha256(dll).hexdigest() != dll_hash:
+    raise SystemExit("FAIL: unexpected analyzer DLL digest.")
+dest.parent.mkdir(parents=True, exist_ok=True)
+dest.write_bytes(dll)
+print(f"PASS: restored and verified Microsoft.Unity.Analyzers {version}.")
 PY
-echo "PASS: Microsoft.Unity.Analyzers ${VERSION} extracted to ${DEST}."
-echo "In Unity Editor, ensure each DLL .meta has assetLabels: [RoslynAnalyzer] and no platform targets selected."

@@ -1,0 +1,236 @@
+name: CI Unity Tier
+
+on:
+  pull_request:
+    branches:
+      - main
+      - develop
+  push:
+    branches:
+      - develop
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-unity-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  UNITY_PROJECT_PATH: game
+  GAMECI_CLI_VERSION: v0.1.79
+
+jobs:
+  unity-tests:
+    name: Unity EditMode & PlayMode Tests
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      checks: write
+    steps:
+      - name: Checkout repository (without LFS pull)
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          lfs: false
+
+      - name: Compute Git LFS pointer manifest hash
+        id: lfs-hash
+        run: |
+          git lfs ls-files -l | LC_ALL=C sort > "$RUNNER_TEMP/lfs-pointers.txt"
+          hash="$(sha256sum "$RUNNER_TEMP/lfs-pointers.txt" | awk '{print $1}')"
+          echo "hash=${hash}" >> "$GITHUB_OUTPUT"
+          echo "count=$(wc -l < "$RUNNER_TEMP/lfs-pointers.txt" | tr -d ' ')" >> "$GITHUB_OUTPUT"
+
+      - name: Restore Git LFS objects from Actions cache (saves LFS bandwidth quota)
+        if: steps.lfs-hash.outputs.count != '0'
+        id: lfs-cache
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .git/lfs/objects
+          key: git-lfs-${{ steps.lfs-hash.outputs.hash }}
+          restore-keys: |
+            git-lfs-
+
+      - name: Materialize LFS files (pull only on cache miss)
+        if: steps.lfs-hash.outputs.count != '0'
+        run: |
+          if [[ "${{ steps.lfs-cache.outputs.cache-hit }}" == "true" ]]; then
+            git lfs checkout
+          else
+            git lfs pull
+          fi
+
+      - name: Cache Unity Library
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: game/Library
+          key: unity-library-ubuntu-${{ hashFiles('game/ProjectSettings/ProjectVersion.txt', 'game/Packages/manifest.json', 'game/Packages/packages-lock.json') }}
+          restore-keys: |
+            unity-library-ubuntu-
+
+      - name: Install Microsoft.Unity.Analyzers (MIT, pinned)
+        run: ./tools/install-unity-analyzers.sh
+
+      - name: Run EditMode and PlayMode tests via GameCI
+        uses: game-ci/unity-test-runner@bc6f9fd0366fedf9f18b938c5e7a8e9d9714269a # v4.4.1
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+        with:
+          cliVersion: ${{ env.GAMECI_CLI_VERSION }}
+          projectPath: ${{ env.UNITY_PROJECT_PATH }}
+          unityVersion: auto
+          testMode: all
+          coverageEnabled: false
+          githubToken: ${{ secrets.GITHUB_TOKEN }}
+          checkName: Unity Test Results
+
+      - name: Upload Unity test artifacts
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: unity-test-results
+          path: artifacts
+          retention-days: 3
+          if-no-files-found: ignore
+
+  build-desktop-linux-windows:
+    name: Build ${{ matrix.name }}
+    if: github.event_name == 'push' && github.ref == 'refs/heads/develop'
+    needs: unity-tests
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: Windows
+            targetPlatform: StandaloneWindows64
+            buildName: NachosRumble-Windows
+          - name: Linux
+            targetPlatform: StandaloneLinux64
+            buildName: NachosRumble-Linux
+    steps:
+      - name: Checkout repository (without LFS pull)
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          lfs: false
+
+      - name: Compute Git LFS pointer manifest hash
+        id: lfs-hash
+        run: |
+          git lfs ls-files -l | LC_ALL=C sort > "$RUNNER_TEMP/lfs-pointers.txt"
+          hash="$(sha256sum "$RUNNER_TEMP/lfs-pointers.txt" | awk '{print $1}')"
+          echo "hash=${hash}" >> "$GITHUB_OUTPUT"
+          echo "count=$(wc -l < "$RUNNER_TEMP/lfs-pointers.txt" | tr -d ' ')" >> "$GITHUB_OUTPUT"
+
+      - name: Restore Git LFS objects from Actions cache
+        if: steps.lfs-hash.outputs.count != '0'
+        id: lfs-cache
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .git/lfs/objects
+          key: git-lfs-${{ steps.lfs-hash.outputs.hash }}
+          restore-keys: |
+            git-lfs-
+
+      - name: Materialize LFS files
+        if: steps.lfs-hash.outputs.count != '0'
+        run: |
+          if [[ "${{ steps.lfs-cache.outputs.cache-hit }}" == "true" ]]; then
+            git lfs checkout
+          else
+            git lfs pull
+          fi
+
+      - name: Cache Unity Library
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: game/Library
+          key: unity-library-ubuntu-${{ hashFiles('game/ProjectSettings/ProjectVersion.txt', 'game/Packages/manifest.json', 'game/Packages/packages-lock.json') }}
+          restore-keys: |
+            unity-library-ubuntu-
+
+      - name: Install Microsoft.Unity.Analyzers (MIT, pinned)
+        run: ./tools/install-unity-analyzers.sh
+
+      - name: Build ${{ matrix.name }} player via GameCI
+        uses: game-ci/unity-builder@0f5bb589bc44895b88a5ce023182e4271420cf54 # v6.0.1
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+        with:
+          cliVersion: ${{ env.GAMECI_CLI_VERSION }}
+          projectPath: ${{ env.UNITY_PROJECT_PATH }}
+          targetPlatform: ${{ matrix.targetPlatform }}
+          buildName: ${{ matrix.buildName }}
+          buildsPath: builds
+
+      - name: Upload develop build artifact (${{ matrix.name }})
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: ${{ matrix.buildName }}
+          path: builds/${{ matrix.targetPlatform }}
+          retention-days: 3
+
+  build-macos:
+    name: Build macOS
+    if: github.event_name == 'push' && github.ref == 'refs/heads/develop'
+    needs: unity-tests
+    runs-on: macos-15
+    steps:
+      - name: Checkout repository (without LFS pull)
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          lfs: false
+
+      - name: Compute Git LFS pointer manifest hash
+        id: lfs-hash
+        run: |
+          git lfs ls-files -l | LC_ALL=C sort > "$RUNNER_TEMP/lfs-pointers.txt"
+          hash="$(shasum -a 256 "$RUNNER_TEMP/lfs-pointers.txt" | awk '{print $1}')"
+          echo "hash=${hash}" >> "$GITHUB_OUTPUT"
+          echo "count=$(wc -l < "$RUNNER_TEMP/lfs-pointers.txt" | tr -d ' ')" >> "$GITHUB_OUTPUT"
+
+      - name: Restore Git LFS objects from Actions cache
+        if: steps.lfs-hash.outputs.count != '0'
+        id: lfs-cache
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .git/lfs/objects
+          key: git-lfs-${{ steps.lfs-hash.outputs.hash }}
+          restore-keys: |
+            git-lfs-
+
+      - name: Materialize LFS files
+        if: steps.lfs-hash.outputs.count != '0'
+        run: |
+          if [[ "${{ steps.lfs-cache.outputs.cache-hit }}" == "true" ]]; then
+            git lfs checkout
+          else
+            git lfs pull
+          fi
+
+      - name: Install Microsoft.Unity.Analyzers (MIT, pinned)
+        run: ./tools/install-unity-analyzers.sh
+
+      - name: Build macOS player via GameCI
+        uses: game-ci/unity-builder@0f5bb589bc44895b88a5ce023182e4271420cf54 # v6.0.1
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+        with:
+          cliVersion: ${{ env.GAMECI_CLI_VERSION }}
+          projectPath: ${{ env.UNITY_PROJECT_PATH }}
+          targetPlatform: StandaloneOSX
+          buildName: NachosRumble-macOS
+          buildsPath: builds
+
+      - name: Upload develop build artifact (macOS)
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: NachosRumble-macOS
+          path: builds/StandaloneOSX
+          retention-days: 3

@@ -1061,3 +1061,861 @@ assets:
     prompt: "Approved isolated Gate 1 Pilot Bar Kiosk reference for El Barco Dorado on neutral 50% mid-gray studio backdrop (see docs/design/el-barco-dorado-3d-plan.md)"
     date: "2026-12-19"
     approved_by: "Paul"
+  - path: "game/Assets/Art/Maps/ElBarcoDorado/Meshes/Architecture/arch_hatch_coaming.fbx"
+    source: "Generated locally via tools/blender/el_barco_dorado/ (FBX local texture paths scrubbed to relative)"
+    sha256: "0fe5143200ba46897ad13cb740a8735d4e5f9ffe96d1ee09ef91154e8f35d92d"
+    tool_or_model: "Blender 5.3.1"
+    license: "Original-Author"
+    commercial_use: true
+    eu_valid: true
+    output_owner: "Project Author"
+    attribution: "None"
+    redistributable_public_repo: true
+    prompt: "N/A"
+    date: "2026-12-19"
+    approved_by: "Paul"
+  - path: "game/Assets/Art/Maps/ElBarcoDorado/Meshes/Architecture/arch_hull_bow.fbx"
+    source: "Generated locally via tools/blender/el_barco_dorado/ (FBX local texture paths scrubbed to relative)"
+    sha256: "7fd2f4b76c39fac07c89ad6ed8093d2a44aaa1a02b0dd7ebe7370eea06231629"
+    tool_or_model: "Blender 5.3.1"
+    license: "Original-Author"
+    commercial_use: true
+    eu_valid: true
+    output_owner: "Project Author"
+    attribution: "None"
+    redistributable_public_repo: true
+    prompt: "N/A"
+    date: "2026-12-19"
+    approved_by: "Paul"
+  - path: "game/Assets/Art/Maps/ElBarcoDorado/Meshes/Architecture/arch_hull_midship.fbx"
+    source: "Generated locally via tools/blender/el_barco_dorado/ (FBX local texture paths scrubbed to relative)"
+    sha256: "33deff5434c7bc241ddab37d878f4954918f7cf4a764dc346041e5d2cb49dcdc"
+    tool_or_model: "Blender 5.3.1"
+    license: "Original-Author"
+    commercial_use: true
+    eu_valid: true
+    output_owner: "Project Author"
+    attribution: "None"
+    redistributable_public_repo: true
+    prompt: "N/A"
+    date: "2026-12-19"
+    approved_by: "Paul"
+  - path: "game/Assets/Art/Maps/ElBarcoDorado/Meshes/Architecture/arch_hull_stern.fbx"
+    source: "Generated locally via tools/blender/el_barco_dorado/ (FBX local texture paths scrubbed to relative)"
+    sha256: "c003c543cc564329594b61eb73f25637608f86ff2726e695ab089e93d84f4009"
+    tool_or_model: "Blender 5.3.1"
+    license: "Original-Author"
+    commercial_use: true
+    eu_valid: true
+    output_owner: "Project Author"
+    attribution: "None"
+    redistributable_public_repo: true
+    prompt: "N/A"
+    date: "2026-12-19"
+    approved_by: "Paul"
+  - path: "game/Assets/Art/Maps/ElBarcoDorado/Meshes/Architecture/arch_planter_pedestal.fbx"
+    source: "Generated locally via tools/blender/el_barco_dorado/ (FBX local texture paths scrubbed to relative)"
+    sha256: "932c9b35db6d6a35082c7b52bd8db3a4ffe7be568665042b6812a56edb624299"
+    tool_or_model: "Blender 5.3.1"
+    license: "Original-Author"
+    commercial_use: true
+    eu_valid: true
+    output_owner: "Project Author"
+    attribution: "None"
+    redistributable_public_repo: true
+    prompt: "N/A"
+    date: "2026-12-19"
+    approved_by: "Paul"
+  - path: "game/Assets/Art/Maps/ElBarcoDorado/Meshes/Architecture/arch_railing_open_4m.fbx"
+    source: "Generated locally via tools/blender/el_barco_dorado/ (FBX local texture paths scrubbed to relative)"
+    sha256: "a65f93e54c087395898df46ac96c5a0290bdffe0f3a1ec7f20bc0b00edc40855"
+    tool_or_model: "Blender 5.3.1"
+    license: "Original-Author"
+    commercial_use: true
+    eu_valid: true
+    output_owner: "Project Author"
+    attribution: "None"
+    redistributable_public_repo: true
+    prompt: "N/A"
+    date: "2026-12-19"
+    approved_by: "Paul"
+  - path: "game/Assets/Art/Maps/ElBarcoDorado/Meshes/Architecture/arch_railing_teal_4m.fbx"
+    source: "Generated locally via tools/blender/el_barco_dorado/ (FBX local texture paths scrubbed to relative)"
+    sha256: "2e399453ccc994a64c174aa61ec811313d8402b3ddf6644c38943c25bf12b8a0"
+    tool_or_model: "Blender 5.3.1"
+    license: "Original-Author"
+    commercial_use: true
+    eu_valid: true
+    output_owner: "Project Author"
+    attribution: "None"
+    redistributable_public_repo: true
+    prompt: "N/A"
+    date: "2026-12-19"
+    approved_by: "Paul"
+  - path: "game/Assets/Art/Maps/ElBarcoDorado/Meshes/Architecture/arch_stair_exterior.fbx"
+    source: "Generated locally via tools/blender/el_barco_dorado/ (FBX local texture paths scrubbed to relative)"
+    sha256: "f12755185599451ad813dcd4b115ff1a0214e989e99b899bb5e6d6ac3466730f"
+    tool_or_model: "Blender 5.3.1"
+    license: "Original-Author"
+    commercial_use: true
+    eu_valid: true
+    output_owner: "Project Author"
+    attribution: "None"
+    redistributable_public_repo: true
+    prompt: "N/A"
+    date: "2026-12-19"
+    approved_by: "Paul"
+  - path: "game/Assets/Art/Maps/ElBarcoDorado/Meshes/Architecture/arch_terrace_underpass_bay.fbx"
+    source: "Generated locally via tools/blender/el_barco_dorado/ (FBX local texture paths scrubbed to relative)"
+    sha256: "e6cb3fb2bf7da1ee837bf66bd886b766bb02de389b5d8a51ba86a010cc41a8ac"
+    tool_or_model: "Blender 5.3.1"
+    license: "Original-Author"
+    commercial_use: true
+    eu_valid: true
+    output_owner: "Project Author"
+    attribution: "None"
+    redistributable_public_repo: true
+    prompt: "N/A"
+    date: "2026-12-19"
+    approved_by: "Paul"
+  - path: "game/Assets/Art/Maps/ElBarcoDorado/Meshes/Architecture/arch_walkway_canopy_4m.fbx"
+    source: "Generated locally via tools/blender/el_barco_dorado/ (FBX local texture paths scrubbed to relative)"
+    sha256: "460e7b6b3006ac490f245d2ea9e35eb8b7188d3dd9772a0d3e082c537fcdd5e7"
+    tool_or_model: "Blender 5.3.1"
+    license: "Original-Author"
+    commercial_use: true
+    eu_valid: true
+    output_owner: "Project Author"
+    attribution: "None"
+    redistributable_public_repo: true
+    prompt: "N/A"
+    date: "2026-12-19"
+    approved_by: "Paul"
+  - path: "game/Assets/Art/Maps/ElBarcoDorado/Meshes/Architecture/arch_walkway_lvl2_4m.fbx"
+    source: "Generated locally via tools/blender/el_barco_dorado/ (FBX local texture paths scrubbed to relative)"
+    sha256: "24c365540a61e2acf6ee61ed4b761aa1eef41eca61d7336b721567dd44028ab7"
+    tool_or_model: "Blender 5.3.1"
+    license: "Original-Author"
+    commercial_use: true
+    eu_valid: true
+    output_owner: "Project Author"
+    attribution: "None"
+    redistributable_public_repo: true
+    prompt: "N/A"
+    date: "2026-12-19"
+    approved_by: "Paul"
+  - path: "game/Assets/Art/Maps/ElBarcoDorado/Meshes/Architecture/arch_water_plane.fbx"
+    source: "Generated locally via tools/blender/el_barco_dorado/ (FBX local texture paths scrubbed to relative)"
+    sha256: "124ace0713393a02b4198ac0cdc2fff6efdd4162e08ae9406f37834e899667fa"
+    tool_or_model: "Blender 5.3.1"
+    license: "Original-Author"
+    commercial_use: true
+    eu_valid: true
+    output_owner: "Project Author"
+    attribution: "None"
+    redistributable_public_repo: true
+    prompt: "N/A"
+    date: "2026-12-19"
+    approved_by: "Paul"
+  - path: "game/Assets/Art/Maps/ElBarcoDorado/Meshes/Architecture/hero_aft_balcony_canopy.fbx"
+    source: "Generated locally via tools/blender/el_barco_dorado/ (FBX local texture paths scrubbed to relative)"
+    sha256: "ec0260b8051ffd69899db822042e2a1f8036e0c1d9b5f7ab4d82341ff2369dea"
+    tool_or_model: "Blender 5.3.1"
+    license: "Original-Author"
+    commercial_use: true
+    eu_valid: true
+    output_owner: "Project Author"
+    attribution: "None"
+    redistributable_public_repo: true
+    prompt: "N/A"
+    date: "2026-12-19"
+    approved_by: "Paul"
+  - path: "game/Assets/Art/Maps/ElBarcoDorado/Meshes/Architecture/hero_bow_bridge_cabin.fbx"
+    source: "Generated locally via tools/blender/el_barco_dorado/ (FBX local texture paths scrubbed to relative)"
+    sha256: "c13f8e517de53e162abec9815b80fcd6bdca51247641297448cd619742993644"
+    tool_or_model: "Blender 5.3.1"
+    license: "Original-Author"
+    commercial_use: true
+    eu_valid: true
+    output_owner: "Project Author"
+    attribution: "None"
+    redistributable_public_repo: true
+    prompt: "N/A"
+    date: "2026-12-19"
+    approved_by: "Paul"
+  - path: "game/Assets/Art/Maps/ElBarcoDorado/Meshes/Architecture/hero_bow_wheelhouse_mast.fbx"
+    source: "Generated locally via tools/blender/el_barco_dorado/ (FBX local texture paths scrubbed to relative)"
+    sha256: "e57105a77f3bfe06a60a7d2119733d905c7895c1700f5b8ebcf42cc565bd223b"
+    tool_or_model: "Blender 5.3.1"
+    license: "Original-Author"
+    commercial_use: true
+    eu_valid: true
+    output_owner: "Project Author"
+    attribution: "None"
+    redistributable_public_repo: true
+    prompt: "N/A"
+    date: "2026-12-19"
+    approved_by: "Paul"
+  - path: "game/Assets/Art/Maps/ElBarcoDorado/Meshes/Backdrop/bg_aqueduct_bridge.fbx"
+    source: "Generated locally via tools/blender/el_barco_dorado/ (FBX local texture paths scrubbed to relative)"
+    sha256: "0366d3a2efaf4aa8be4026a357260af452d52a646d6702f3475e53ec5c99ec45"
+    tool_or_model: "Blender 5.3.1"
+    license: "Original-Author"
+    commercial_use: true
+    eu_valid: true
+    output_owner: "Project Author"
+    attribution: "None"
+    redistributable_public_repo: true
+    prompt: "N/A"
+    date: "2026-12-19"
+    approved_by: "Paul"
+  - path: "game/Assets/Art/Maps/ElBarcoDorado/Meshes/Backdrop/bg_canyon_cliff_wall.fbx"
+    source: "Generated locally via tools/blender/el_barco_dorado/ (FBX local texture paths scrubbed to relative)"
+    sha256: "1cdb6d9873432d7e5ffd512f90b48fb747dcba77caeac8883fa7332035ea72d0"
+    tool_or_model: "Blender 5.3.1"
+    license: "Original-Author"
+    commercial_use: true
+    eu_valid: true
+    output_owner: "Project Author"
+    attribution: "None"
+    redistributable_public_repo: true
+    prompt: "N/A"
+    date: "2026-12-19"
+    approved_by: "Paul"
+  - path: "game/Assets/Art/Maps/ElBarcoDorado/Meshes/Backdrop/bg_coastal_tree_clump.fbx"
+    source: "Generated locally via tools/blender/el_barco_dorado/ (FBX local texture paths scrubbed to relative)"
+    sha256: "806edbfbbe98fa92e848d3414aab91550ab9d1eb8ddef576e429af08bc6a1795"
+    tool_or_model: "Blender 5.3.1"
+    license: "Original-Author"
+    commercial_use: true
+    eu_valid: true
+    output_owner: "Project Author"
+    attribution: "None"
+    redistributable_public_repo: true
+    prompt: "N/A"
+    date: "2026-12-19"
+    approved_by: "Paul"
+  - path: "game/Assets/Art/Maps/ElBarcoDorado/Meshes/Backdrop/bg_favela_cluster_a.fbx"
+    source: "Generated locally via tools/blender/el_barco_dorado/ (FBX local texture paths scrubbed to relative)"
+    sha256: "0eaa3de11b566ca7c16e71bc346c7e98294d9761888b7ef6e43728785b34d476"
+    tool_or_model: "Blender 5.3.1"
+    license: "Original-Author"
+    commercial_use: true
+    eu_valid: true
+    output_owner: "Project Author"
+    attribution: "None"
+    redistributable_public_repo: true
+    prompt: "N/A"
+    date: "2026-12-19"
+    approved_by: "Paul"
+  - path: "game/Assets/Art/Maps/ElBarcoDorado/Meshes/Backdrop/bg_favela_cluster_b.fbx"
+    source: "Generated locally via tools/blender/el_barco_dorado/ (FBX local texture paths scrubbed to relative)"
+    sha256: "f3089f51277cb82e419b23d2aa319f6eaed29e67b964a3533ad76b8744098b4b"
+    tool_or_model: "Blender 5.3.1"
+    license: "Original-Author"
+    commercial_use: true
+    eu_valid: true
+    output_owner: "Project Author"
+    attribution: "None"
+    redistributable_public_repo: true
+    prompt: "N/A"
+    date: "2026-12-19"
+    approved_by: "Paul"
+  - path: "game/Assets/Art/Maps/ElBarcoDorado/Meshes/EngineRoom/sub_bulkhead_pinch.fbx"
+    source: "Generated locally via tools/blender/el_barco_dorado/ (FBX local texture paths scrubbed to relative)"
+    sha256: "d76b781c3133d3295ccdc760518fd7bc2a6888adad64bde841279c70d03633c4"
+    tool_or_model: "Blender 5.3.1"
+    license: "Original-Author"
+    commercial_use: true
+    eu_valid: true
+    output_owner: "Project Author"
+    attribution: "None"
+    redistributable_public_repo: true
+    prompt: "N/A"
+    date: "2026-12-19"
+    approved_by: "Paul"
+  - path: "game/Assets/Art/Maps/ElBarcoDorado/Meshes/EngineRoom/sub_engine_generator.fbx"
+    source: "Generated locally via tools/blender/el_barco_dorado/ (FBX local texture paths scrubbed to relative)"
+    sha256: "262e26143d7b12abc2392eedd3666ca7a33ea09281b2576c0efaeb7d02aee80d"
+    tool_or_model: "Blender 5.3.1"
+    license: "Original-Author"
+    commercial_use: true
+    eu_valid: true
+    output_owner: "Project Author"
+    attribution: "None"
+    redistributable_public_repo: true
+    prompt: "N/A"
+    date: "2026-12-19"
+    approved_by: "Paul"
+  - path: "game/Assets/Art/Maps/ElBarcoDorado/Meshes/EngineRoom/sub_engine_room_shell.fbx"
+    source: "Generated locally via tools/blender/el_barco_dorado/ (FBX local texture paths scrubbed to relative)"
+    sha256: "6efe53699a025e00a24ee1c3288a7a729bac633473d39f70d44305673ad0da8d"
+    tool_or_model: "Blender 5.3.1"
+    license: "Original-Author"
+    commercial_use: true
+    eu_valid: true
+    output_owner: "Project Author"
+    attribution: "None"
+    redistributable_public_repo: true
+    prompt: "N/A"
+    date: "2026-12-19"
+    approved_by: "Paul"
+  - path: "game/Assets/Art/Maps/ElBarcoDorado/Meshes/EngineRoom/sub_ladder_shaft.fbx"
+    source: "Generated locally via tools/blender/el_barco_dorado/ (FBX local texture paths scrubbed to relative)"
+    sha256: "42fb97bdbe3daae9cf972ba7802b3b9757362ca5d10b6b7474216ec92e25eff5"
+    tool_or_model: "Blender 5.3.1"
+    license: "Original-Author"
+    commercial_use: true
+    eu_valid: true
+    output_owner: "Project Author"
+    attribution: "None"
+    redistributable_public_repo: true
+    prompt: "N/A"
+    date: "2026-12-19"
+    approved_by: "Paul"
+  - path: "game/Assets/Art/Maps/ElBarcoDorado/Meshes/EngineRoom/sub_overhead_pipe_4m.fbx"
+    source: "Generated locally via tools/blender/el_barco_dorado/ (FBX local texture paths scrubbed to relative)"
+    sha256: "9d8234df34ab106839e73b01c7b2b275fbf8c865f297fec2e6520ffc1c7e720f"
+    tool_or_model: "Blender 5.3.1"
+    license: "Original-Author"
+    commercial_use: true
+    eu_valid: true
+    output_owner: "Project Author"
+    attribution: "None"
+    redistributable_public_repo: true
+    prompt: "N/A"
+    date: "2026-12-19"
+    approved_by: "Paul"
+  - path: "game/Assets/Art/Maps/ElBarcoDorado/Meshes/EngineRoom/sub_tunnel_segment_4m.fbx"
+    source: "Generated locally via tools/blender/el_barco_dorado/ (FBX local texture paths scrubbed to relative)"
+    sha256: "43acc23fae6262f2483c2f7ca202af5098150ef944f2a4e3410b113bb6bd4db6"
+    tool_or_model: "Blender 5.3.1"
+    license: "Original-Author"
+    commercial_use: true
+    eu_valid: true
+    output_owner: "Project Author"
+    attribution: "None"
+    redistributable_public_repo: true
+    prompt: "N/A"
+    date: "2026-12-19"
+    approved_by: "Paul"
+  - path: "game/Assets/Art/Maps/ElBarcoDorado/Meshes/Props/prop_agave_planter.fbx"
+    source: "Generated locally via tools/blender/el_barco_dorado/ (FBX local texture paths scrubbed to relative)"
+    sha256: "7cabbd821e4d093d622e0e5a7b200e2e65a8eb4e7bfbf6e701d26b5872aa4fab"
+    tool_or_model: "Blender 5.3.1"
+    license: "Original-Author"
+    commercial_use: true
+    eu_valid: true
+    output_owner: "Project Author"
+    attribution: "None"
+    redistributable_public_repo: true
+    prompt: "N/A"
+    date: "2026-12-19"
+    approved_by: "Paul"
+  - path: "game/Assets/Art/Maps/ElBarcoDorado/Meshes/Props/prop_bar_kiosk.fbx"
+    source: "Generated locally via tools/blender/el_barco_dorado/ (FBX local texture paths scrubbed to relative)"
+    sha256: "73e42367359e6b38092e78172fa81660d4779ede13c1cb6bc9f37c30c4235b3c"
+    tool_or_model: "Blender 5.3.1"
+    license: "Original-Author"
+    commercial_use: true
+    eu_valid: true
+    output_owner: "Project Author"
+    attribution: "None"
+    redistributable_public_repo: true
+    prompt: "N/A"
+    date: "2026-12-19"
+    approved_by: "Paul"
+  - path: "game/Assets/Art/Maps/ElBarcoDorado/Meshes/Props/prop_bar_stool.fbx"
+    source: "Generated locally via tools/blender/el_barco_dorado/ (FBX local texture paths scrubbed to relative)"
+    sha256: "ca85e193cf949b546febc96caa0f186b121db76556ca0932d58679a372e285f3"
+    tool_or_model: "Blender 5.3.1"
+    license: "Original-Author"
+    commercial_use: true
+    eu_valid: true
+    output_owner: "Project Author"
+    attribution: "None"
+    redistributable_public_repo: true
+    prompt: "N/A"
+    date: "2026-12-19"
+    approved_by: "Paul"
+  - path: "game/Assets/Art/Maps/ElBarcoDorado/Meshes/Props/prop_crate_large.fbx"
+    source: "Generated locally via tools/blender/el_barco_dorado/ (FBX local texture paths scrubbed to relative)"
+    sha256: "7a03e11b667224ad62c7a1ff134d0770165b2b30af39bf70e27c5fc6e5dcbd77"
+    tool_or_model: "Blender 5.3.1"
+    license: "Original-Author"
+    commercial_use: true
+    eu_valid: true
+    output_owner: "Project Author"
+    attribution: "None"
+    redistributable_public_repo: true
+    prompt: "N/A"
+    date: "2026-12-19"
+    approved_by: "Paul"
+  - path: "game/Assets/Art/Maps/ElBarcoDorado/Meshes/Props/prop_crate_pallet_stack.fbx"
+    source: "Generated locally via tools/blender/el_barco_dorado/ (FBX local texture paths scrubbed to relative)"
+    sha256: "af96246fde217af81caeb68c19ab459829fa5e7300284b0ff0b20500171c615d"
+    tool_or_model: "Blender 5.3.1"
+    license: "Original-Author"
+    commercial_use: true
+    eu_valid: true
+    output_owner: "Project Author"
+    attribution: "None"
+    redistributable_public_repo: true
+    prompt: "N/A"
+    date: "2026-12-19"
+    approved_by: "Paul"
+  - path: "game/Assets/Art/Maps/ElBarcoDorado/Meshes/Props/prop_crate_small.fbx"
+    source: "Generated locally via tools/blender/el_barco_dorado/ (FBX local texture paths scrubbed to relative)"
+    sha256: "3f0bd676c68a6e441f4efe6f52a557aac622117f3e322ba0daf666019f250d23"
+    tool_or_model: "Blender 5.3.1"
+    license: "Original-Author"
+    commercial_use: true
+    eu_valid: true
+    output_owner: "Project Author"
+    attribution: "None"
+    redistributable_public_repo: true
+    prompt: "N/A"
+    date: "2026-12-19"
+    approved_by: "Paul"
+  - path: "game/Assets/Art/Maps/ElBarcoDorado/Meshes/Props/prop_davit_lifeboat.fbx"
+    source: "Generated locally via tools/blender/el_barco_dorado/ (FBX local texture paths scrubbed to relative)"
+    sha256: "b523164bfa893bccadf8a583c0d9ca9a3d321faf0c5bfec3b1f1fc08f9080687"
+    tool_or_model: "Blender 5.3.1"
+    license: "Original-Author"
+    commercial_use: true
+    eu_valid: true
+    output_owner: "Project Author"
+    attribution: "None"
+    redistributable_public_repo: true
+    prompt: "N/A"
+    date: "2026-12-19"
+    approved_by: "Paul"
+  - path: "game/Assets/Art/Maps/ElBarcoDorado/Meshes/Props/prop_deck_cover_chest.fbx"
+    source: "Generated locally via tools/blender/el_barco_dorado/ (FBX local texture paths scrubbed to relative)"
+    sha256: "6758d062d4db9977e32189d36ca51c09f0ce94632fc1dbf35c2b145caaaf780d"
+    tool_or_model: "Blender 5.3.1"
+    license: "Original-Author"
+    commercial_use: true
+    eu_valid: true
+    output_owner: "Project Author"
+    attribution: "None"
+    redistributable_public_repo: true
+    prompt: "N/A"
+    date: "2026-12-19"
+    approved_by: "Paul"
+  - path: "game/Assets/Art/Maps/ElBarcoDorado/Meshes/Props/prop_deck_lounger.fbx"
+    source: "Generated locally via tools/blender/el_barco_dorado/ (FBX local texture paths scrubbed to relative)"
+    sha256: "7c6c0119d3a2fd366b2fdaf1c226110a4572a329fe368ff939a05488c01feba8"
+    tool_or_model: "Blender 5.3.1"
+    license: "Original-Author"
+    commercial_use: true
+    eu_valid: true
+    output_owner: "Project Author"
+    attribution: "None"
+    redistributable_public_repo: true
+    prompt: "N/A"
+    date: "2026-12-19"
+    approved_by: "Paul"
+  - path: "game/Assets/Art/Maps/ElBarcoDorado/Meshes/Props/prop_life_ring.fbx"
+    source: "Generated locally via tools/blender/el_barco_dorado/ (FBX local texture paths scrubbed to relative)"
+    sha256: "2a85cfe3fc533556de8e7efc5d32c612937288aa4aaa5fdbe3bd7cba10e73555"
+    tool_or_model: "Blender 5.3.1"
+    license: "Original-Author"
+    commercial_use: true
+    eu_valid: true
+    output_owner: "Project Author"
+    attribution: "None"
+    redistributable_public_repo: true
+    prompt: "N/A"
+    date: "2026-12-19"
+    approved_by: "Paul"
+  - path: "game/Assets/Art/Maps/ElBarcoDorado/Meshes/Props/prop_mezcal_barrel.fbx"
+    source: "Generated locally via tools/blender/el_barco_dorado/ (FBX local texture paths scrubbed to relative)"
+    sha256: "8b0c3ee7d153048e5d6be3c018f9821060b904327e1fb10a5f90984629558d6c"
+    tool_or_model: "Blender 5.3.1"
+    license: "Original-Author"
+    commercial_use: true
+    eu_valid: true
+    output_owner: "Project Author"
+    attribution: "None"
+    redistributable_public_repo: true
+    prompt: "N/A"
+    date: "2026-12-19"
+    approved_by: "Paul"
+  - path: "game/Assets/Art/Maps/ElBarcoDorado/Textures/MAT_Metal_Industrial_AO.png"
+    source: "Generated locally via tools/blender/el_barco_dorado/wp0_materials.py"
+    sha256: "f987f9651e69984a8915ad06acf661a794daeca314c6f834372ed0dacbcb1282"
+    tool_or_model: "Blender 5.3.1"
+    license: "Original-Author"
+    commercial_use: true
+    eu_valid: true
+    output_owner: "Project Author"
+    attribution: "None"
+    redistributable_public_repo: true
+    prompt: "N/A"
+    date: "2026-12-19"
+    approved_by: "Paul"
+  - path: "game/Assets/Art/Maps/ElBarcoDorado/Textures/MAT_Metal_Industrial_Albedo.png"
+    source: "Generated locally via tools/blender/el_barco_dorado/wp0_materials.py"
+    sha256: "b2676b8680cc4c6d9ef86e07451a4bb0215155fee4000f9124c781022bd89667"
+    tool_or_model: "Blender 5.3.1"
+    license: "Original-Author"
+    commercial_use: true
+    eu_valid: true
+    output_owner: "Project Author"
+    attribution: "None"
+    redistributable_public_repo: true
+    prompt: "N/A"
+    date: "2026-12-19"
+    approved_by: "Paul"
+  - path: "game/Assets/Art/Maps/ElBarcoDorado/Textures/MAT_Metal_Industrial_MetallicSmoothness.png"
+    source: "Generated locally via tools/blender/el_barco_dorado/wp0_materials.py"
+    sha256: "0c23a147814b95bbc0710032da665a7f70bd912a59e821c36b6fdfe7a0b764d8"
+    tool_or_model: "Blender 5.3.1"
+    license: "Original-Author"
+    commercial_use: true
+    eu_valid: true
+    output_owner: "Project Author"
+    attribution: "None"
+    redistributable_public_repo: true
+    prompt: "N/A"
+    date: "2026-12-19"
+    approved_by: "Paul"
+  - path: "game/Assets/Art/Maps/ElBarcoDorado/Textures/MAT_Metal_Industrial_Normal.png"
+    source: "Generated locally via tools/blender/el_barco_dorado/wp0_materials.py"
+    sha256: "65a34a1b43b5da7fdc455ebb23170e7d14690ef26c99fa212043500cf04f47ab"
+    tool_or_model: "Blender 5.3.1"
+    license: "Original-Author"
+    commercial_use: true
+    eu_valid: true
+    output_owner: "Project Author"
+    attribution: "None"
+    redistributable_public_repo: true
+    prompt: "N/A"
+    date: "2026-12-19"
+    approved_by: "Paul"
+  - path: "game/Assets/Art/Maps/ElBarcoDorado/Textures/MAT_Stucco_Cream_AO.png"
+    source: "Generated locally via tools/blender/el_barco_dorado/wp0_materials.py"
+    sha256: "c8a6e44fa884af74af8e06f1e921905087a2da8b3accc8c9cb0ea37102a249da"
+    tool_or_model: "Blender 5.3.1"
+    license: "Original-Author"
+    commercial_use: true
+    eu_valid: true
+    output_owner: "Project Author"
+    attribution: "None"
+    redistributable_public_repo: true
+    prompt: "N/A"
+    date: "2026-12-19"
+    approved_by: "Paul"
+  - path: "game/Assets/Art/Maps/ElBarcoDorado/Textures/MAT_Stucco_Cream_Albedo.png"
+    source: "Generated locally via tools/blender/el_barco_dorado/wp0_materials.py"
+    sha256: "ac049db0243af625653a4d6082326c6ff65615d68be3b7ffd68275a0942a7d9a"
+    tool_or_model: "Blender 5.3.1"
+    license: "Original-Author"
+    commercial_use: true
+    eu_valid: true
+    output_owner: "Project Author"
+    attribution: "None"
+    redistributable_public_repo: true
+    prompt: "N/A"
+    date: "2026-12-19"
+    approved_by: "Paul"
+  - path: "game/Assets/Art/Maps/ElBarcoDorado/Textures/MAT_Stucco_Cream_MetallicSmoothness.png"
+    source: "Generated locally via tools/blender/el_barco_dorado/wp0_materials.py"
+    sha256: "bfe21ab1a338f8df8b4960724fe95226caa021b7d1ee481b9ecb96e0533f24ee"
+    tool_or_model: "Blender 5.3.1"
+    license: "Original-Author"
+    commercial_use: true
+    eu_valid: true
+    output_owner: "Project Author"
+    attribution: "None"
+    redistributable_public_repo: true
+    prompt: "N/A"
+    date: "2026-12-19"
+    approved_by: "Paul"
+  - path: "game/Assets/Art/Maps/ElBarcoDorado/Textures/MAT_Stucco_Cream_Normal.png"
+    source: "Generated locally via tools/blender/el_barco_dorado/wp0_materials.py"
+    sha256: "544afb155454bcbf714b37a4804bd2416b18e506dc2052e49d4189421d912e7e"
+    tool_or_model: "Blender 5.3.1"
+    license: "Original-Author"
+    commercial_use: true
+    eu_valid: true
+    output_owner: "Project Author"
+    attribution: "None"
+    redistributable_public_repo: true
+    prompt: "N/A"
+    date: "2026-12-19"
+    approved_by: "Paul"
+  - path: "game/Assets/Art/Maps/ElBarcoDorado/Textures/MAT_Stucco_DustyTeal_AO.png"
+    source: "Generated locally via tools/blender/el_barco_dorado/wp0_materials.py"
+    sha256: "4fd54836b84cdf3c054aac76def020d1087ee2855085f87b4fc3a7ce9983ff97"
+    tool_or_model: "Blender 5.3.1"
+    license: "Original-Author"
+    commercial_use: true
+    eu_valid: true
+    output_owner: "Project Author"
+    attribution: "None"
+    redistributable_public_repo: true
+    prompt: "N/A"
+    date: "2026-12-19"
+    approved_by: "Paul"
+  - path: "game/Assets/Art/Maps/ElBarcoDorado/Textures/MAT_Stucco_DustyTeal_Albedo.png"
+    source: "Generated locally via tools/blender/el_barco_dorado/wp0_materials.py"
+    sha256: "d26c901dcd4537abbb461b2e15f941d8402c3cb43bb5e2b0dc3590227a3dc1fd"
+    tool_or_model: "Blender 5.3.1"
+    license: "Original-Author"
+    commercial_use: true
+    eu_valid: true
+    output_owner: "Project Author"
+    attribution: "None"
+    redistributable_public_repo: true
+    prompt: "N/A"
+    date: "2026-12-19"
+    approved_by: "Paul"
+  - path: "game/Assets/Art/Maps/ElBarcoDorado/Textures/MAT_Stucco_DustyTeal_MetallicSmoothness.png"
+    source: "Generated locally via tools/blender/el_barco_dorado/wp0_materials.py"
+    sha256: "f86d2ae71c380af80716e11fe4aeb5f67f7478ad3e9f442ba650aeb6bf29ec6a"
+    tool_or_model: "Blender 5.3.1"
+    license: "Original-Author"
+    commercial_use: true
+    eu_valid: true
+    output_owner: "Project Author"
+    attribution: "None"
+    redistributable_public_repo: true
+    prompt: "N/A"
+    date: "2026-12-19"
+    approved_by: "Paul"
+  - path: "game/Assets/Art/Maps/ElBarcoDorado/Textures/MAT_Stucco_DustyTeal_Normal.png"
+    source: "Generated locally via tools/blender/el_barco_dorado/wp0_materials.py"
+    sha256: "158286050f7be998e730f08158f4b79fc22e775d8a15451741ab70454b7d2d5d"
+    tool_or_model: "Blender 5.3.1"
+    license: "Original-Author"
+    commercial_use: true
+    eu_valid: true
+    output_owner: "Project Author"
+    attribution: "None"
+    redistributable_public_repo: true
+    prompt: "N/A"
+    date: "2026-12-19"
+    approved_by: "Paul"
+  - path: "game/Assets/Art/Maps/ElBarcoDorado/Textures/MAT_TeakDeck_Planks_AO.png"
+    source: "Generated locally via tools/blender/el_barco_dorado/wp0_materials.py"
+    sha256: "bcb0bd4e2d787f6eb417be1ec963fa70e2316120056885d9587a7b7b9b7019a1"
+    tool_or_model: "Blender 5.3.1"
+    license: "Original-Author"
+    commercial_use: true
+    eu_valid: true
+    output_owner: "Project Author"
+    attribution: "None"
+    redistributable_public_repo: true
+    prompt: "N/A"
+    date: "2026-12-19"
+    approved_by: "Paul"
+  - path: "game/Assets/Art/Maps/ElBarcoDorado/Textures/MAT_TeakDeck_Planks_Albedo.png"
+    source: "Generated locally via tools/blender/el_barco_dorado/wp0_materials.py"
+    sha256: "4efe2de3c068325b1ec2750c8c2ee87c6b3e1e4bbbf95643a81a6c209ef45acc"
+    tool_or_model: "Blender 5.3.1"
+    license: "Original-Author"
+    commercial_use: true
+    eu_valid: true
+    output_owner: "Project Author"
+    attribution: "None"
+    redistributable_public_repo: true
+    prompt: "N/A"
+    date: "2026-12-19"
+    approved_by: "Paul"
+  - path: "game/Assets/Art/Maps/ElBarcoDorado/Textures/MAT_TeakDeck_Planks_MetallicSmoothness.png"
+    source: "Generated locally via tools/blender/el_barco_dorado/wp0_materials.py"
+    sha256: "bbcf8cd9308597d5e383ad4227738233b956d79cddd912680074fefdc66f5dd2"
+    tool_or_model: "Blender 5.3.1"
+    license: "Original-Author"
+    commercial_use: true
+    eu_valid: true
+    output_owner: "Project Author"
+    attribution: "None"
+    redistributable_public_repo: true
+    prompt: "N/A"
+    date: "2026-12-19"
+    approved_by: "Paul"
+  - path: "game/Assets/Art/Maps/ElBarcoDorado/Textures/MAT_TeakDeck_Planks_Normal.png"
+    source: "Generated locally via tools/blender/el_barco_dorado/wp0_materials.py"
+    sha256: "347a2c7928d3f3369db31811e210352b58b589ec7fcbcff95478cc30fa3b40e8"
+    tool_or_model: "Blender 5.3.1"
+    license: "Original-Author"
+    commercial_use: true
+    eu_valid: true
+    output_owner: "Project Author"
+    attribution: "None"
+    redistributable_public_repo: true
+    prompt: "N/A"
+    date: "2026-12-19"
+    approved_by: "Paul"
+  - path: "game/Assets/Art/Maps/ElBarcoDorado/Textures/MAT_Terracotta_Plaster_AO.png"
+    source: "Generated locally via tools/blender/el_barco_dorado/wp0_materials.py"
+    sha256: "655b29840e6fadcad5426048012ae09befa7314e87a0735fcba16851b8f754cb"
+    tool_or_model: "Blender 5.3.1"
+    license: "Original-Author"
+    commercial_use: true
+    eu_valid: true
+    output_owner: "Project Author"
+    attribution: "None"
+    redistributable_public_repo: true
+    prompt: "N/A"
+    date: "2026-12-19"
+    approved_by: "Paul"
+  - path: "game/Assets/Art/Maps/ElBarcoDorado/Textures/MAT_Terracotta_Plaster_Albedo.png"
+    source: "Generated locally via tools/blender/el_barco_dorado/wp0_materials.py"
+    sha256: "1765c585ef615e77c76d5697b6d8b9b3a7ce7383971a7dc9e0a1d0b499261a0a"
+    tool_or_model: "Blender 5.3.1"
+    license: "Original-Author"
+    commercial_use: true
+    eu_valid: true
+    output_owner: "Project Author"
+    attribution: "None"
+    redistributable_public_repo: true
+    prompt: "N/A"
+    date: "2026-12-19"
+    approved_by: "Paul"
+  - path: "game/Assets/Art/Maps/ElBarcoDorado/Textures/MAT_Terracotta_Plaster_MetallicSmoothness.png"
+    source: "Generated locally via tools/blender/el_barco_dorado/wp0_materials.py"
+    sha256: "04fa623f8a96a7d5d714c7f0fc80b9ceb39ad3fbccf9502a80b1d4351ba9e4e1"
+    tool_or_model: "Blender 5.3.1"
+    license: "Original-Author"
+    commercial_use: true
+    eu_valid: true
+    output_owner: "Project Author"
+    attribution: "None"
+    redistributable_public_repo: true
+    prompt: "N/A"
+    date: "2026-12-19"
+    approved_by: "Paul"
+  - path: "game/Assets/Art/Maps/ElBarcoDorado/Textures/MAT_Terracotta_Plaster_Normal.png"
+    source: "Generated locally via tools/blender/el_barco_dorado/wp0_materials.py"
+    sha256: "5464dabbce2a803cedbe95b9a880e168fd88f6cd578211812338f38e75bd2d54"
+    tool_or_model: "Blender 5.3.1"
+    license: "Original-Author"
+    commercial_use: true
+    eu_valid: true
+    output_owner: "Project Author"
+    attribution: "None"
+    redistributable_public_repo: true
+    prompt: "N/A"
+    date: "2026-12-19"
+    approved_by: "Paul"
+  - path: "game/Assets/Art/Maps/ElBarcoDorado/Textures/MAT_Timber_Weathered_AO.png"
+    source: "Generated locally via tools/blender/el_barco_dorado/wp0_materials.py"
+    sha256: "6fbbd52c6229bec41d07052b0a5a544ad63c13ce9627a2f78b4fdf20722b044b"
+    tool_or_model: "Blender 5.3.1"
+    license: "Original-Author"
+    commercial_use: true
+    eu_valid: true
+    output_owner: "Project Author"
+    attribution: "None"
+    redistributable_public_repo: true
+    prompt: "N/A"
+    date: "2026-12-19"
+    approved_by: "Paul"
+  - path: "game/Assets/Art/Maps/ElBarcoDorado/Textures/MAT_Timber_Weathered_Albedo.png"
+    source: "Generated locally via tools/blender/el_barco_dorado/wp0_materials.py"
+    sha256: "28b2fbdee6c2d3b96009ec6c3a950319fa0a1bb545ba3584b1ed7d267a42511e"
+    tool_or_model: "Blender 5.3.1"
+    license: "Original-Author"
+    commercial_use: true
+    eu_valid: true
+    output_owner: "Project Author"
+    attribution: "None"
+    redistributable_public_repo: true
+    prompt: "N/A"
+    date: "2026-12-19"
+    approved_by: "Paul"
+  - path: "game/Assets/Art/Maps/ElBarcoDorado/Textures/MAT_Timber_Weathered_MetallicSmoothness.png"
+    source: "Generated locally via tools/blender/el_barco_dorado/wp0_materials.py"
+    sha256: "0a885b123fdb01d1ccc9fe91bbd60af7a000e4614bc30b271563b414b793a412"
+    tool_or_model: "Blender 5.3.1"
+    license: "Original-Author"
+    commercial_use: true
+    eu_valid: true
+    output_owner: "Project Author"
+    attribution: "None"
+    redistributable_public_repo: true
+    prompt: "N/A"
+    date: "2026-12-19"
+    approved_by: "Paul"
+  - path: "game/Assets/Art/Maps/ElBarcoDorado/Textures/MAT_Timber_Weathered_Normal.png"
+    source: "Generated locally via tools/blender/el_barco_dorado/wp0_materials.py"
+    sha256: "2aee8846d97e60aed8e15be10dfa0285da0f78656e6dca6067fd4c15b7d4affc"
+    tool_or_model: "Blender 5.3.1"
+    license: "Original-Author"
+    commercial_use: true
+    eu_valid: true
+    output_owner: "Project Author"
+    attribution: "None"
+    redistributable_public_repo: true
+    prompt: "N/A"
+    date: "2026-12-19"
+    approved_by: "Paul"
+  - path: "game/Assets/Art/Maps/ElBarcoDorado/Textures/MAT_TrimAtlas_Barco_AO.png"
+    source: "Generated locally via tools/blender/el_barco_dorado/wp0_materials.py"
+    sha256: "5498b1ef47503924f5ffa2ba6d15a31bd29a3443c60c582366e5f331496e86ef"
+    tool_or_model: "Blender 5.3.1"
+    license: "Original-Author"
+    commercial_use: true
+    eu_valid: true
+    output_owner: "Project Author"
+    attribution: "None"
+    redistributable_public_repo: true
+    prompt: "N/A"
+    date: "2026-12-19"
+    approved_by: "Paul"
+  - path: "game/Assets/Art/Maps/ElBarcoDorado/Textures/MAT_TrimAtlas_Barco_Albedo.png"
+    source: "Generated locally via tools/blender/el_barco_dorado/wp0_materials.py"
+    sha256: "656a0399410f912fc727673095d7b9e9e5ffe5822ddee969ef293a7708d87808"
+    tool_or_model: "Blender 5.3.1"
+    license: "Original-Author"
+    commercial_use: true
+    eu_valid: true
+    output_owner: "Project Author"
+    attribution: "None"
+    redistributable_public_repo: true
+    prompt: "N/A"
+    date: "2026-12-19"
+    approved_by: "Paul"
+  - path: "game/Assets/Art/Maps/ElBarcoDorado/Textures/MAT_TrimAtlas_Barco_Emission.png"
+    source: "Generated locally via tools/blender/el_barco_dorado/wp0_materials.py"
+    sha256: "e5f4fd220aadb649843f211c63faf7ed6e285aa2905692dc5d7124a302e7e0fd"
+    tool_or_model: "Blender 5.3.1"
+    license: "Original-Author"
+    commercial_use: true
+    eu_valid: true
+    output_owner: "Project Author"
+    attribution: "None"
+    redistributable_public_repo: true
+    prompt: "N/A"
+    date: "2026-12-19"
+    approved_by: "Paul"
+  - path: "game/Assets/Art/Maps/ElBarcoDorado/Textures/MAT_TrimAtlas_Barco_MetallicSmoothness.png"
+    source: "Generated locally via tools/blender/el_barco_dorado/wp0_materials.py"
+    sha256: "e4c97233bc9d34c7a73788ecba464fa2602810c16a5c035f5db57c6e166e51ec"
+    tool_or_model: "Blender 5.3.1"
+    license: "Original-Author"
+    commercial_use: true
+    eu_valid: true
+    output_owner: "Project Author"
+    attribution: "None"
+    redistributable_public_repo: true
+    prompt: "N/A"
+    date: "2026-12-19"
+    approved_by: "Paul"
+  - path: "game/Assets/Art/Maps/ElBarcoDorado/Textures/MAT_TrimAtlas_Barco_Normal.png"
+    source: "Generated locally via tools/blender/el_barco_dorado/wp0_materials.py"
+    sha256: "fe3f513f3e26589910ebd28d3ddacb7d3e8deb11dae2c44da913fdb78882957e"
+    tool_or_model: "Blender 5.3.1"
+    license: "Original-Author"
+    commercial_use: true
+    eu_valid: true
+    output_owner: "Project Author"
+    attribution: "None"
+    redistributable_public_repo: true
+    prompt: "N/A"
+    date: "2026-12-19"
+    approved_by: "Paul"

@@ -11,10 +11,10 @@ The repository is the system of record. Read `docs/STATUS.md` first to resume wi
    - Always check `gh auth status` (`paul-ber` active) before GitHub operations.
    - Use HTTPS remotes authenticated via `gh auth git-credential`, never SSH.
    - Local git config only (never global): `user.name = "Paul"`, `user.email = "95321894+paul-ber@users.noreply.github.com"`, `core.hooksPath = .githooks`. Run `./scripts/configure-git-local`.
-   - All authors and ordinary committers must use the personal noreply address. For an owner-authored PR from this repo, use `gh pr merge --squash --match-head-commit <reviewed-sha> --author-email 95321894+paul-ber@users.noreply.github.com` and end the subject with `(#<PR number>)`. Only a verified GitHub-signed single-parent merge into develop or main by the owner may use GitHub as committer. See `scripts/check-commit-identity`. Unavailable verification fails the check.
+   - All authors and ordinary committers must use the personal noreply address. For an owner-authored PR from this repo, use `gh pr merge --squash --admin --match-head-commit <reviewed-sha> --author-email 95321894+paul-ber@users.noreply.github.com --subject "<title> (#<PR number>)"`. Only a verified GitHub-signed single-parent merge into main (or historical develop merges) by the owner may use GitHub as committer. See `scripts/check-commit-identity`. Unavailable verification fails the check.
    - Never register self-hosted CI runners on this public repo.
 4. **Approval gates & human judgment.**
-   - Paul approved Gate 2 and delegated code review and merging to Codex. Review the diff, verify the task criteria and squash-merge the reviewed commit into `develop` via a PR. Do not bypass branch protections or failed checks. Keep branches unless Paul authorizes deletion.
+   - Paul approved Gate 2 and delegated PR code review and merging to the coding agent. Review the diff, verify the task criteria and passing checks, and squash-merge the reviewed PR into `main` (using repo admin bypass when checks pass). Never bypass failed checks. Keep branches unless Paul authorizes deletion.
    - Paul retains game-direction decisions, new dependency approvals, license acceptance and release publication.
    - Ask Paul before: creating accounts, adding third-party runtime dependencies, accepting licenses, publishing outside the repo (including publishing a GitHub Release), deleting files/branches, force-pushing, or touching any repo other than `paul-ber/nachos-rumble`.
    - `paul-ber/projetS2` is strictly read-only; never port its code.
@@ -71,8 +71,9 @@ The repository is the system of record. Read `docs/STATUS.md` first to resume wi
 
 ## Branching & Verification Path
 
-- `main` = releases (tagged `vX.Y.Z` -> draft GitHub Release); `develop` = integration.
-- Short-lived `feat/*`, `fix/*`, `docs/*` branches squash-merged into `develop`.
+- `main` = protected integration trunk (pull requests required; repo admin may bypass when merging).
+- `release` = protected fast-forward release channel updated from `main` via `.agents/skills/cut-release/SKILL.md` (`./scripts/publish-release --publish`, with optional `--tag` for `vX.Y.Z` draft GitHub Releases).
+- Short-lived `feat/*`, `fix/*`, `docs/*`, and `chore/*` branches squash-merged directly into `main`.
 - `spike/*` branches = throwaway design prototypes; never merged (record findings in ADRs).
 - **Before opening any PR:** run `./scripts/lint`, and for any `game/` change run `./scripts/compile` + `./scripts/test editmode` (+ `playmode` if applicable), then fill the PR template's Acceptance Criteria -> Evidence table.
 

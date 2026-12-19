@@ -11,5 +11,6 @@
     <Compile Include="../../game/Assets/Scripts/Core/**/*.cs" />
     <Compile Include="../../game/Assets/Scripts/Simulation/**/*.cs" />
     <Compile Include="../../game/Assets/Tests/EditMode/ClockScenarios.cs" />
+    <Compile Include="../../game/Assets/Tests/EditMode/MovementScenarios.cs" />
   </ItemGroup>
 </Project>

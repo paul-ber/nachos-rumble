@@ -1,91 +1,116 @@
-#!/usr/bin/env bash
-set -euo pipefail
+#!/usr/bin/env python3
+"""Keep personal authorship strict. Verify GitHub-created squash merges online."""
+import argparse
+import json
+import os
+import re
+import subprocess
+import sys
 
-# Deterministic guardrail: verify that git commit identity matches Paul's approved
-# GitHub noreply address. Works both in pre-commit (local git config) and in CI
-# (inspecting all commits in a push or PR range).
+OWNER = "paul-ber"
+REPO = "paul-ber/nachos-rumble"
+EMAIL = "95321894+paul-ber@users.noreply.github.com"
+GITHUB = "noreply@github.com"
+QUERY = """
+query($number: Int!) {
+  repository(owner: "paul-ber", name: "nachos-rumble") {
+    pullRequest(number: $number) {
+      state baseRefName author { login } mergedBy { login }
+      headRepository { nameWithOwner }
+      mergeCommit {
+        oid parents(first: 2) { totalCount }
+        author { email user { login } }
+        committer { name email }
+        signature { isValid wasSignedByGitHub state }
+      }
+    }
+  }
+}
+"""
 
-APPROVED_EMAIL="95321894+paul-ber@users.noreply.github.com"
-APPROVED_NAME="Paul"
 
-mode="local"
-range=""
+def command(*args):
+    return subprocess.check_output(args, text=True, stderr=subprocess.PIPE, timeout=30)
 
-while [[ $# -gt 0 ]]; do
-  case "$1" in
-    --range)
-      mode="range"
-      range="${2:-}"
-      shift 2
-      ;;
-    --local)
-      mode="local"
-      shift
-      ;;
-    -h|--help)
-      cat <<'USAGE'
-Usage: scripts/check-commit-identity [--local | --range <git-rev-range>]
 
-Checks that commit author/committer emails match the approved personal GitHub
-noreply address (95321894+paul-ber@users.noreply.github.com).
-USAGE
-      exit 0
-      ;;
-    *)
-      echo "FAIL: unknown argument '$1'" >&2
-      exit 2
-      ;;
-  esac
-done
+def lookup(number):
+    # In Actions use only the read-only job token. Locally require Paul's active login.
+    if os.environ.get("GITHUB_ACTIONS") == "true":
+        if os.environ.get("GITHUB_REPOSITORY") != REPO or not os.environ.get("GH_TOKEN"):
+            raise ValueError("Missing repository-scoped GitHub Actions authentication.")
+    else:
+        login = command(
+            "gh", "auth", "status", "--hostname", "github.com", "--json", "hosts",
+            "--jq", '.hosts["github.com"][] | select(.active == true) | .login',
+        ).strip()
+        if login != OWNER:
+            raise ValueError("Activate the approved personal GitHub account.")
+    data = json.loads(command("gh", "api", "--hostname", "github.com", "graphql",
+                              "-f", "query=" + QUERY, "-F", f"number={number}"))
+    if data.get("errors"):
+        raise ValueError("GitHub could not verify the merge.")
+    return data["data"]["repository"]["pullRequest"]
 
-if [[ "$mode" == "local" ]]; then
-  author_email="${GIT_AUTHOR_EMAIL:-$(git config --get user.email || true)}"
-  committer_email="${GIT_COMMITTER_EMAIL:-$(git config --get user.email || true)}"
-  author_name="${GIT_AUTHOR_NAME:-$(git config --get user.name || true)}"
 
-  failed=0
-  if [[ "$author_email" != "$APPROVED_EMAIL" ]]; then
-    echo "FAIL: git author email is '${author_email}', expected '${APPROVED_EMAIL}'." >&2
-    failed=1
-  fi
-  if [[ "$committer_email" != "$APPROVED_EMAIL" ]]; then
-    echo "FAIL: git committer email is '${committer_email}', expected '${APPROVED_EMAIL}'." >&2
-    failed=1
-  fi
-  if [[ -z "$author_name" ]]; then
-    echo "FAIL: git user.name is empty (expected '${APPROVED_NAME}')." >&2
-    failed=1
-  fi
-  if [[ "$failed" -ne 0 ]]; then
-    echo "Fix with: scripts/configure-git-local" >&2
-    exit 1
-  fi
-  echo "PASS: local commit identity matches approved noreply email (${APPROVED_EMAIL})."
-  exit 0
-fi
+def allowed(sha, author, committer, title, fetch=lookup):
+    if author != EMAIL:
+        return False
+    if committer == EMAIL:
+        return True
+    match = re.search(r" \(#([1-9][0-9]*)\)$", title)
+    if committer != GITHUB or not match:
+        return False
 
-if [[ -z "$range" ]]; then
-  if git rev-parse --verify HEAD >/dev/null 2>&1; then
-    range="HEAD"
-  else
-    echo "PASS: no commits in repository yet."
-    exit 0
-  fi
-fi
+    pr = fetch(int(match[1])) or {}
+    merge = pr.get("mergeCommit") or {}
+    signature = merge.get("signature") or {}
+    return (
+        pr.get("state") == "MERGED"
+        and pr.get("baseRefName") in ("main", "develop")
+        and (pr.get("headRepository") or {}).get("nameWithOwner") == REPO
+        and (pr.get("author") or {}).get("login") == OWNER
+        and (pr.get("mergedBy") or {}).get("login") == OWNER
+        and merge.get("oid") == sha
+        and (merge.get("parents") or {}).get("totalCount") == 1
+        and merge.get("author") == {"email": EMAIL, "user": {"login": OWNER}}
+        and merge.get("committer") == {"name": "GitHub", "email": GITHUB}
+        and signature.get("isValid") is True
+        and signature.get("wasSignedByGitHub") is True
+        and signature.get("state") == "VALID"
+    )
 
-failed=0
-count=0
-while IFS=$'\t' read -r sha ae ce; do
-  [[ -z "$sha" ]] && continue
-  count=$((count + 1))
-  if [[ "$ae" != "$APPROVED_EMAIL" || "$ce" != "$APPROVED_EMAIL" ]]; then
-    echo "FAIL: commit ${sha} has author='${ae}', committer='${ce}' (expected '${APPROVED_EMAIL}')." >&2
-    failed=1
-  fi
-done < <(git log --format='%H%x09%ae%x09%ce' "$range")
 
-if [[ "$failed" -ne 0 ]]; then
-  exit 1
-fi
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--local", action="store_true", help="Check both effective Git identities")
+    mode.add_argument("--range", metavar="REVISION")
+    args = parser.parse_args()
+    if args.range is None:
+        for role in ("AUTHOR", "COMMITTER"):
+            ident = command("git", "var", f"GIT_{role}_IDENT")
+            if not ident.startswith(f"Paul <{EMAIL}> "):
+                raise ValueError(f"Unexpected Git {role.lower()}. Run ./scripts/configure-git-local.")
+        print(f"PASS: local commit identity matches approved noreply email ({EMAIL}).")
+        return
+    if not args.range or args.range.startswith("-"):
+        raise ValueError("Expected a Git revision or range.")
+    log = command("git", "--no-replace-objects", "log", "--format=%H%x00%ae%x00%ce%x00%s",
+                  args.range, "--")
+    count = 0
+    for line in log.split("\n"):
+        if not line:
+            continue
+        sha, author, committer, title = line.split("\0", 3)
+        if not allowed(sha, author, committer, title):
+            raise ValueError(f"Unapproved commit identity or unverified squash merge at {sha}.")
+        count += 1
+    print(f"PASS: verified author and committer for {count} commit(s).")
 
-echo "PASS: verified ${count} commit(s) in range '${range}' use approved email (${APPROVED_EMAIL})."
+
+if __name__ == "__main__":
+    try:
+        main()
+    except (KeyError, TypeError, AttributeError, OSError, subprocess.SubprocessError, ValueError) as exc:
+        reason = str(exc) if type(exc) is ValueError else "Git or GitHub verification unavailable."
+        sys.exit(f"FAIL: {reason}")

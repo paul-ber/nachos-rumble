@@ -1,0 +1,18 @@
+{
+  "version": "0.1.0",
+  "highlights": [
+    "Establish Unity 6.7 LTS project bootstrap, local git guardrails, and asset provenance manifest.",
+    "Approve Gate 1 vision, 12 architecture decision records, and Gate 2 design and backlog packets.",
+    "Adopt protected main and fast-forward release branches with validated release notes."
+  ],
+  "history": [
+    {
+      "version": "0.1.0",
+      "highlights": [
+        "Establish Unity 6.7 LTS project bootstrap, local git guardrails, and asset provenance manifest.",
+        "Approve Gate 1 vision, 12 architecture decision records, and Gate 2 design and backlog packets.",
+        "Adopt protected main and fast-forward release branches with validated release notes."
+      ]
+    }
+  ]
+}

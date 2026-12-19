@@ -1,0 +1,17 @@
+{
+  "name": "NachosRumble.Net",
+  "rootNamespace": "NachosRumble.Net",
+  "references": [
+    "NachosRumble.Core",
+    "NachosRumble.Simulation"
+  ],
+  "includePlatforms": [],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": true,
+  "defineConstraints": [],
+  "versionDefines": [],
+  "noEngineReferences": false
+}

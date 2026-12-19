@@ -56,6 +56,9 @@ echo "PASS: gitleaks found no secrets."
 echo "[3/5] Commit identity check..."
 ./scripts/check-commit-identity "${IDENTITY_ARGS[@]}"
 
+./scripts/check-assemblies
+python3 tools/tests/test_assemblies.py
+
 echo "[4/5] Asset & manifest hygiene check..."
 ./scripts/asset-hygiene "${HYGIENE_ARGS[@]}"
 

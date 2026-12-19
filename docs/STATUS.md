@@ -1,63 +1,71 @@
 # Nachos Rumble 2
 
-**Phase 4 started on 2026-12-12.** Paul [approved Gate 2](design/gate-2-packet.md) and FishNet Free for the LAN milestone. The package has not been added. M0 remains open. See the [decision record](00-intent/gate-1-packet.md), [vision](00-intent/vision.md) and [source audit](research/old-project-audit.md).
+**Gate 2 is approved. Art direction, 4 launch maps, 6 character turnarounds, and the 3D asset pipeline are locked.** Development now targets a clean **single-map vertical slice (`Barrio Doble`)** on protected `main` with a fast-forward `release` branch.
 
 ## Completed
 
-- Phase 0 scaffolding includes Unity editor scripts, assembly definitions, hooks, command wrappers, CI and release workflows. The public repo is under the approved personal account.
-- Phase 1 produced the [direction study](research/game-direction.md), [feel research](research/feel-references.md), [tool evaluations](research/tooling.md), [review](research/red-team-review.md), [cost audit](research/license-cost-audit.md) and [12 ADRs](adr/).
-- Paul confirmed his GitHub noreply identity, the public repository name and no project LICENSE. Fourteen original FBXs have owner approval and [manifest entries](../assets/manifest.yaml). No old source code or third-party animation pack was imported.
-- M1 includes both cameras and twelve choices. Target 120 FPS on a mid-range desktop and 240 FPS as a stretch goal. Both use native 1080p. Casting is deferred.
-- Phase 3 includes [18 feature designs and budgets](roadmap.md) and [72 tasks](backlog-index.md). The first work is editor bootstrap and hosted verification.
+- **Repository & Branching:** Protected `main` (pull requests required, repo admin bypass enabled) plus fast-forward `release` branch (`develop` retired). Release manifest, release notes workflow (`#10`), local git identity hooks, Gitleaks, CSharpier, and Git LFS manifest checks are active.
+- **Architecture & Planning:** Approved [Gate 1 vision](00-intent/vision.md), [12 ADRs](adr/), [Gate 2 design packet](design/gate-2-packet.md), [roadmap](roadmap.md), and [task backlog](backlog-index.md).
+- **Engine-Free Core Simulation (Merged on `main`):**
+  - Assembly boundaries (`Simulation`, `Presentation`, `Net`) with static dependency checks (`#3`).
+  - Deterministic 60 Hz `SimulationClock` with frame-rate replay tests (`#4`).
+  - Deterministic `PlayerMovement` covering run, sprint, crouch, air steering, jump buffer, and ledge grace (`#6`).
+- **Visual Direction & Concept Pack (Locked):**
+  - Frozen Mexican hillside favela low-poly art bible: [`docs/design/art-direction.md`](design/art-direction.md).
+  - Four CoD-inspired multi-level arenas (`Barrio Doble`, `Mirador Mezcal`, `El Barco Dorado`, `Mercado Puerto`) with vistas and top-down tactical radar plans: [`docs/design/maps.md`](design/maps.md).
+  - Six approved fighter 7-view turnarounds (`00_male_sombrero` through `05_runner`): [`docs/design/characters.md`](design/characters.md).
+  - EU-compliant RTX 5070 ComfyUI + Blender `5.2 LTS` 3D pipeline: [`docs/design/3d-asset-pipeline.md`](design/3d-asset-pipeline.md).
+  - Twenty-two curated local agent skills installed under `.agents/skills/` (documented in [`.agents/skills/UPSTREAM_SKILLS.md`](../.agents/skills/UPSTREAM_SKILLS.md)).
+  - Sixty approved concept PNGs committed under `assets-src/concept-art/` (Git LFS + [`assets/manifest.yaml`](../assets/manifest.yaml)).
 
-## Implementation and evidence
+## Open Draft PRs (Blocked on First Mac Unity Import)
 
-Each row describes the linked branch. Codex reviews and merges its own PRs. The core work can be tested independently with .NET while BOOT1 and BOOT2 are pending.
-
-| Check | State | Evidence |
+| PR | Scope | Status |
 | --- | --- | --- |
-| Merge identity | Passed locally | [PR #1](https://github.com/paul-ber/nachos-rumble/pull/1) was squash-merged into develop at `83b1aad`. GitHub verified its own signature and the personal author identity. Check the signed merge against the [GitHub signature fields](https://docs.github.com/en/graphql/reference/git#gitsignature) and the [merged PR](https://docs.github.com/en/graphql/reference/pulls#pullrequest). |
-| Mac preview | Local fixes reported | The Mac agent reported a failed clean import at `893c4c1`, then 14 EditMode and 3 PlayMode tests, a local arm64 build and six pickups after local fixes. Reproduce on a clean checkout before declaring the pushed revision green. |
-| Original assets | Passed | The 14 FBXs match 3,604 original data arrays. Personal paths were sanitized. The separate palette stays excluded. |
-| BOOT1 tooling | Passed locally | [PR #5](https://github.com/paul-ber/nachos-rumble/pull/5) includes the approved MIT analyzer, notice, SHA-256 checks and a two-pass bootstrap. Verified LFS and rejection of a modified DLL. |
-| BOOT1 live editor | Blocked | No supported Unity Editor on the Linux ARM64 host. The Mac must generate the scene and metadata. |
-| BOOT2 authorization | Passed | The personal CLI now has workflow permission. [PR #2](https://github.com/paul-ber/nachos-rumble/pull/2) published four workflows. [CodeQL passed](https://github.com/paul-ber/nachos-rumble/actions/runs/49011155719). |
-| BOOT2 fast check | Failed | [Strict hygiene](https://github.com/paul-ber/nachos-rumble/actions/runs/49011155638) reported 45 missing metadata paths on the CI branch. New assets on other branches also need their own metadata. |
-| BOOT2 Unity test job | Failed | [Configuration check](https://github.com/paul-ber/nachos-rumble/actions/runs/49011155633) confirmed missing credentials. EditMode, PlayMode and desktop build evidence is blocked. |
-| CORE1 boundaries | Passed for static checks | [PR #3](https://github.com/paul-ber/nachos-rumble/pull/3) checks eight assembly definitions with six positive and negative tests. Unity compilation remains blocked. |
-| CORE2 timing | Passed for .NET | [PR #4](https://github.com/paul-ber/nachos-rumble/pull/4) and [hosted replay](https://github.com/paul-ber/nachos-rumble/actions/runs/49011600766). Run `./scripts/test-simulation` on the clock branch. Eight scenarios at 60, 120, 144 and 240 render FPS reproduced 600 ordered events and identical scores. The 500 ms stall preserved debt. Clock-only allocation was zero across 240,000 calls. |
-| Gameplay performance | Inconclusive | Simulation replay does not measure rendering, networking or GPU work. Both frame-rate goals need real hardware. |
-| Branch protection | Partial | Ruleset 29374484 requires PRs and prevents deletion and force pushes on both branches. Required checks await working workflows. |
+| `#5` (`feat/editor-bootstrap`) | Mac Unity 6.7 setup script, `Microsoft.Unity.Analyzers` pin, `.meta` bootstrap | Open draft on `main` (needs live Mac Unity import verification) |
+| `#2` (`feat/ci-bootstrap`) | Fast-tier CI, Unity CI, CodeQL, draft release workflow | Open draft on `main` (needs `.meta` files from `#5` and Unity CI secrets; workflows also need `develop` -> `main` update) |
 
-## Needs Paul
+Superseded Plaza Sprint prototype PRs (`#7`, `#9`) are closed.
 
-1. Start a Mac-local agent with [the preview handoff](https://github.com/paul-ber/nachos-rumble/blob/feat/mac-playtest/docs/mac-agent.md). It can install Unity and run local checks. Handle any macOS approval dialogs, Unity sign-in and Personal activation. The local run works independently of GitHub Actions secrets.
-2. After activating Unity Personal, follow [GameCI activation](https://game.ci/docs/github/activation/) to configure `UNITY_LICENSE`, `UNITY_EMAIL` and `UNITY_PASSWORD` privately in [GitHub Actions secrets](https://github.com/paul-ber/nachos-rumble/settings/secrets/actions). Never share values or license files in chat, commits or logs.
+## Next Vertical-Slice Milestones (`Barrio Doble`)
 
-## Mac and workspace handoff
+Run two parallel tracks to reach a playable, dressed vertical slice of Map 1 before scaling to Maps 2 to 4:
 
-Keep the lead Codex session on the persistent workspace. The local agent runs the approved preview when the Mac is awake. It can install Unity through the setup script. Use the [Mac handoff](https://github.com/paul-ber/nachos-rumble/blob/feat/mac-playtest/docs/mac-agent.md) for opt-in commit status reporting. The lead session can read that status with `./scripts/mac-status` on the same branch.
+1. **Track A (Unity Gameplay on Mac):**
+   - Run `./scripts/bootstrap-unity-project` on macOS with Unity 6.7 LTS (`6000.7.0f1`) so Unity generates deterministic `.meta` files and `Bootstrap.unity`.
+   - Build a metric graybox of **`Barrio Doble`** from [`plan01_barrio_doble_nuketown.png`](../assets-src/concept-art/maps/plan01_barrio_doble_nuketown.png) (`45m x 32m`, `3m` floors, `1.1m` street cover, Level 2 balconies and skybridge, Level 3 roofs).
+   - Playtest movement, over-the-shoulder third-person and first-person cameras, basic hitscan shooting, and bots in graybox before final art dressing.
+2. **Track B (3D Assets on Windows RTX 5070 PC + Blender `5.2 LTS`):**
+   - Pilot 1 prop end-to-end: `prop01_favela_pickup_truck.png` -> ComfyUI 3D + PBR -> Blender low-poly cleanup -> Unity scale check.
+   - Batch the next 3 approved hero props (`market_stall`, `mezcal_barrel_cover`, `container_with_ramp`).
+   - Pilot 2 playable fighters: `00_male_sombrero` then `02_catrina` (ComfyUI 3D -> Blender cleanup + Rigify Unity Humanoid rig).
+   - Script the reusable **Favela Modular Building Kit** in headless Blender Python (stucco walls, arches, stairs, balconies, striped awnings, flagstone trimsheets).
+3. **Dress and Scale:**
+   - Replace `Barrio Doble` graybox blocks with the modular kit, 4 hero props, and URP golden sun / cool indigo shadow / canyon haze lighting matching `map01`.
+   - Reuse the validated kit to build `Mirador Mezcal`, `El Barco Dorado`, and `Mercado Puerto`, then wire online multiplayer (`Netcode for GameObjects` + Relay).
 
-When both agents can reach the same [Herdr server](https://herdr.dev/tui/docs/persistence-remote/), a remote workspace terminal can also read the lead agent’s recent output and submit a short follow-up. Verify the target’s identity with `herdr agent get` first. Herdr pane IDs belong to a server. A local terminal on a different machine may point to an unrelated pane with the same ID. Use a fixed message asking the lead to check the result. Keep terminal contents, user paths and connection details out of the repository. See [Herdr CLI](https://herdr.dev/tui/docs/cli-reference/#agents).
+## Needs Owner Action
 
-## Next verification
-
-Use [the Mac test branch](https://github.com/paul-ber/nachos-rumble/tree/feat/mac-playtest) for integrated testing only. [Movement](https://github.com/paul-ber/nachos-rumble/pull/6) and [Plaza Sprint](https://github.com/paul-ber/nachos-rumble/pull/7) have [hosted simulation evidence](https://github.com/paul-ber/nachos-rumble/actions/runs/49012747153). Test the actual Unity player and recover the editor-generated files on the corresponding feature branches. Codex should retarget each stacked PR to develop after its prerequisite lands and verify the resulting diff before merging.
-
-Repeat the hosted checks once the generated files and credentials are available. Verify both job names and enforce the [full ruleset](../.github/rulesets/branch-rulesets.json) only after the checks can run. Confirm the three develop artifacts. Keep new gameplay work in review until the prerequisites pass.
+1. Activate Unity 6.7 LTS Personal on macOS and run `./scripts/setup-mac.sh` + `./scripts/verify-bootstrap` on PR `#5` (`feat/editor-bootstrap`) to generate and verify initial `.meta` files.
+2. Optionally configure `UNITY_LICENSE`, `UNITY_EMAIL`, and `UNITY_PASSWORD` in GitHub Actions secrets before finalizing PR `#2` (`feat/ci-bootstrap`).
 
 ## Sources
 
-[Gate 1 record](00-intent/gate-1-packet.md) · [Design packet](design/gate-2-packet.md) · [Tooling evidence](research/tooling.md)
+- [`docs/00-intent/gate-1-packet.md`](00-intent/gate-1-packet.md)
+- [`docs/design/gate-2-packet.md`](design/gate-2-packet.md)
+- [`docs/design/art-direction.md`](design/art-direction.md)
+- [`docs/design/maps.md`](design/maps.md)
+- [`docs/design/characters.md`](design/characters.md)
+- [`docs/design/3d-asset-pipeline.md`](design/3d-asset-pipeline.md)
 
 ## Assumptions
 
-The initial editor import is performed on a supported machine.
+- Initial Unity `.meta` generation runs on macOS Apple Silicon; bulk AI 3D mesh generation runs on the Windows RTX 5070 PC.
 
 ## Open Questions
 
-Which exact FishNet revision passes the LAN test? Voice casting remains deferred. No hosted account or release has been authorized.
+- Exact URP lighting values and spawn mask count for `Barrio Doble` will be locked during the first playable Mac graybox test.
 
 ## Confidence
 
-Local structure and original file integrity are verified. Live Unity behavior remains unknown.
+High (95%) for repository state, locked visual targets, and license hygiene. Live Unity Editor import and rendered frame rates remain to be measured on macOS.

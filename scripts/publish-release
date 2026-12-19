@@ -1,0 +1,278 @@
+#!/usr/bin/env python3
+import argparse
+import json
+import os
+import re
+import subprocess
+import sys
+from pathlib import Path
+
+SEMVER_RE = re.compile(r"^(\d+)\.(\d+)\.(\d+)$")
+MAX_HIGHLIGHTS = 3
+MAX_HIGHLIGHT_CHARS = 100
+
+
+def parse_version(version):
+    if not isinstance(version, str):
+        return None
+    match = SEMVER_RE.fullmatch(version.strip())
+    if not match:
+        return None
+    return tuple(int(part) for part in match.groups())
+
+
+def _run_git(repo_dir, args):
+    env = dict(os.environ)
+    env["GIT_TERMINAL_PROMPT"] = "0"
+    return subprocess.run(
+        ["git", "-C", str(repo_dir), *args],
+        capture_output=True,
+        text=True,
+        env=env,
+    )
+
+
+def _git_output(repo_dir, args):
+    res = _run_git(repo_dir, args)
+    if res.returncode != 0:
+        err = (res.stderr or res.stdout or "").strip()
+        raise RuntimeError(err or f"git {' '.join(args)} failed (exit {res.returncode})")
+    return (res.stdout or "").strip()
+
+
+def _validate_highlights(highlights, label):
+    errors = []
+    if not isinstance(highlights, list) or not highlights:
+        return [f"{label}: highlights must be a non-empty list"]
+    if len(highlights) > MAX_HIGHLIGHTS:
+        errors.append(f"{label}: at most {MAX_HIGHLIGHTS} highlights allowed (found {len(highlights)})")
+    for idx, item in enumerate(highlights, start=1):
+        if not isinstance(item, str) or not item.strip():
+            errors.append(f"{label}: highlight #{idx} must be a non-empty string")
+            continue
+        if "\n" in item or "\r" in item:
+            errors.append(f"{label}: highlight #{idx} must be a single line")
+        if len(item) > MAX_HIGHLIGHT_CHARS:
+            errors.append(
+                f"{label}: highlight #{idx} exceeds {MAX_HIGHLIGHT_CHARS} chars ({len(item)})"
+            )
+    return errors
+
+
+def validate_release_manifest(repo_dir):
+    repo_path = Path(repo_dir)
+    manifest_path = repo_path / "release.json"
+    if not manifest_path.is_file():
+        return [f"missing {manifest_path.name}"]
+    try:
+        data = json.loads(manifest_path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as exc:
+        return [f"failed to parse release.json: {exc}"]
+    if not isinstance(data, dict):
+        return ["release.json must be a JSON object"]
+
+    errors = []
+    version = data.get("version")
+    if parse_version(version) is None:
+        errors.append(f"top-level version is not valid semver: {version!r}")
+
+    errors.extend(_validate_highlights(data.get("highlights"), "top-level"))
+
+    history = data.get("history")
+    if not isinstance(history, list) or not history:
+        errors.append("history must be a non-empty list")
+        return errors
+
+    prev_ver = None
+    seen_versions = set()
+    for idx, entry in enumerate(history):
+        label = f"history[{idx}]"
+        if not isinstance(entry, dict):
+            errors.append(f"{label}: entry must be a JSON object")
+            continue
+        entry_version = entry.get("version")
+        entry_parsed = parse_version(entry_version)
+        if entry_parsed is None:
+            errors.append(f"{label}: version is not valid semver: {entry_version!r}")
+        else:
+            if entry_version in seen_versions:
+                errors.append(f"{label}: duplicate version {entry_version}")
+            seen_versions.add(entry_version)
+            if prev_ver is not None and entry_parsed <= prev_ver:
+                errors.append(f"{label}: version {entry_version} is not greater than previous entry")
+            prev_ver = entry_parsed
+            note_path = repo_path / "release-notes" / f"{entry_version}.md"
+            if not note_path.is_file():
+                errors.append(f"missing release-notes/{entry_version}.md")
+            elif not note_path.read_text(encoding="utf-8").strip():
+                errors.append(f"release-notes/{entry_version}.md is empty")
+        errors.extend(_validate_highlights(entry.get("highlights"), f"{label} ({entry_version})"))
+
+    last_entry = history[-1]
+    if isinstance(last_entry, dict):
+        if last_entry.get("version") != version:
+            errors.append(
+                f"top-level version ({version!r}) does not match last history entry ({last_entry.get('version')!r})"
+            )
+        if last_entry.get("highlights") != data.get("highlights"):
+            errors.append("top-level highlights do not match last history entry; run --sync")
+
+    return errors
+
+
+def sync_release_manifest(repo_dir):
+    manifest_path = Path(repo_dir) / "release.json"
+    if not manifest_path.is_file():
+        raise RuntimeError(f"missing {manifest_path}")
+    data = json.loads(manifest_path.read_text(encoding="utf-8"))
+    if not isinstance(data, dict):
+        raise RuntimeError("release.json must be a JSON object")
+    history = data.get("history")
+    if not isinstance(history, list) or not history or not isinstance(history[-1], dict):
+        raise RuntimeError("history must end with a release object")
+    last = history[-1]
+    version = last.get("version")
+    highlights = last.get("highlights")
+    if parse_version(version) is None:
+        raise RuntimeError(f"last history entry has invalid semver: {version!r}")
+    if not isinstance(highlights, list):
+        raise RuntimeError("last history entry highlights must be a list")
+
+    updated = {
+        "version": version,
+        "highlights": list(highlights),
+        "history": history,
+    }
+    for key, val in data.items():
+        if key not in updated:
+            updated[key] = val
+
+    manifest_path.write_text(json.dumps(updated, indent=2) + "\n", encoding="utf-8")
+    return version
+
+
+def draft_release(repo_dir, version):
+    if parse_version(version) is None:
+        raise RuntimeError(f"invalid semver version: {version!r}")
+    repo_path = Path(repo_dir)
+    _run_git(repo_path, ["fetch", "--quiet", "origin", "+refs/heads/release:refs/remotes/origin/release"])
+    has_release = _run_git(repo_path, ["rev-parse", "--verify", "--quiet", "origin/release"]).returncode == 0
+    if has_release:
+        out = _git_output(repo_path, ["log", "--no-merges", "--format=- %h %s", "origin/release..HEAD"])
+        header = f"Commits since origin/release for {version}:"
+    else:
+        has_head10 = _run_git(repo_path, ["rev-parse", "--verify", "--quiet", "HEAD~10"]).returncode == 0
+        if has_head10:
+            out = _git_output(repo_path, ["log", "--no-merges", "--format=- %h %s", "HEAD~10..HEAD"])
+        else:
+            out = _git_output(repo_path, ["log", "--no-merges", "-n10", "--format=- %h %s", "HEAD"])
+        header = f"Recent commits (origin/release not found) for {version}:"
+
+    lines = [header, out if out else "(no commits)", ""]
+    lines.append(f"Next steps: add release-notes/{version}.md, append {version} to release.json history, then run:")
+    lines.append("  ./scripts/publish-release --sync && ./scripts/publish-release --check")
+    return "\n".join(lines)
+
+
+def publish_release(repo_dir, push_tag=False):
+    repo_path = Path(repo_dir)
+    branch = _git_output(repo_path, ["rev-parse", "--abbrev-ref", "HEAD"])
+    if branch != "main":
+        raise RuntimeError(f"publish requires branch 'main' (currently on '{branch}')")
+    dirty = _git_output(repo_path, ["status", "--porcelain"])
+    if dirty:
+        raise RuntimeError("working tree has uncommitted changes")
+
+    errors = validate_release_manifest(repo_path)
+    if errors:
+        raise RuntimeError("release validation failed:\n" + "\n".join(f"- {e}" for e in errors))
+
+    data = json.loads((repo_path / "release.json").read_text(encoding="utf-8"))
+    version = data["version"]
+
+    _git_output(repo_path, ["fetch", "--quiet", "origin", "main"])
+    head_sha = _git_output(repo_path, ["rev-parse", "HEAD"])
+    origin_main_sha = _git_output(repo_path, ["rev-parse", "origin/main"])
+    if head_sha != origin_main_sha:
+        raise RuntimeError(
+            f"HEAD ({head_sha[:9]}) does not match origin/main ({origin_main_sha[:9]}); push or pull main first"
+        )
+
+    fetch_rel = _run_git(repo_path, ["fetch", "--quiet", "origin", "+refs/heads/release:refs/remotes/origin/release"])
+    if fetch_rel.returncode == 0:
+        origin_rel_sha = _git_output(repo_path, ["rev-parse", "origin/release"])
+        if origin_rel_sha == head_sha and not push_tag:
+            return f"origin/release is already at {version} ({head_sha[:9]})"
+        is_ff = _run_git(repo_path, ["merge-base", "--is-ancestor", origin_rel_sha, head_sha]).returncode == 0
+        if not is_ff:
+            raise RuntimeError("origin/release is not an ancestor of main; cannot fast-forward")
+    else:
+        err = (fetch_rel.stderr or fetch_rel.stdout or "").strip()
+        if "couldn't find remote ref" not in err.lower() and "remote ref does not exist" not in err.lower():
+            raise RuntimeError(err or "failed to fetch origin/release")
+
+    local_rel = _run_git(repo_path, ["rev-parse", "--verify", "--quiet", "refs/heads/release"])
+    if local_rel.returncode == 0:
+        local_rel_sha = (local_rel.stdout or "").strip()
+        is_local_ff = _run_git(repo_path, ["merge-base", "--is-ancestor", local_rel_sha, head_sha]).returncode == 0
+        if not is_local_ff:
+            raise RuntimeError("local release branch is not an ancestor of main; cannot fast-forward")
+
+    _git_output(repo_path, ["branch", "-f", "release", head_sha])
+    _git_output(repo_path, ["push", "origin", "release:release"])
+
+    tag_note = ""
+    if push_tag:
+        tag_name = f"v{version}"
+        has_tag = _run_git(repo_path, ["rev-parse", "--verify", "--quiet", f"refs/tags/{tag_name}"]).returncode == 0
+        if not has_tag:
+            _git_output(repo_path, ["tag", "-a", tag_name, "-m", f"Release {version}", head_sha])
+        _git_output(repo_path, ["push", "origin", f"refs/tags/{tag_name}"])
+        tag_note = f" and pushed tag {tag_name}"
+
+    return f"Published release {version} ({head_sha[:9]}) to origin/release{tag_note}"
+
+
+def main(argv=None):
+    default_repo = Path(__file__).resolve().parent.parent
+    parser = argparse.ArgumentParser(description="Validate, sync, draft, and publish Nachos Rumble 2 releases")
+    parser.add_argument("--repo-dir", default=str(default_repo), help=argparse.SUPPRESS)
+    group = parser.add_mutually_exclusive_group(required=True)
+    group.add_argument("--check", action="store_true", help="Validate release.json and release-notes files")
+    group.add_argument("--sync", action="store_true", help="Sync top-level version and highlights from history")
+    group.add_argument("--draft", metavar="VERSION", help="List commits since origin/release to draft notes")
+    group.add_argument("--publish", action="store_true", help="Fast-forward and push origin/release from clean main")
+    parser.add_argument("--tag", action="store_true", help="With --publish, also create and push tag vX.Y.Z")
+
+    args = parser.parse_args(argv)
+    if args.tag and not args.publish:
+        print("ERROR: --tag requires --publish", file=sys.stderr)
+        return 2
+    try:
+        if args.check:
+            errors = validate_release_manifest(args.repo_dir)
+            if errors:
+                for err in errors:
+                    print(f"ERROR: {err}", file=sys.stderr)
+                return 1
+            data = json.loads((Path(args.repo_dir) / "release.json").read_text(encoding="utf-8"))
+            print(f"OK: release {data['version']} is valid")
+            return 0
+        if args.sync:
+            version = sync_release_manifest(args.repo_dir)
+            print(f"Synced release.json to {version}")
+            return 0
+        if args.draft:
+            print(draft_release(args.repo_dir, args.draft))
+            return 0
+        if args.publish:
+            print(publish_release(args.repo_dir, push_tag=args.tag))
+            return 0
+    except (OSError, RuntimeError, json.JSONDecodeError) as exc:
+        print(f"ERROR: {exc}", file=sys.stderr)
+        return 1
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

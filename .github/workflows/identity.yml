@@ -1,7 +1,7 @@
 name: Identity policy tests
 on:
   pull_request:
-    branches: [develop, main]
+    branches: [main]
     paths:
       - scripts/check-commit-identity
       - tools/tests/test_commit_identity.py

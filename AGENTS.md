@@ -71,8 +71,9 @@ The repository is the system of record. Read `docs/STATUS.md` first to resume wi
 
 ## Branching & Verification Path
 
-- `main` = releases (tagged `vX.Y.Z` -> draft GitHub Release); `develop` = integration.
-- Short-lived `feat/*`, `fix/*`, `docs/*` branches squash-merged into `develop`.
+- `main` = protected integration trunk (pull requests required; repo admin may bypass when merging).
+- `release` = protected fast-forward release channel updated from `main` via `.agents/skills/cut-release/SKILL.md` (`./scripts/publish-release --publish`, with optional `--tag` for `vX.Y.Z` draft GitHub Releases).
+- Short-lived `feat/*`, `fix/*`, `docs/*`, and `chore/*` branches squash-merged directly into `main`.
 - `spike/*` branches = throwaway design prototypes; never merged (record findings in ADRs).
 - **Before opening any PR:** run `./scripts/lint`, and for any `game/` change run `./scripts/compile` + `./scripts/test editmode` (+ `playmode` if applicable), then fill the PR template's Acceptance Criteria -> Evidence table.
 

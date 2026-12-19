@@ -1009,3 +1009,55 @@ assets:
     prompt: "Approved standalone low-poly 3D prop lookdev render on neutral 50% mid-gray studio backdrop (see docs/design/art-direction.md)"
     date: "2026-12-19"
     approved_by: "Paul"
+  - path: "assets-src/concept-art/maps/el_barco_dorado/ref01_bow_bridge_isolated.png"
+    source: "Generated project concept art"
+    sha256: "389c22cb37cb11269ae7044e54a7f48b555fc92d3dccf565d70e0c78ec12b5d8"
+    tool_or_model: "OpenAI GPT Image"
+    license: "Original-Author"
+    commercial_use: true
+    eu_valid: true
+    output_owner: "Project Author"
+    attribution: "None"
+    redistributable_public_repo: true
+    prompt: "Approved isolated Bow Bridge superstructure hero reference for El Barco Dorado (see docs/design/el-barco-dorado-3d-plan.md)"
+    date: "2026-12-19"
+    approved_by: "Paul"
+  - path: "assets-src/concept-art/maps/el_barco_dorado/ref02_aft_balcony_reverse_vista.png"
+    source: "Generated project concept art"
+    sha256: "e5dcbac5b769bc7bbda6b9f131ea3993251033f872be4d5caff7bc33defc3122"
+    tool_or_model: "OpenAI GPT Image"
+    license: "Original-Author"
+    commercial_use: true
+    eu_valid: true
+    output_owner: "Project Author"
+    attribution: "None"
+    redistributable_public_repo: true
+    prompt: "Approved reverse Westward vista from Bow Terrace toward Aft Balcony pergola on El Barco Dorado (see docs/design/el-barco-dorado-3d-plan.md)"
+    date: "2026-12-19"
+    approved_by: "Paul"
+  - path: "assets-src/concept-art/maps/el_barco_dorado/ref03_engine_room_interior.png"
+    source: "Generated project concept art"
+    sha256: "8f6575bb088bc02bdd113b466e4431e6a59966d88c1377fcf5fd1e452b5fb5b1"
+    tool_or_model: "OpenAI GPT Image"
+    license: "Original-Author"
+    commercial_use: true
+    eu_valid: true
+    output_owner: "Project Author"
+    attribution: "None"
+    redistributable_public_repo: true
+    prompt: "Approved below-deck Engine Room interior hero reference for El Barco Dorado (see docs/design/el-barco-dorado-3d-plan.md)"
+    date: "2026-12-19"
+    approved_by: "Paul"
+  - path: "assets-src/concept-art/maps/el_barco_dorado/ref04_bar_kiosk_isolated.png"
+    source: "Generated project concept art"
+    sha256: "c3336ad2a50889992f74d335f57becb58ad64cf49d34eecfde98adcc1e14147c"
+    tool_or_model: "OpenAI GPT Image"
+    license: "Original-Author"
+    commercial_use: true
+    eu_valid: true
+    output_owner: "Project Author"
+    attribution: "None"
+    redistributable_public_repo: true
+    prompt: "Approved isolated Gate 1 Pilot Bar Kiosk reference for El Barco Dorado on neutral 50% mid-gray studio backdrop (see docs/design/el-barco-dorado-3d-plan.md)"
+    date: "2026-12-19"
+    approved_by: "Paul"

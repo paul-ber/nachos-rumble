@@ -1,6 +1,6 @@
 # Nachos Rumble 2
 
-**Gate 2 is approved. Art direction, 4 launch maps, 6 character turnarounds, and the 3D asset pipeline are locked.** Development now targets a clean **single-map vertical slice (`Barrio Doble`)** on protected `main` with a fast-forward `release` branch.
+**Gate 2 is approved. Art direction, 4 launch maps, 6 character turnarounds, the 3D asset pipeline, and the `El Barco Dorado` headless Blender 3D blueprint are locked.** Development now targets a clean first playable 3D map vertical slice (`El Barco Dorado` in Blender `5.2 LTS` -> Unity `6.7 LTS` URP) on protected `main` with a fast-forward `release` branch.
 
 ## Completed
 
@@ -15,8 +15,9 @@
   - Four CoD-inspired multi-level arenas (`Barrio Doble`, `Mirador Mezcal`, `El Barco Dorado`, `Mercado Puerto`) with vistas and top-down tactical radar plans: [`docs/design/maps.md`](design/maps.md).
   - Six approved fighter 7-view turnarounds (`00_male_sombrero` through `05_runner`): [`docs/design/characters.md`](design/characters.md).
   - EU-compliant RTX 5070 ComfyUI + Blender `5.2 LTS` 3D pipeline: [`docs/design/3d-asset-pipeline.md`](design/3d-asset-pipeline.md).
+  - Headless Blender `5.2 LTS` 3D blueprint for **Map 3: El Barco Dorado** (`37` modular `.fbx` meshes, `7` procedural PBR materials, `159` placed instances): [`docs/design/el-barco-dorado-3d-plan.md`](design/el-barco-dorado-3d-plan.md) and [`tools/blender/el_barco_dorado/placement.json`](../tools/blender/el_barco_dorado/placement.json).
   - Twenty-two curated local agent skills installed under `.agents/skills/` (documented in [`.agents/skills/UPSTREAM_SKILLS.md`](../.agents/skills/UPSTREAM_SKILLS.md)).
-  - Sixty approved concept PNGs committed under `assets-src/concept-art/` (Git LFS + [`assets/manifest.yaml`](../assets/manifest.yaml)).
+  - Sixty-four approved concept PNGs committed under `assets-src/concept-art/` (Git LFS + [`assets/manifest.yaml`](../assets/manifest.yaml)).
 
 ## Open Draft PRs (Blocked on First Mac Unity Import)
 
@@ -27,22 +28,19 @@
 
 Superseded Plaza Sprint prototype PRs (`#7`, `#9`) are closed.
 
-## Next Vertical-Slice Milestones (`Barrio Doble`)
+## Next Vertical-Slice Milestones (`El Barco Dorado` First 3D Map)
 
-Run two parallel tracks to reach a playable, dressed vertical slice of Map 1 before scaling to Maps 2 to 4:
+Run two parallel tracks to reach a playable, dressed 3D vertical slice of `El Barco Dorado` before scaling the shared kit to `Barrio Doble`, `Mirador Mezcal`, and `Mercado Puerto`:
 
-1. **Track A (Unity Gameplay on Mac):**
-   - Run `./scripts/bootstrap-unity-project` on macOS with Unity 6.7 LTS (`6000.7.0f1`) so Unity generates deterministic `.meta` files and `Bootstrap.unity`.
-   - Build a metric graybox of **`Barrio Doble`** from [`plan01_barrio_doble_nuketown.png`](../assets-src/concept-art/maps/plan01_barrio_doble_nuketown.png) (`45m x 32m`, `3m` floors, `1.1m` street cover, Level 2 balconies and skybridge, Level 3 roofs).
-   - Playtest movement, over-the-shoulder third-person and first-person cameras, basic hitscan shooting, and bots in graybox before final art dressing.
-2. **Track B (3D Assets on Windows RTX 5070 PC + Blender `5.2 LTS`):**
-   - Pilot 1 prop end-to-end: `prop01_favela_pickup_truck.png` -> ComfyUI 3D + PBR -> Blender low-poly cleanup -> Unity scale check.
-   - Batch the next 3 approved hero props (`market_stall`, `mezcal_barrel_cover`, `container_with_ramp`).
-   - Pilot 2 playable fighters: `00_male_sombrero` then `02_catrina` (ComfyUI 3D -> Blender cleanup + Rigify Unity Humanoid rig).
-   - Script the reusable **Favela Modular Building Kit** in headless Blender Python (stucco walls, arches, stairs, balconies, striped awnings, flagstone trimsheets).
-3. **Dress and Scale:**
-   - Replace `Barrio Doble` graybox blocks with the modular kit, 4 hero props, and URP golden sun / cool indigo shadow / canyon haze lighting matching `map01`.
-   - Reuse the validated kit to build `Mirador Mezcal`, `El Barco Dorado`, and `Mercado Puerto`, then wire online multiplayer (`Netcode for GameObjects` + Relay).
+1. **Track A (Headless Blender `5.2 LTS` Map and Props on Mac):**
+   - Execute [`docs/design/el-barco-dorado-3d-plan.md`](design/el-barco-dorado-3d-plan.md) through progressive visual gates: Gate 0 (`WP0` 7 procedural PBR materials), Gate 1 (`WP1` 5 pilot props), Gate 2 (`WP2` full yacht hull and sightlines), and Gate 3 (`WP3`, `WP4`, `WP5` in parallel -> `WP6` full assembly).
+   - Export `37` `.fbx` meshes and `29` URP Lit PNG texture maps under `game/Assets/Art/Maps/ElBarcoDorado/` and register every binary in `assets/manifest.yaml`.
+2. **Track B (Unity `6.7 LTS` Import and Playable Loop on Mac + Organic Fighters on Windows RTX 5070):**
+   - Run `./scripts/bootstrap-unity-project` on macOS with Unity `6.7 LTS` (`6000.7.0f1`) so Unity generates deterministic `.meta` files and `Bootstrap.unity`.
+   - Build a Unity code-first scene loader from `placement.json`, test movement, cameras, hitscan shooting, and bots on `El Barco Dorado`.
+   - Pilot organic playable fighters (`00_male_sombrero`, `02_catrina`) via ComfyUI 3D on Windows RTX 5070 + Blender Rigify Humanoid cleanup.
+3. **Scale Across Maps 1, 2, and 4:**
+   - Reuse the validated procedural PBR materials, shared props, stairs, railings, and canopies to build `Barrio Doble`, `Mirador Mezcal`, and `Mercado Puerto`, then wire online multiplayer (`Netcode for GameObjects` + Relay).
 
 ## Needs Owner Action
 
@@ -57,6 +55,7 @@ Run two parallel tracks to reach a playable, dressed vertical slice of Map 1 bef
 - [`docs/design/maps.md`](design/maps.md)
 - [`docs/design/characters.md`](design/characters.md)
 - [`docs/design/3d-asset-pipeline.md`](design/3d-asset-pipeline.md)
+- [`docs/design/el-barco-dorado-3d-plan.md`](design/el-barco-dorado-3d-plan.md)
 
 ## Assumptions
 

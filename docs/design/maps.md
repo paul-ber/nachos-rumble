@@ -37,6 +37,7 @@ All four maps share the frozen Mexican hillside favela low-poly style in [`art-d
 - **Footprint:** ~`52m x 20m` symmetrical three-lane vessel (3 vertical tiers including below deck).
 - **Vista:** [`map03_el_barco_dorado_hijacked.png`](../../assets-src/concept-art/maps/map03_el_barco_dorado_hijacked.png)
 - **Tactical Radar Plan:** [`plan03_el_barco_dorado_hijacked.png`](../../assets-src/concept-art/maps/plan03_el_barco_dorado_hijacked.png)
+- **3D Blender Production Plan:** [`el-barco-dorado-3d-plan.md`](el-barco-dorado-3d-plan.md) (`37` modular `.fbx` meshes, `7` procedural PBR materials, `159` instances in [`placement.json`](../../tools/blender/el_barco_dorado/placement.json), plus 4 hero refs under [`assets-src/concept-art/maps/el_barco_dorado/`](../../assets-src/concept-art/maps/el_barco_dorado/)).
 - **Layout & Vertical Flow:**
   - **Stern & Bow Spawns:** `SPAWN A` (West Stern) and `SPAWN B` (East Bow) framed behind raised Level 2 overlooks (`AFT BALCONY` and `BOW TERRACE` + `BRIDGE`) reached via twin exterior staircases.
   - **Main Deck (Center Lane):** Teak plank deck featuring a central striped-canopy `BAR KIOSK`, flanking crates and barrels, and a central `STAIR HATCH` leading below deck.

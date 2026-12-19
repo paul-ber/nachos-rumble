@@ -1,0 +1,2388 @@
+{
+  "schema_version": 1,
+  "map_id": "el_barco_dorado",
+  "units": "meters",
+  "coordinate_frame": "blender_z_up",
+  "grid_module_m": 2.0,
+  "snap_increment_m": 0.5,
+  "plan_grid_x_columns": {
+    "A": [
+      -26.0,
+      -20.8
+    ],
+    "B": [
+      -20.8,
+      -15.6
+    ],
+    "C": [
+      -15.6,
+      -10.4
+    ],
+    "D": [
+      -10.4,
+      -5.2
+    ],
+    "E": [
+      -5.2,
+      0.0
+    ],
+    "F": [
+      0.0,
+      5.2
+    ],
+    "G": [
+      5.2,
+      10.4
+    ],
+    "H": [
+      10.4,
+      15.6
+    ],
+    "I": [
+      15.6,
+      20.8
+    ],
+    "J": [
+      20.8,
+      26.0
+    ]
+  },
+  "spawn_points": [
+    {
+      "id": "spawn_a_01",
+      "team": "A",
+      "x": -23.5,
+      "y": 0.0,
+      "z": 0.0,
+      "rot_z_deg": 0.0,
+      "plan_cell": "A4"
+    },
+    {
+      "id": "spawn_a_02",
+      "team": "A",
+      "x": -23.5,
+      "y": 3.5,
+      "z": 0.0,
+      "rot_z_deg": -10.0,
+      "plan_cell": "A4"
+    },
+    {
+      "id": "spawn_a_03",
+      "team": "A",
+      "x": -23.5,
+      "y": -3.5,
+      "z": 0.0,
+      "rot_z_deg": 10.0,
+      "plan_cell": "A5"
+    },
+    {
+      "id": "spawn_a_04",
+      "team": "A",
+      "x": -20.0,
+      "y": 5.5,
+      "z": 0.0,
+      "rot_z_deg": -15.0,
+      "plan_cell": "B3"
+    },
+    {
+      "id": "spawn_a_05",
+      "team": "A",
+      "x": -20.0,
+      "y": -5.5,
+      "z": 0.0,
+      "rot_z_deg": 15.0,
+      "plan_cell": "B5"
+    },
+    {
+      "id": "spawn_a_06",
+      "team": "A",
+      "x": -24.5,
+      "y": 1.5,
+      "z": 0.0,
+      "rot_z_deg": 0.0,
+      "plan_cell": "A4"
+    },
+    {
+      "id": "spawn_b_01",
+      "team": "B",
+      "x": 23.0,
+      "y": 0.0,
+      "z": 0.0,
+      "rot_z_deg": 180.0,
+      "plan_cell": "J4"
+    },
+    {
+      "id": "spawn_b_02",
+      "team": "B",
+      "x": 22.0,
+      "y": 3.0,
+      "z": 0.0,
+      "rot_z_deg": 190.0,
+      "plan_cell": "I4"
+    },
+    {
+      "id": "spawn_b_03",
+      "team": "B",
+      "x": 22.0,
+      "y": -3.0,
+      "z": 0.0,
+      "rot_z_deg": 170.0,
+      "plan_cell": "I5"
+    },
+    {
+      "id": "spawn_b_04",
+      "team": "B",
+      "x": 20.0,
+      "y": 5.0,
+      "z": 0.0,
+      "rot_z_deg": 195.0,
+      "plan_cell": "I3"
+    },
+    {
+      "id": "spawn_b_05",
+      "team": "B",
+      "x": 20.0,
+      "y": -5.0,
+      "z": 0.0,
+      "rot_z_deg": 165.0,
+      "plan_cell": "I5"
+    },
+    {
+      "id": "spawn_b_06",
+      "team": "B",
+      "x": 23.5,
+      "y": -1.5,
+      "z": 0.0,
+      "rot_z_deg": 180.0,
+      "plan_cell": "J4"
+    }
+  ],
+  "instances": [
+    {
+      "asset_id": "arch_hull_midship",
+      "x": 0.0,
+      "y": 0.0,
+      "z": 0.0,
+      "rot_z_deg": 0.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "zone": "main_deck",
+      "plan_cell": "C3..G5"
+    },
+    {
+      "asset_id": "arch_hull_stern",
+      "x": -14.0,
+      "y": 0.0,
+      "z": 0.0,
+      "rot_z_deg": 0.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "zone": "spawn_a_stern",
+      "plan_cell": "A3..B5"
+    },
+    {
+      "asset_id": "arch_hull_bow",
+      "x": 14.0,
+      "y": 0.0,
+      "z": 0.0,
+      "rot_z_deg": 0.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "zone": "spawn_b_bow",
+      "plan_cell": "H3..J5"
+    },
+    {
+      "asset_id": "arch_water_plane",
+      "x": 0.0,
+      "y": 0.0,
+      "z": -1.8,
+      "rot_z_deg": 0.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "zone": "ocean",
+      "plan_cell": "ALL"
+    },
+    {
+      "asset_id": "arch_terrace_underpass_bay",
+      "x": -16.5,
+      "y": 0.0,
+      "z": 0.0,
+      "rot_z_deg": 0.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "zone": "aft_balcony",
+      "plan_cell": "B3..B5"
+    },
+    {
+      "asset_id": "arch_terrace_underpass_bay",
+      "x": 16.5,
+      "y": 0.0,
+      "z": 0.0,
+      "rot_z_deg": 180.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "zone": "bow_terrace",
+      "plan_cell": "H3..H5"
+    },
+    {
+      "asset_id": "arch_hatch_coaming",
+      "x": 0.0,
+      "y": -3.75,
+      "z": 0.0,
+      "rot_z_deg": 0.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "zone": "main_deck_hatch",
+      "plan_cell": "E5"
+    },
+    {
+      "asset_id": "arch_stair_exterior",
+      "x": -9.5,
+      "y": 6.2,
+      "z": 0.0,
+      "rot_z_deg": 180.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "zone": "aft_stairs_north",
+      "plan_cell": "C4"
+    },
+    {
+      "asset_id": "arch_stair_exterior",
+      "x": -9.5,
+      "y": -6.2,
+      "z": 0.0,
+      "rot_z_deg": 180.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "zone": "aft_stairs_south",
+      "plan_cell": "C5"
+    },
+    {
+      "asset_id": "arch_stair_exterior",
+      "x": 9.5,
+      "y": 6.2,
+      "z": 0.0,
+      "rot_z_deg": 0.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "zone": "bow_stairs_north",
+      "plan_cell": "G4"
+    },
+    {
+      "asset_id": "arch_stair_exterior",
+      "x": 9.5,
+      "y": -6.2,
+      "z": 0.0,
+      "rot_z_deg": 0.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "zone": "bow_stairs_south",
+      "plan_cell": "G5"
+    },
+    {
+      "asset_id": "arch_planter_pedestal",
+      "x": -14.0,
+      "y": 4.4,
+      "z": 3.0,
+      "rot_z_deg": 0.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "zone": "aft_balcony",
+      "plan_cell": "C4"
+    },
+    {
+      "asset_id": "arch_planter_pedestal",
+      "x": -14.0,
+      "y": -4.4,
+      "z": 3.0,
+      "rot_z_deg": 0.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "zone": "aft_balcony",
+      "plan_cell": "C5"
+    },
+    {
+      "asset_id": "arch_planter_pedestal",
+      "x": 14.0,
+      "y": 4.4,
+      "z": 3.0,
+      "rot_z_deg": 0.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "zone": "bow_terrace",
+      "plan_cell": "G4"
+    },
+    {
+      "asset_id": "arch_planter_pedestal",
+      "x": 14.0,
+      "y": -4.4,
+      "z": 3.0,
+      "rot_z_deg": 0.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "zone": "bow_terrace",
+      "plan_cell": "G5"
+    },
+    {
+      "asset_id": "hero_bow_bridge_cabin",
+      "x": 17.5,
+      "y": 0.0,
+      "z": 3.0,
+      "rot_z_deg": 0.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "zone": "bow_bridge",
+      "plan_cell": "H3..I4"
+    },
+    {
+      "asset_id": "hero_bow_wheelhouse_mast",
+      "x": 18.0,
+      "y": 0.0,
+      "z": 6.0,
+      "rot_z_deg": 0.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "zone": "bow_bridge",
+      "plan_cell": "H4..I4"
+    },
+    {
+      "asset_id": "hero_aft_balcony_canopy",
+      "x": -16.5,
+      "y": 0.0,
+      "z": 3.0,
+      "rot_z_deg": 0.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "zone": "aft_balcony",
+      "plan_cell": "B3..B5"
+    },
+    {
+      "asset_id": "arch_walkway_lvl2_4m",
+      "x": -14.0,
+      "y": 7.5,
+      "z": 0.0,
+      "rot_z_deg": 0.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "zone": "north_deck_lvl2",
+      "plan_cell": "C3..G3"
+    },
+    {
+      "asset_id": "arch_railing_teal_4m",
+      "x": -14.0,
+      "y": 7.5,
+      "z": 3.0,
+      "rot_z_deg": 0.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "zone": "north_deck_lvl2",
+      "plan_cell": "C3..G3"
+    },
+    {
+      "asset_id": "arch_walkway_lvl2_4m",
+      "x": -10.0,
+      "y": 7.5,
+      "z": 0.0,
+      "rot_z_deg": 0.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "zone": "north_deck_lvl2",
+      "plan_cell": "C3..G3"
+    },
+    {
+      "asset_id": "arch_railing_teal_4m",
+      "x": -10.0,
+      "y": 7.5,
+      "z": 3.0,
+      "rot_z_deg": 0.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "zone": "north_deck_lvl2",
+      "plan_cell": "C3..G3"
+    },
+    {
+      "asset_id": "arch_walkway_lvl2_4m",
+      "x": -6.0,
+      "y": 7.5,
+      "z": 0.0,
+      "rot_z_deg": 0.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "zone": "north_deck_lvl2",
+      "plan_cell": "C3..G3"
+    },
+    {
+      "asset_id": "arch_railing_teal_4m",
+      "x": -6.0,
+      "y": 7.5,
+      "z": 3.0,
+      "rot_z_deg": 0.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "zone": "north_deck_lvl2",
+      "plan_cell": "C3..G3"
+    },
+    {
+      "asset_id": "arch_walkway_lvl2_4m",
+      "x": -2.0,
+      "y": 7.5,
+      "z": 0.0,
+      "rot_z_deg": 0.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "zone": "north_deck_lvl2",
+      "plan_cell": "C3..G3"
+    },
+    {
+      "asset_id": "arch_railing_teal_4m",
+      "x": -2.0,
+      "y": 7.5,
+      "z": 3.0,
+      "rot_z_deg": 0.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "zone": "north_deck_lvl2",
+      "plan_cell": "C3..G3"
+    },
+    {
+      "asset_id": "arch_walkway_lvl2_4m",
+      "x": 2.0,
+      "y": 7.5,
+      "z": 0.0,
+      "rot_z_deg": 0.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "zone": "north_deck_lvl2",
+      "plan_cell": "C3..G3"
+    },
+    {
+      "asset_id": "arch_railing_teal_4m",
+      "x": 2.0,
+      "y": 7.5,
+      "z": 3.0,
+      "rot_z_deg": 0.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "zone": "north_deck_lvl2",
+      "plan_cell": "C3..G3"
+    },
+    {
+      "asset_id": "arch_walkway_lvl2_4m",
+      "x": 6.0,
+      "y": 7.5,
+      "z": 0.0,
+      "rot_z_deg": 0.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "zone": "north_deck_lvl2",
+      "plan_cell": "C3..G3"
+    },
+    {
+      "asset_id": "arch_railing_teal_4m",
+      "x": 6.0,
+      "y": 7.5,
+      "z": 3.0,
+      "rot_z_deg": 0.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "zone": "north_deck_lvl2",
+      "plan_cell": "C3..G3"
+    },
+    {
+      "asset_id": "arch_walkway_lvl2_4m",
+      "x": 10.0,
+      "y": 7.5,
+      "z": 0.0,
+      "rot_z_deg": 0.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "zone": "north_deck_lvl2",
+      "plan_cell": "C3..G3"
+    },
+    {
+      "asset_id": "arch_railing_teal_4m",
+      "x": 10.0,
+      "y": 7.5,
+      "z": 3.0,
+      "rot_z_deg": 0.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "zone": "north_deck_lvl2",
+      "plan_cell": "C3..G3"
+    },
+    {
+      "asset_id": "arch_walkway_lvl2_4m",
+      "x": -10.0,
+      "y": -7.5,
+      "z": 0.0,
+      "rot_z_deg": 180.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "zone": "south_deck_lvl2",
+      "plan_cell": "C5..G5"
+    },
+    {
+      "asset_id": "arch_railing_teal_4m",
+      "x": -10.0,
+      "y": -7.5,
+      "z": 3.0,
+      "rot_z_deg": 180.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "zone": "south_deck_lvl2",
+      "plan_cell": "C5..G5"
+    },
+    {
+      "asset_id": "arch_walkway_lvl2_4m",
+      "x": -6.0,
+      "y": -7.5,
+      "z": 0.0,
+      "rot_z_deg": 180.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "zone": "south_deck_lvl2",
+      "plan_cell": "C5..G5"
+    },
+    {
+      "asset_id": "arch_railing_teal_4m",
+      "x": -6.0,
+      "y": -7.5,
+      "z": 3.0,
+      "rot_z_deg": 180.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "zone": "south_deck_lvl2",
+      "plan_cell": "C5..G5"
+    },
+    {
+      "asset_id": "arch_walkway_lvl2_4m",
+      "x": -2.0,
+      "y": -7.5,
+      "z": 0.0,
+      "rot_z_deg": 180.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "zone": "south_deck_lvl2",
+      "plan_cell": "C5..G5"
+    },
+    {
+      "asset_id": "arch_railing_teal_4m",
+      "x": -2.0,
+      "y": -7.5,
+      "z": 3.0,
+      "rot_z_deg": 180.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "zone": "south_deck_lvl2",
+      "plan_cell": "C5..G5"
+    },
+    {
+      "asset_id": "arch_walkway_lvl2_4m",
+      "x": 2.0,
+      "y": -7.5,
+      "z": 0.0,
+      "rot_z_deg": 180.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "zone": "south_deck_lvl2",
+      "plan_cell": "C5..G5"
+    },
+    {
+      "asset_id": "arch_railing_teal_4m",
+      "x": 2.0,
+      "y": -7.5,
+      "z": 3.0,
+      "rot_z_deg": 180.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "zone": "south_deck_lvl2",
+      "plan_cell": "C5..G5"
+    },
+    {
+      "asset_id": "arch_walkway_lvl2_4m",
+      "x": 6.0,
+      "y": -7.5,
+      "z": 0.0,
+      "rot_z_deg": 180.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "zone": "south_deck_lvl2",
+      "plan_cell": "C5..G5"
+    },
+    {
+      "asset_id": "arch_railing_teal_4m",
+      "x": 6.0,
+      "y": -7.5,
+      "z": 3.0,
+      "rot_z_deg": 180.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "zone": "south_deck_lvl2",
+      "plan_cell": "C5..G5"
+    },
+    {
+      "asset_id": "arch_walkway_lvl2_4m",
+      "x": 10.0,
+      "y": -7.5,
+      "z": 0.0,
+      "rot_z_deg": 180.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "zone": "south_deck_lvl2",
+      "plan_cell": "C5..G5"
+    },
+    {
+      "asset_id": "arch_railing_teal_4m",
+      "x": 10.0,
+      "y": -7.5,
+      "z": 3.0,
+      "rot_z_deg": 180.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "zone": "south_deck_lvl2",
+      "plan_cell": "C5..G5"
+    },
+    {
+      "asset_id": "arch_walkway_lvl2_4m",
+      "x": 14.0,
+      "y": -7.5,
+      "z": 0.0,
+      "rot_z_deg": 180.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "zone": "south_deck_lvl2",
+      "plan_cell": "C5..G5"
+    },
+    {
+      "asset_id": "arch_railing_teal_4m",
+      "x": 14.0,
+      "y": -7.5,
+      "z": 3.0,
+      "rot_z_deg": 180.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "zone": "south_deck_lvl2",
+      "plan_cell": "C5..G5"
+    },
+    {
+      "asset_id": "arch_railing_open_4m",
+      "x": -14.0,
+      "y": -4.0,
+      "z": 3.0,
+      "rot_z_deg": 90.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "zone": "aft_balcony_overlook",
+      "plan_cell": "B4"
+    },
+    {
+      "asset_id": "arch_railing_open_4m",
+      "x": 14.0,
+      "y": -4.0,
+      "z": 3.0,
+      "rot_z_deg": -90.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "zone": "bow_terrace_overlook",
+      "plan_cell": "H4"
+    },
+    {
+      "asset_id": "arch_railing_open_4m",
+      "x": -14.0,
+      "y": 0.0,
+      "z": 3.0,
+      "rot_z_deg": 90.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "zone": "aft_balcony_overlook",
+      "plan_cell": "B4"
+    },
+    {
+      "asset_id": "arch_railing_open_4m",
+      "x": 14.0,
+      "y": 0.0,
+      "z": 3.0,
+      "rot_z_deg": -90.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "zone": "bow_terrace_overlook",
+      "plan_cell": "H4"
+    },
+    {
+      "asset_id": "arch_railing_open_4m",
+      "x": -19.0,
+      "y": -6.0,
+      "z": 3.0,
+      "rot_z_deg": 90.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "zone": "aft_stern_overlook",
+      "plan_cell": "B4..B5"
+    },
+    {
+      "asset_id": "arch_railing_open_4m",
+      "x": 19.0,
+      "y": -6.0,
+      "z": 3.0,
+      "rot_z_deg": -90.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "zone": "bow_front_overlook",
+      "plan_cell": "I4..I5"
+    },
+    {
+      "asset_id": "arch_railing_open_4m",
+      "x": -19.0,
+      "y": -2.0,
+      "z": 3.0,
+      "rot_z_deg": 90.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "zone": "aft_stern_overlook",
+      "plan_cell": "B4..B5"
+    },
+    {
+      "asset_id": "arch_railing_open_4m",
+      "x": 19.0,
+      "y": -2.0,
+      "z": 3.0,
+      "rot_z_deg": -90.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "zone": "bow_front_overlook",
+      "plan_cell": "I4..I5"
+    },
+    {
+      "asset_id": "arch_railing_open_4m",
+      "x": -19.0,
+      "y": 2.0,
+      "z": 3.0,
+      "rot_z_deg": 90.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "zone": "aft_stern_overlook",
+      "plan_cell": "B4..B5"
+    },
+    {
+      "asset_id": "arch_railing_open_4m",
+      "x": 19.0,
+      "y": 2.0,
+      "z": 3.0,
+      "rot_z_deg": -90.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "zone": "bow_front_overlook",
+      "plan_cell": "I4..I5"
+    },
+    {
+      "asset_id": "arch_walkway_canopy_4m",
+      "x": -14.0,
+      "y": 7.5,
+      "z": 3.0,
+      "rot_z_deg": 0.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "zone": "north_deck_lvl2",
+      "plan_cell": "C3..D3"
+    },
+    {
+      "asset_id": "arch_walkway_canopy_4m",
+      "x": -10.0,
+      "y": 7.5,
+      "z": 3.0,
+      "rot_z_deg": 0.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "zone": "north_deck_lvl2",
+      "plan_cell": "C3..D3"
+    },
+    {
+      "asset_id": "arch_walkway_canopy_4m",
+      "x": -10.0,
+      "y": -7.5,
+      "z": 3.0,
+      "rot_z_deg": 180.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "zone": "south_deck_lvl2",
+      "plan_cell": "C5..D5"
+    },
+    {
+      "asset_id": "arch_walkway_canopy_4m",
+      "x": -6.0,
+      "y": -7.5,
+      "z": 3.0,
+      "rot_z_deg": 180.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "zone": "south_deck_lvl2",
+      "plan_cell": "C5..D5"
+    },
+    {
+      "asset_id": "prop_bar_kiosk",
+      "x": 0.0,
+      "y": 1.0,
+      "z": 0.0,
+      "rot_z_deg": 0.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "zone": "main_deck_center",
+      "plan_cell": "E4"
+    },
+    {
+      "asset_id": "prop_bar_stool",
+      "x": -1.0,
+      "y": -0.8,
+      "z": 0.0,
+      "rot_z_deg": 0.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "zone": "main_deck_center",
+      "plan_cell": "E4"
+    },
+    {
+      "asset_id": "prop_bar_stool",
+      "x": 0.0,
+      "y": -0.8,
+      "z": 0.0,
+      "rot_z_deg": 0.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "zone": "main_deck_center",
+      "plan_cell": "E4"
+    },
+    {
+      "asset_id": "prop_bar_stool",
+      "x": 1.0,
+      "y": -0.8,
+      "z": 0.0,
+      "rot_z_deg": 0.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "zone": "main_deck_center",
+      "plan_cell": "E4"
+    },
+    {
+      "asset_id": "prop_crate_pallet_stack",
+      "x": -6.5,
+      "y": 2.0,
+      "z": 0.0,
+      "rot_z_deg": 0.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "zone": "main_deck_west",
+      "plan_cell": "D4"
+    },
+    {
+      "asset_id": "prop_deck_cover_chest",
+      "x": -8.0,
+      "y": -0.5,
+      "z": 0.0,
+      "rot_z_deg": 0.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "zone": "main_deck_west",
+      "plan_cell": "D4"
+    },
+    {
+      "asset_id": "prop_mezcal_barrel",
+      "x": -6.2,
+      "y": -3.2,
+      "z": 0.0,
+      "rot_z_deg": 15.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "zone": "main_deck_west",
+      "plan_cell": "D5"
+    },
+    {
+      "asset_id": "prop_mezcal_barrel",
+      "x": -5.4,
+      "y": -3.5,
+      "z": 0.0,
+      "rot_z_deg": 60.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "zone": "main_deck_west",
+      "plan_cell": "D5"
+    },
+    {
+      "asset_id": "prop_mezcal_barrel",
+      "x": -5.8,
+      "y": -2.5,
+      "z": 0.0,
+      "rot_z_deg": 110.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "zone": "main_deck_west",
+      "plan_cell": "D5"
+    },
+    {
+      "asset_id": "prop_crate_large",
+      "x": -4.5,
+      "y": -3.3,
+      "z": 0.0,
+      "rot_z_deg": 0.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "zone": "main_deck_west",
+      "plan_cell": "D5"
+    },
+    {
+      "asset_id": "prop_crate_small",
+      "x": -4.5,
+      "y": -3.3,
+      "z": 1.1,
+      "rot_z_deg": 15.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "zone": "main_deck_west",
+      "plan_cell": "D5"
+    },
+    {
+      "asset_id": "prop_mezcal_barrel",
+      "x": 6.2,
+      "y": 2.2,
+      "z": 0.0,
+      "rot_z_deg": 25.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "zone": "main_deck_east",
+      "plan_cell": "F4"
+    },
+    {
+      "asset_id": "prop_mezcal_barrel",
+      "x": 5.4,
+      "y": 2.5,
+      "z": 0.0,
+      "rot_z_deg": 75.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "zone": "main_deck_east",
+      "plan_cell": "F4"
+    },
+    {
+      "asset_id": "prop_mezcal_barrel",
+      "x": 5.8,
+      "y": 1.5,
+      "z": 0.0,
+      "rot_z_deg": 140.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "zone": "main_deck_east",
+      "plan_cell": "F4"
+    },
+    {
+      "asset_id": "prop_crate_large",
+      "x": 4.5,
+      "y": 2.2,
+      "z": 0.0,
+      "rot_z_deg": 0.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "zone": "main_deck_east",
+      "plan_cell": "F4"
+    },
+    {
+      "asset_id": "prop_deck_cover_chest",
+      "x": 7.5,
+      "y": -0.5,
+      "z": 0.0,
+      "rot_z_deg": 0.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "zone": "main_deck_east",
+      "plan_cell": "F4"
+    },
+    {
+      "asset_id": "prop_crate_pallet_stack",
+      "x": 6.0,
+      "y": -3.5,
+      "z": 0.0,
+      "rot_z_deg": 0.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "zone": "main_deck_east",
+      "plan_cell": "F5"
+    },
+    {
+      "asset_id": "prop_crate_large",
+      "x": -3.8,
+      "y": 0.5,
+      "z": 0.0,
+      "rot_z_deg": 0.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "zone": "main_deck_center",
+      "plan_cell": "E4"
+    },
+    {
+      "asset_id": "prop_mezcal_barrel",
+      "x": -4.2,
+      "y": 1.6,
+      "z": 0.0,
+      "rot_z_deg": 30.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "zone": "main_deck_center",
+      "plan_cell": "E4"
+    },
+    {
+      "asset_id": "prop_mezcal_barrel",
+      "x": 4.0,
+      "y": 0.2,
+      "z": 0.0,
+      "rot_z_deg": 80.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "zone": "main_deck_center",
+      "plan_cell": "F4"
+    },
+    {
+      "asset_id": "prop_crate_large",
+      "x": 4.8,
+      "y": -6.4,
+      "z": 0.0,
+      "rot_z_deg": 0.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "zone": "main_deck_south",
+      "plan_cell": "F5"
+    },
+    {
+      "asset_id": "prop_mezcal_barrel",
+      "x": 2.8,
+      "y": -6.6,
+      "z": 0.0,
+      "rot_z_deg": 10.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "zone": "main_deck_south",
+      "plan_cell": "E5"
+    },
+    {
+      "asset_id": "prop_mezcal_barrel",
+      "x": 2.0,
+      "y": -6.6,
+      "z": 0.0,
+      "rot_z_deg": 55.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "zone": "main_deck_south",
+      "plan_cell": "E5"
+    },
+    {
+      "asset_id": "prop_crate_large",
+      "x": -4.8,
+      "y": 6.4,
+      "z": 0.0,
+      "rot_z_deg": 0.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "zone": "main_deck_north",
+      "plan_cell": "D3"
+    },
+    {
+      "asset_id": "prop_mezcal_barrel",
+      "x": -2.8,
+      "y": 6.6,
+      "z": 0.0,
+      "rot_z_deg": 40.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "zone": "main_deck_north",
+      "plan_cell": "E3"
+    },
+    {
+      "asset_id": "prop_mezcal_barrel",
+      "x": -2.0,
+      "y": 6.6,
+      "z": 0.0,
+      "rot_z_deg": 95.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "zone": "main_deck_north",
+      "plan_cell": "E3"
+    },
+    {
+      "asset_id": "prop_deck_cover_chest",
+      "x": -21.5,
+      "y": 3.5,
+      "z": 0.0,
+      "rot_z_deg": 0.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "zone": "spawn_a_stern",
+      "plan_cell": "A4"
+    },
+    {
+      "asset_id": "prop_deck_cover_chest",
+      "x": -21.5,
+      "y": -3.5,
+      "z": 0.0,
+      "rot_z_deg": 0.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "zone": "spawn_a_stern",
+      "plan_cell": "A5"
+    },
+    {
+      "asset_id": "prop_crate_large",
+      "x": -24.5,
+      "y": -5.5,
+      "z": 0.0,
+      "rot_z_deg": 10.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "zone": "spawn_a_stern",
+      "plan_cell": "A5"
+    },
+    {
+      "asset_id": "prop_crate_small",
+      "x": -24.5,
+      "y": 5.5,
+      "z": 0.0,
+      "rot_z_deg": -15.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "zone": "spawn_a_stern",
+      "plan_cell": "A3"
+    },
+    {
+      "asset_id": "prop_deck_cover_chest",
+      "x": 21.0,
+      "y": 3.2,
+      "z": 0.0,
+      "rot_z_deg": 0.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "zone": "spawn_b_bow",
+      "plan_cell": "I4"
+    },
+    {
+      "asset_id": "prop_deck_cover_chest",
+      "x": 21.0,
+      "y": -3.2,
+      "z": 0.0,
+      "rot_z_deg": 0.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "zone": "spawn_b_bow",
+      "plan_cell": "I5"
+    },
+    {
+      "asset_id": "prop_crate_large",
+      "x": 23.5,
+      "y": 3.0,
+      "z": 0.0,
+      "rot_z_deg": -10.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "zone": "spawn_b_bow",
+      "plan_cell": "J4"
+    },
+    {
+      "asset_id": "prop_crate_small",
+      "x": 23.5,
+      "y": -3.0,
+      "z": 0.0,
+      "rot_z_deg": 20.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "zone": "spawn_b_bow",
+      "plan_cell": "J5"
+    },
+    {
+      "asset_id": "prop_davit_lifeboat",
+      "x": -7.5,
+      "y": 9.5,
+      "z": 3.0,
+      "rot_z_deg": 0.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "zone": "north_deck_lvl2",
+      "plan_cell": "C3..D3"
+    },
+    {
+      "asset_id": "prop_davit_lifeboat",
+      "x": -7.5,
+      "y": -9.5,
+      "z": 3.0,
+      "rot_z_deg": 180.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "zone": "south_deck_lvl2",
+      "plan_cell": "C5..D5"
+    },
+    {
+      "asset_id": "prop_deck_cover_chest",
+      "x": -2.5,
+      "y": 8.5,
+      "z": 3.0,
+      "rot_z_deg": 0.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "zone": "north_deck_lvl2",
+      "plan_cell": "D3"
+    },
+    {
+      "asset_id": "prop_deck_cover_chest",
+      "x": -2.5,
+      "y": -8.5,
+      "z": 3.0,
+      "rot_z_deg": 0.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "zone": "south_deck_lvl2",
+      "plan_cell": "D5"
+    },
+    {
+      "asset_id": "prop_crate_pallet_stack",
+      "x": 6.5,
+      "y": 8.5,
+      "z": 3.0,
+      "rot_z_deg": 0.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "zone": "north_deck_lvl2",
+      "plan_cell": "F3"
+    },
+    {
+      "asset_id": "prop_crate_pallet_stack",
+      "x": 6.5,
+      "y": -8.5,
+      "z": 3.0,
+      "rot_z_deg": 0.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "zone": "south_deck_lvl2",
+      "plan_cell": "F5"
+    },
+    {
+      "asset_id": "prop_crate_large",
+      "x": -12.0,
+      "y": 8.6,
+      "z": 3.0,
+      "rot_z_deg": 0.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "zone": "north_deck_lvl2",
+      "plan_cell": "C3"
+    },
+    {
+      "asset_id": "prop_crate_small",
+      "x": -12.0,
+      "y": 8.6,
+      "z": 4.1,
+      "rot_z_deg": 12.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "zone": "north_deck_lvl2",
+      "plan_cell": "C3"
+    },
+    {
+      "asset_id": "prop_crate_large",
+      "x": -12.0,
+      "y": -8.6,
+      "z": 3.0,
+      "rot_z_deg": 0.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "zone": "south_deck_lvl2",
+      "plan_cell": "C5"
+    },
+    {
+      "asset_id": "prop_agave_planter",
+      "x": -14.0,
+      "y": 4.4,
+      "z": 3.45,
+      "rot_z_deg": 0.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "zone": "aft_balcony",
+      "plan_cell": "C4"
+    },
+    {
+      "asset_id": "prop_agave_planter",
+      "x": -14.0,
+      "y": -4.4,
+      "z": 3.45,
+      "rot_z_deg": 45.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "zone": "aft_balcony",
+      "plan_cell": "C5"
+    },
+    {
+      "asset_id": "prop_agave_planter",
+      "x": 14.0,
+      "y": 4.4,
+      "z": 3.45,
+      "rot_z_deg": 90.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "zone": "bow_terrace",
+      "plan_cell": "G4"
+    },
+    {
+      "asset_id": "prop_agave_planter",
+      "x": 14.0,
+      "y": -4.4,
+      "z": 3.45,
+      "rot_z_deg": 135.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "zone": "bow_terrace",
+      "plan_cell": "G5"
+    },
+    {
+      "asset_id": "prop_agave_planter",
+      "x": -15.5,
+      "y": 8.3,
+      "z": 3.0,
+      "rot_z_deg": 20.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "zone": "aft_balcony",
+      "plan_cell": "B3"
+    },
+    {
+      "asset_id": "prop_agave_planter",
+      "x": -15.5,
+      "y": -8.3,
+      "z": 3.0,
+      "rot_z_deg": 70.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "zone": "aft_balcony",
+      "plan_cell": "B5"
+    },
+    {
+      "asset_id": "prop_agave_planter",
+      "x": 13.2,
+      "y": -3.5,
+      "z": 0.0,
+      "rot_z_deg": 35.0,
+      "scale": [
+        0.75,
+        0.75,
+        0.75
+      ],
+      "zone": "main_deck_east",
+      "plan_cell": "G5"
+    },
+    {
+      "asset_id": "prop_deck_lounger",
+      "x": 15.2,
+      "y": 2.0,
+      "z": 3.0,
+      "rot_z_deg": 90.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "zone": "bow_terrace",
+      "plan_cell": "H4"
+    },
+    {
+      "asset_id": "prop_deck_lounger",
+      "x": 15.2,
+      "y": 0.8,
+      "z": 3.0,
+      "rot_z_deg": 90.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "zone": "bow_terrace",
+      "plan_cell": "H4"
+    },
+    {
+      "asset_id": "prop_life_ring",
+      "x": -10.0,
+      "y": 7.35,
+      "z": 3.55,
+      "rot_z_deg": 0.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "zone": "north_deck_lvl2",
+      "plan_cell": "C3"
+    },
+    {
+      "asset_id": "prop_life_ring",
+      "x": 10.0,
+      "y": 7.35,
+      "z": 3.55,
+      "rot_z_deg": 0.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "zone": "north_deck_lvl2",
+      "plan_cell": "G3"
+    },
+    {
+      "asset_id": "prop_life_ring",
+      "x": -10.0,
+      "y": -7.35,
+      "z": 3.55,
+      "rot_z_deg": 180.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "zone": "south_deck_lvl2",
+      "plan_cell": "C5"
+    },
+    {
+      "asset_id": "prop_life_ring",
+      "x": 10.0,
+      "y": -7.35,
+      "z": 3.55,
+      "rot_z_deg": 180.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "zone": "south_deck_lvl2",
+      "plan_cell": "G5"
+    },
+    {
+      "asset_id": "prop_crate_small",
+      "x": -5.5,
+      "y": 2.0,
+      "z": -3.0,
+      "rot_z_deg": 0.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "zone": "engine_room",
+      "plan_cell": "D8"
+    },
+    {
+      "asset_id": "prop_crate_small",
+      "x": -5.5,
+      "y": -2.0,
+      "z": -3.0,
+      "rot_z_deg": 0.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "zone": "engine_room",
+      "plan_cell": "D9"
+    },
+    {
+      "asset_id": "prop_crate_small",
+      "x": 5.5,
+      "y": 2.0,
+      "z": -3.0,
+      "rot_z_deg": 0.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "zone": "engine_room",
+      "plan_cell": "F8"
+    },
+    {
+      "asset_id": "prop_crate_small",
+      "x": 5.5,
+      "y": -2.0,
+      "z": -3.0,
+      "rot_z_deg": 0.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "zone": "engine_room",
+      "plan_cell": "F9"
+    },
+    {
+      "asset_id": "sub_engine_room_shell",
+      "x": 0.0,
+      "y": 0.0,
+      "z": -3.0,
+      "rot_z_deg": 0.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "zone": "engine_room",
+      "plan_cell": "D8..F9"
+    },
+    {
+      "asset_id": "sub_engine_generator",
+      "x": -4.5,
+      "y": 0.0,
+      "z": -3.0,
+      "rot_z_deg": 0.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "zone": "engine_room",
+      "plan_cell": "D9"
+    },
+    {
+      "asset_id": "sub_engine_generator",
+      "x": 4.5,
+      "y": 0.0,
+      "z": -3.0,
+      "rot_z_deg": 180.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "zone": "engine_room",
+      "plan_cell": "F9"
+    },
+    {
+      "asset_id": "sub_tunnel_segment_4m",
+      "x": -20.0,
+      "y": 0.0,
+      "z": -3.0,
+      "rot_z_deg": 0.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "zone": "west_tunnel",
+      "plan_cell": "B9..C9"
+    },
+    {
+      "asset_id": "sub_tunnel_segment_4m",
+      "x": -16.0,
+      "y": 0.0,
+      "z": -3.0,
+      "rot_z_deg": 0.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "zone": "west_tunnel",
+      "plan_cell": "B9..C9"
+    },
+    {
+      "asset_id": "sub_tunnel_segment_4m",
+      "x": -12.0,
+      "y": 0.0,
+      "z": -3.0,
+      "rot_z_deg": 0.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "zone": "west_tunnel",
+      "plan_cell": "B9..C9"
+    },
+    {
+      "asset_id": "sub_tunnel_segment_4m",
+      "x": 8.0,
+      "y": 0.0,
+      "z": -3.0,
+      "rot_z_deg": 0.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "zone": "east_tunnel",
+      "plan_cell": "G9..H9"
+    },
+    {
+      "asset_id": "sub_tunnel_segment_4m",
+      "x": 12.0,
+      "y": 0.0,
+      "z": -3.0,
+      "rot_z_deg": 0.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "zone": "east_tunnel",
+      "plan_cell": "G9..H9"
+    },
+    {
+      "asset_id": "sub_tunnel_segment_4m",
+      "x": 16.0,
+      "y": 0.0,
+      "z": -3.0,
+      "rot_z_deg": 0.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "zone": "east_tunnel",
+      "plan_cell": "G9..H9"
+    },
+    {
+      "asset_id": "sub_bulkhead_pinch",
+      "x": -10.0,
+      "y": 0.0,
+      "z": -3.0,
+      "rot_z_deg": 0.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "zone": "tunnel_chokes",
+      "plan_cell": "C9"
+    },
+    {
+      "asset_id": "sub_bulkhead_pinch",
+      "x": 10.0,
+      "y": 0.0,
+      "z": -3.0,
+      "rot_z_deg": 0.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "zone": "tunnel_chokes",
+      "plan_cell": "G9"
+    },
+    {
+      "asset_id": "sub_ladder_shaft",
+      "x": -21.25,
+      "y": 0.0,
+      "z": -3.0,
+      "rot_z_deg": 0.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "zone": "stern_ladder",
+      "plan_cell": "A9..B9"
+    },
+    {
+      "asset_id": "sub_ladder_shaft",
+      "x": 21.25,
+      "y": 0.0,
+      "z": -3.0,
+      "rot_z_deg": 180.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "zone": "bow_ladder",
+      "plan_cell": "I9"
+    },
+    {
+      "asset_id": "sub_overhead_pipe_4m",
+      "x": -18.0,
+      "y": 0.9,
+      "z": -0.65,
+      "rot_z_deg": 0.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "zone": "below_deck_pipes",
+      "plan_cell": "B9..H9"
+    },
+    {
+      "asset_id": "sub_overhead_pipe_4m",
+      "x": -14.0,
+      "y": 0.9,
+      "z": -0.65,
+      "rot_z_deg": 0.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "zone": "below_deck_pipes",
+      "plan_cell": "B9..H9"
+    },
+    {
+      "asset_id": "sub_overhead_pipe_4m",
+      "x": -10.0,
+      "y": 0.9,
+      "z": -0.65,
+      "rot_z_deg": 0.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "zone": "below_deck_pipes",
+      "plan_cell": "B9..H9"
+    },
+    {
+      "asset_id": "sub_overhead_pipe_4m",
+      "x": -6.0,
+      "y": 0.9,
+      "z": -0.65,
+      "rot_z_deg": 0.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "zone": "below_deck_pipes",
+      "plan_cell": "B9..H9"
+    },
+    {
+      "asset_id": "sub_overhead_pipe_4m",
+      "x": -2.0,
+      "y": 0.9,
+      "z": -0.65,
+      "rot_z_deg": 0.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "zone": "below_deck_pipes",
+      "plan_cell": "B9..H9"
+    },
+    {
+      "asset_id": "sub_overhead_pipe_4m",
+      "x": 2.0,
+      "y": 0.9,
+      "z": -0.65,
+      "rot_z_deg": 0.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "zone": "below_deck_pipes",
+      "plan_cell": "B9..H9"
+    },
+    {
+      "asset_id": "sub_overhead_pipe_4m",
+      "x": 6.0,
+      "y": 0.9,
+      "z": -0.65,
+      "rot_z_deg": 0.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "zone": "below_deck_pipes",
+      "plan_cell": "B9..H9"
+    },
+    {
+      "asset_id": "sub_overhead_pipe_4m",
+      "x": 12.0,
+      "y": 0.9,
+      "z": -0.65,
+      "rot_z_deg": 0.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "zone": "below_deck_pipes",
+      "plan_cell": "B9..H9"
+    },
+    {
+      "asset_id": "bg_canyon_cliff_wall",
+      "x": -95.0,
+      "y": 120.0,
+      "z": -1.8,
+      "rot_z_deg": -25.0,
+      "scale": [
+        1.1,
+        1.0,
+        1.0
+      ],
+      "zone": "backdrop_nw",
+      "plan_cell": "SKY_RING"
+    },
+    {
+      "asset_id": "bg_canyon_cliff_wall",
+      "x": 15.0,
+      "y": 105.0,
+      "z": -1.8,
+      "rot_z_deg": 5.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.15
+      ],
+      "zone": "backdrop_n",
+      "plan_cell": "SKY_RING"
+    },
+    {
+      "asset_id": "bg_canyon_cliff_wall",
+      "x": 150.0,
+      "y": 140.0,
+      "z": -1.8,
+      "rot_z_deg": 30.0,
+      "scale": [
+        1.2,
+        1.0,
+        1.25
+      ],
+      "zone": "backdrop_ne",
+      "plan_cell": "SKY_RING"
+    },
+    {
+      "asset_id": "bg_favela_cluster_a",
+      "x": -18.0,
+      "y": 86.0,
+      "z": 2.0,
+      "rot_z_deg": -8.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "zone": "backdrop_favela_w",
+      "plan_cell": "SKY_RING"
+    },
+    {
+      "asset_id": "bg_favela_cluster_a",
+      "x": 38.0,
+      "y": 94.0,
+      "z": 6.0,
+      "rot_z_deg": 12.0,
+      "scale": [
+        0.95,
+        0.95,
+        1.0
+      ],
+      "zone": "backdrop_favela_e",
+      "plan_cell": "SKY_RING"
+    },
+    {
+      "asset_id": "bg_favela_cluster_b",
+      "x": -75.0,
+      "y": 105.0,
+      "z": 10.0,
+      "rot_z_deg": -20.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "zone": "backdrop_hamlet_w",
+      "plan_cell": "SKY_RING"
+    },
+    {
+      "asset_id": "bg_favela_cluster_b",
+      "x": 115.0,
+      "y": 110.0,
+      "z": 14.0,
+      "rot_z_deg": 22.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "zone": "backdrop_hamlet_e",
+      "plan_cell": "SKY_RING"
+    },
+    {
+      "asset_id": "bg_aqueduct_bridge",
+      "x": 165.0,
+      "y": 118.0,
+      "z": 18.0,
+      "rot_z_deg": 18.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "zone": "backdrop_aqueduct",
+      "plan_cell": "SKY_RING"
+    },
+    {
+      "asset_id": "bg_coastal_tree_clump",
+      "x": -42.0,
+      "y": 78.0,
+      "z": 8.0,
+      "rot_z_deg": 0.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "zone": "backdrop_foliage",
+      "plan_cell": "SKY_RING"
+    },
+    {
+      "asset_id": "bg_coastal_tree_clump",
+      "x": -25.0,
+      "y": 82.0,
+      "z": 14.0,
+      "rot_z_deg": 36.0,
+      "scale": [
+        1.1,
+        1.1,
+        1.1
+      ],
+      "zone": "backdrop_foliage",
+      "plan_cell": "SKY_RING"
+    },
+    {
+      "asset_id": "bg_coastal_tree_clump",
+      "x": -5.0,
+      "y": 85.0,
+      "z": 18.0,
+      "rot_z_deg": 72.0,
+      "scale": [
+        0.95,
+        0.95,
+        0.95
+      ],
+      "zone": "backdrop_foliage",
+      "plan_cell": "SKY_RING"
+    },
+    {
+      "asset_id": "bg_coastal_tree_clump",
+      "x": 12.0,
+      "y": 88.0,
+      "z": 12.0,
+      "rot_z_deg": 108.0,
+      "scale": [
+        1.15,
+        1.15,
+        1.15
+      ],
+      "zone": "backdrop_foliage",
+      "plan_cell": "SKY_RING"
+    },
+    {
+      "asset_id": "bg_coastal_tree_clump",
+      "x": 28.0,
+      "y": 90.0,
+      "z": 22.0,
+      "rot_z_deg": 144.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "zone": "backdrop_foliage",
+      "plan_cell": "SKY_RING"
+    },
+    {
+      "asset_id": "bg_coastal_tree_clump",
+      "x": 52.0,
+      "y": 92.0,
+      "z": 16.0,
+      "rot_z_deg": 180.0,
+      "scale": [
+        1.2,
+        1.2,
+        1.2
+      ],
+      "zone": "backdrop_foliage",
+      "plan_cell": "SKY_RING"
+    },
+    {
+      "asset_id": "bg_coastal_tree_clump",
+      "x": 74.0,
+      "y": 98.0,
+      "z": 10.0,
+      "rot_z_deg": 216.0,
+      "scale": [
+        0.9,
+        0.9,
+        0.9
+      ],
+      "zone": "backdrop_foliage",
+      "plan_cell": "SKY_RING"
+    },
+    {
+      "asset_id": "bg_coastal_tree_clump",
+      "x": 96.0,
+      "y": 104.0,
+      "z": 18.0,
+      "rot_z_deg": 252.0,
+      "scale": [
+        1.05,
+        1.05,
+        1.05
+      ],
+      "zone": "backdrop_foliage",
+      "plan_cell": "SKY_RING"
+    },
+    {
+      "asset_id": "bg_coastal_tree_clump",
+      "x": 125.0,
+      "y": 108.0,
+      "z": 20.0,
+      "rot_z_deg": 288.0,
+      "scale": [
+        1.1,
+        1.1,
+        1.1
+      ],
+      "zone": "backdrop_foliage",
+      "plan_cell": "SKY_RING"
+    },
+    {
+      "asset_id": "bg_coastal_tree_clump",
+      "x": -62.0,
+      "y": 96.0,
+      "z": 14.0,
+      "rot_z_deg": 324.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "zone": "backdrop_foliage",
+      "plan_cell": "SKY_RING"
+    }
+  ]
+}

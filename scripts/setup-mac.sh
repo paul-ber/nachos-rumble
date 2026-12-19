@@ -6,7 +6,8 @@ set -euo pipefail
 # Usage: ./scripts/setup-mac.sh
 
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-UNITY_VERSION="6000.7.0f1"
+source "$REPO_ROOT/scripts/_unity-env.sh"
+UNITY_VERSION="$(read_unity_version)"
 
 if [[ "$(uname -s)" != "Darwin" ]]; then
   echo "FAIL: scripts/setup-mac.sh must be run on macOS." >&2
@@ -46,16 +47,21 @@ done
 
 echo ""
 echo "=== 3. Install CSharpier (.NET global tool) ==="
+export PATH="$HOME/.dotnet/tools:$PATH"
 if ! command -v csharpier >/dev/null 2>&1; then
   dotnet tool install -g csharpier --version 1.4.2
 fi
-export PATH="$HOME/.dotnet/tools:$PATH"
 csharpier --version
 
 echo ""
 echo "=== 4. Verify GitHub identity (must be paul-ber) ==="
-gh auth switch --hostname github.com --user paul-ber || true
-gh auth status
+gh auth status --hostname github.com >/dev/null 2>&1 || true
+gh auth switch --hostname github.com --user paul-ber
+gh auth status --hostname github.com >/dev/null 2>&1
+if [[ "$(gh api user --jq .login)" != "paul-ber" ]]; then
+  echo "FAIL: activate the paul-ber account before continuing." >&2
+  exit 1
+fi
 
 echo ""
 echo "=== 5. Configure local-only git identity, hooks, LFS, and UnityYAMLMerge ==="
@@ -64,18 +70,19 @@ cd "$REPO_ROOT"
 
 echo ""
 echo "=== 6. Install Unity ${UNITY_VERSION} + Windows (Mono), Linux, and macOS modules ==="
-UNITY_HUB="/Applications/Unity Hub.app/Contents/MacOS/Unity Hub"
-if [[ ! -x "$UNITY_HUB" ]]; then
-  echo "FAIL: Unity Hub binary not found at '$UNITY_HUB'." >&2
+export PATH="${UNITY_CLI_HOME:-$HOME/.unity}/bin:$PATH"
+if ! command -v unity >/dev/null; then
+  echo "Open Unity Hub to finish installing the Unity CLI, then rerun setup." >&2
   exit 1
 fi
 
-"$UNITY_HUB" -- --headless install \
-  --version "$UNITY_VERSION" \
-  --architecture arm64 \
-  --module windows-mono \
-  --module linux-il2cpp \
-  --module mac-mono || true
+# The Apple Silicon editor ships the native Mac player. Request only the cross-build modules.
+if find_unity_binary >/dev/null; then
+  unity install-modules --editor-version "$UNITY_VERSION" -m windows-mono linux-mono
+else
+  unity install "$UNITY_VERSION" --architecture arm64 -m windows-mono linux-mono
+fi
+require_unity_binary
 
 # Install Microsoft.Unity.Analyzers (MIT) for Roslyn compile-time enforcement
 ./tools/install-unity-analyzers.sh
@@ -88,12 +95,8 @@ echo "=== 7. Next manual steps for Paul ==="
 cat <<'NEXT'
 1. Open Unity Hub once, sign in with your personal Unity account, and activate your free Personal license.
 2. Initialize authentic Unity .meta files and generate the empty Bootstrap scene:
-     ./scripts/bootstrap-unity-project
-3. Verify local Unity toolchain:
-     ./scripts/compile
-     ./scripts/test editmode
-     ./scripts/lint
-4. Open game/ in Unity Editor once, then verify CoplayDev MCP for Unity:
+     ./scripts/verify-bootstrap
+3. Open game/ in Unity Editor once, then verify CoplayDev MCP for Unity:
    - Package is declared in game/Packages/manifest.json (MIT-licensed CoplayDev/unity-mcp).
    - Start the MCP bridge from Window -> MCP for Unity, then run the verification checklist in docs/research/tooling.md (read console, enter Play mode, take screenshot).
 NEXT

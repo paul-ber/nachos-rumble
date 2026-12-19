@@ -229,6 +229,32 @@ assets:
     prompt: "N/A"
     date: "2026-12-12"
     approved_by: "Paul"
+  - path: "game/Assets/Analyzers/Microsoft.Unity.Analyzers.dll"
+    source: "https://www.nuget.org/packages/Microsoft.Unity.Analyzers/1.28.0"
+    sha256: "3722b8cf9343594c457867bdf09890443465900239a0ed9fbfcd4754f26652ee"
+    tool_or_model: "Microsoft.Unity.Analyzers 1.28.0"
+    license: "MIT"
+    commercial_use: true
+    eu_valid: true
+    output_owner: "Microsoft Corporation (tool), project author (game)"
+    attribution: "Copyright (c) Microsoft Corporation. See THIRD_PARTY_NOTICES.md"
+    redistributable_public_repo: true
+    prompt: "N/A"
+    date: "2026-12-12"
+    approved_by: "Paul"
+  - path: "tools/notices/Microsoft.Unity.Analyzers.txt"
+    source: "https://www.nuget.org/packages/Microsoft.Unity.Analyzers/1.28.0"
+    sha256: "3fa34a7b1726f9b698b8fe71471fa41e3961f04b08d2212ff926a2cf62ea35e8"
+    tool_or_model: "Microsoft.Unity.Analyzers 1.28.0"
+    license: "MIT"
+    commercial_use: true
+    eu_valid: true
+    output_owner: "Microsoft Corporation (tool), project author (game)"
+    attribution: "Copyright (c) Microsoft Corporation. See THIRD_PARTY_NOTICES.md"
+    redistributable_public_repo: true
+    prompt: "N/A"
+    date: "2026-12-12"
+    approved_by: "Paul"
   - path: "assets-src/concept-art/characters/00_male_sombrero/back.png"
     source: "Generated project concept art"
     sha256: "aea42a3203f45edd09258999b8c42d35156b971e26159a225d2438413dea61d5"

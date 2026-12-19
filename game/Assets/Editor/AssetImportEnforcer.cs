@@ -1,3 +1,4 @@
+using System.Linq;
 using UnityEditor;
 using UnityEngine;
 
@@ -19,7 +20,17 @@ namespace NachosRumble.Editor
             {
                 pluginImporter.SetCompatibleWithAnyPlatform(false);
                 pluginImporter.SetCompatibleWithEditor(false);
-                AssetDatabase.SetLabels(pluginImporter, new[] { "RoslynAnalyzer" });
+                pluginImporter.SetCompatibleWithPlatform(BuildTarget.StandaloneWindows64, false);
+                pluginImporter.SetCompatibleWithPlatform(BuildTarget.StandaloneLinux64, false);
+                pluginImporter.SetCompatibleWithPlatform(BuildTarget.StandaloneOSX, false);
+                string[] labels = AssetDatabase.GetLabels(pluginImporter);
+                if (!labels.Contains("RoslynAnalyzer"))
+                {
+                    AssetDatabase.SetLabels(
+                        pluginImporter,
+                        labels.Append("RoslynAnalyzer").ToArray()
+                    );
+                }
             }
         }
 

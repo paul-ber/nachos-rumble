@@ -61,6 +61,10 @@ Nachos Rumble 2 is built on Unity 6 (LTS, URP, C#) with a permanent €0 budget,
 - **Initial `.meta` generation:** Because this bootstrap host is Linux ARM64, authentic `.meta` files and `Bootstrap.unity` are generated on the first run of `./scripts/bootstrap-unity-project` on Paul's Mac rather than hand-fabricated.
 - **WebGL impact:** Unity 6.7 LTS + URP fully supports WebGL (`ubuntu-6000.7.0f1-webgl-4` image exists); nothing in this ADR blocks a future web target.
 
+## Local Mac installation
+
+Use the [Unity CLI](https://docs.unity.com/en-us/unity-cli/reference/editor-project-commands) for current Hub installations. The [release API](https://services.api.unity.com/unity/editor/release/v1/releases?version=6000.7.0f1) lists Windows Mono and Linux Mono as installable modules for the Apple Silicon editor. The native macOS player comes with the editor. Use the official [Hub migration guide](https://docs.unity.com/en-us/unity-cli/reference/migrate-hub-cli) if the standalone command is missing. Run `./scripts/verify-bootstrap` with the project closed. It imports twice, compares every GUID and checks the generated scene before compiling and testing. Then run the live MCP check separately.
+
 ## Sources
 
 - [Unity 6.7 LTS Announcement (2026-12-09)](https://unity.com/blog/unity-6.7-lts-is-now-available)

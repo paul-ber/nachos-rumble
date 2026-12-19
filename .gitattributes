@@ -78,3 +78,4 @@
 *.dylib filter=lfs diff=lfs merge=lfs -text
 *.bundle filter=lfs diff=lfs merge=lfs -text
 *.zip filter=lfs diff=lfs merge=lfs -text
+tools/notices/Microsoft.Unity.Analyzers.txt filter=lfs diff=lfs merge=lfs -text

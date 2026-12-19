@@ -1,0 +1,248 @@
+name: Draft Release
+
+on:
+  push:
+    tags:
+      - "v[0-9]+.[0-9]+.[0-9]+"
+
+permissions:
+  contents: read
+
+env:
+  UNITY_PROJECT_PATH: game
+  GAMECI_CLI_VERSION: v0.1.79
+  MAX_ASSET_BYTES: 2147483648 # GitHub Releases per-file limit: strictly under 2 GiB
+
+jobs:
+  verify-tag-on-main:
+    name: Verify Tag Is On main
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository (no LFS)
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          lfs: false
+
+      - name: Confirm tag points to a commit reachable from origin/main
+        run: |
+          git fetch origin main:refs/remotes/origin/main
+          git merge-base --is-ancestor "$GITHUB_SHA" origin/main || {
+            echo "FAIL: release tag ${GITHUB_REF_NAME} must be on main." >&2
+            exit 1
+          }
+
+  build-linux-windows:
+    name: Package ${{ matrix.platform }}
+    needs: verify-tag-on-main
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - platform: windows-x64
+            targetPlatform: StandaloneWindows64
+          - platform: linux-x64
+            targetPlatform: StandaloneLinux64
+    steps:
+      - name: Checkout repository (no LFS pull)
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          lfs: false
+
+      - name: Restore LFS objects from cache
+        id: lfs-hash
+        run: |
+          git lfs ls-files -l | LC_ALL=C sort > "$RUNNER_TEMP/lfs-pointers.txt"
+          echo "hash=$(sha256sum "$RUNNER_TEMP/lfs-pointers.txt" | awk '{print $1}')" >> "$GITHUB_OUTPUT"
+          echo "count=$(wc -l < "$RUNNER_TEMP/lfs-pointers.txt" | tr -d ' ')" >> "$GITHUB_OUTPUT"
+
+      - name: Cache Git LFS objects
+        if: steps.lfs-hash.outputs.count != '0'
+        id: lfs-cache
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .git/lfs/objects
+          key: git-lfs-${{ steps.lfs-hash.outputs.hash }}
+          restore-keys: |
+            git-lfs-
+
+      - name: Materialize LFS files
+        if: steps.lfs-hash.outputs.count != '0'
+        run: |
+          if [[ "${{ steps.lfs-cache.outputs.cache-hit }}" == "true" ]]; then
+            git lfs checkout
+          else
+            git lfs pull
+          fi
+
+      - name: Build ${{ matrix.platform }} via GameCI
+        uses: game-ci/unity-builder@0f5bb589bc44895b88a5ce023182e4271420cf54 # v6.0.1
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+        with:
+          cliVersion: ${{ env.GAMECI_CLI_VERSION }}
+          projectPath: ${{ env.UNITY_PROJECT_PATH }}
+          targetPlatform: ${{ matrix.targetPlatform }}
+          buildName: NachosRumble
+          buildsPath: builds
+          versioning: Custom
+          version: ${{ github.ref_name }}
+
+      - name: Zip archive and enforce GitHub < 2 GiB asset limit
+        run: |
+          mkdir -p dist
+          zip_name="nachos-rumble-${GITHUB_REF_NAME}-${{ matrix.platform }}.zip"
+          (cd "builds/${{ matrix.targetPlatform }}" && zip -qr "${GITHUB_WORKSPACE}/dist/${zip_name}" .)
+          size_bytes="$(stat -c%s "dist/${zip_name}")"
+          echo "${zip_name}: ${size_bytes} bytes"
+          if (( size_bytes >= MAX_ASSET_BYTES )); then
+            echo "FAIL: ${zip_name} exceeds GitHub Releases 2 GiB asset limit." >&2
+            exit 1
+          fi
+
+      - name: Upload packaged zip
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: dist-${{ matrix.platform }}
+          path: dist/*.zip
+          retention-days: 7
+
+  build-macos:
+    name: Package macos-universal
+    needs: verify-tag-on-main
+    runs-on: macos-15
+    steps:
+      - name: Checkout repository (no LFS pull)
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          lfs: false
+
+      - name: Restore LFS objects from cache
+        id: lfs-hash
+        run: |
+          git lfs ls-files -l | LC_ALL=C sort > "$RUNNER_TEMP/lfs-pointers.txt"
+          echo "hash=$(shasum -a 256 "$RUNNER_TEMP/lfs-pointers.txt" | awk '{print $1}')" >> "$GITHUB_OUTPUT"
+          echo "count=$(wc -l < "$RUNNER_TEMP/lfs-pointers.txt" | tr -d ' ')" >> "$GITHUB_OUTPUT"
+
+      - name: Cache Git LFS objects
+        if: steps.lfs-hash.outputs.count != '0'
+        id: lfs-cache
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .git/lfs/objects
+          key: git-lfs-${{ steps.lfs-hash.outputs.hash }}
+          restore-keys: |
+            git-lfs-
+
+      - name: Materialize LFS files
+        if: steps.lfs-hash.outputs.count != '0'
+        run: |
+          if [[ "${{ steps.lfs-cache.outputs.cache-hit }}" == "true" ]]; then
+            git lfs checkout
+          else
+            git lfs pull
+          fi
+
+      - name: Build macOS via GameCI
+        uses: game-ci/unity-builder@0f5bb589bc44895b88a5ce023182e4271420cf54 # v6.0.1
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+        with:
+          cliVersion: ${{ env.GAMECI_CLI_VERSION }}
+          projectPath: ${{ env.UNITY_PROJECT_PATH }}
+          targetPlatform: StandaloneOSX
+          buildName: NachosRumble
+          buildsPath: builds
+          versioning: Custom
+          version: ${{ github.ref_name }}
+
+      - name: Ad-hoc sign, zip, and enforce GitHub < 2 GiB asset limit
+        run: |
+          mkdir -p dist
+          codesign --force --deep --sign - builds/StandaloneOSX/NachosRumble.app
+          codesign --verify --deep --strict builds/StandaloneOSX/NachosRumble.app
+          zip_name="nachos-rumble-${GITHUB_REF_NAME}-macos.zip"
+          ditto -c -k --keepParent builds/StandaloneOSX/NachosRumble.app "dist/${zip_name}"
+          size_bytes="$(stat -f%z "dist/${zip_name}")"
+          echo "${zip_name}: ${size_bytes} bytes"
+          if (( size_bytes >= MAX_ASSET_BYTES )); then
+            echo "FAIL: ${zip_name} exceeds GitHub Releases 2 GiB asset limit." >&2
+            exit 1
+          fi
+
+      - name: Upload packaged zip
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: dist-macos
+          path: dist/*.zip
+          retention-days: 7
+
+  create-draft-release:
+    name: Create Draft GitHub Release
+    needs:
+      - build-linux-windows
+      - build-macos
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout repository (no LFS)
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          lfs: false
+
+      - name: Download packaged build zips
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          path: release-assets
+          merge-multiple: true
+
+      - name: Generate SHA-256 checksums
+        run: |
+          set -euo pipefail
+          for target in windows-x64 linux-x64 macos; do
+            unzip -tq "release-assets/nachos-rumble-${GITHUB_REF_NAME}-${target}.zip"
+          done
+          (cd release-assets && sha256sum *.zip > SHA256SUMS.txt && sha256sum -c SHA256SUMS.txt)
+          cat release-assets/SHA256SUMS.txt
+
+      - name: Build release notes with unsigned-build opening instructions
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          cat <<'EOF' > "$RUNNER_TEMP/unsigned-notes.md"
+          ## Opening Unsigned Builds (Important for Friends & Playtesters)
+
+          This project is built on a €0 budget without paid Apple/Windows code-signing certificates.
+          Verify your download against `SHA256SUMS.txt` before launching.
+
+          ### macOS (ad-hoc signed, not notarized)
+          1. Unzip `nachos-rumble-*-macos.zip` and drag `NachosRumble.app` to Applications (or Desktop).
+          2. Open it once; macOS Gatekeeper will block the unverified developer.
+          3. Open **System Settings -> Privacy & Security**, scroll down, and click **Open Anyway**.
+
+          ### Windows (unsigned, triggers SmartScreen)
+          1. Extract all files from `nachos-rumble-*-windows-x64.zip`.
+          2. Launch `NachosRumble.exe`.
+          3. On the Microsoft Defender SmartScreen dialog, click **More info** -> **Run anyway**.
+
+          ### Linux / Steam Deck
+          1. Extract `nachos-rumble-*-linux-x64.zip`.
+          2. Run `chmod +x NachosRumble.x86_64 && ./NachosRumble.x86_64`.
+
+          ---
+          EOF
+
+          gh release create "$GITHUB_REF_NAME" \
+            --draft \
+            --generate-notes \
+            --notes-file "$RUNNER_TEMP/unsigned-notes.md" \
+            --title "Nachos Rumble 2 ${GITHUB_REF_NAME}" \
+            release-assets/*.zip \
+            release-assets/SHA256SUMS.txt

@@ -1,9 +1,9 @@
 name: Simulation
 on:
   push:
-    branches: [main, develop, "feat/**", "fix/**", "docs/**", "spike/**"]
+    branches: [main, "feat/**", "fix/**", "docs/**", "chore/**", "spike/**"]
   pull_request:
-    branches: [main, develop]
+    branches: [main]
 permissions:
   contents: read
 jobs:

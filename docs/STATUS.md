@@ -4,8 +4,12 @@
 
 ## Completed
 
-- **Repository & Branching:** Protected `main` (pull requests required, repo admin bypass enabled) plus fast-forward `release` branch (`develop` retired). Local git identity hooks, Gitleaks, CSharpier, and Git LFS manifest checks are active.
+- **Repository & Branching:** Protected `main` (pull requests required, repo admin bypass enabled) plus fast-forward `release` branch (`develop` retired). Release manifest, release notes workflow (`#10`), local git identity hooks, Gitleaks, CSharpier, and Git LFS manifest checks are active.
 - **Architecture & Planning:** Approved [Gate 1 vision](00-intent/vision.md), [12 ADRs](adr/), [Gate 2 design packet](design/gate-2-packet.md), [roadmap](roadmap.md), and [task backlog](backlog-index.md).
+- **Engine-Free Core Simulation (Merged on `main`):**
+  - Assembly boundaries (`Simulation`, `Presentation`, `Net`) with static dependency checks (`#3`).
+  - Deterministic 60 Hz `SimulationClock` with frame-rate replay tests (`#4`).
+  - Deterministic `PlayerMovement` covering run, sprint, crouch, air steering, jump buffer, and ledge grace (`#6`).
 - **Visual Direction & Concept Pack (Locked):**
   - Frozen Mexican hillside favela low-poly art bible: [`docs/design/art-direction.md`](design/art-direction.md).
   - Four CoD-inspired multi-level arenas (`Barrio Doble`, `Mirador Mezcal`, `El Barco Dorado`, `Mercado Puerto`) with vistas and top-down tactical radar plans: [`docs/design/maps.md`](design/maps.md).
@@ -14,17 +18,14 @@
   - Twenty-two curated local agent skills installed under `.agents/skills/` (documented in [`.agents/skills/UPSTREAM_SKILLS.md`](../.agents/skills/UPSTREAM_SKILLS.md)).
   - Sixty approved concept PNGs committed under `assets-src/concept-art/` (Git LFS + [`assets/manifest.yaml`](../assets/manifest.yaml)).
 
-## Open Foundation PRs (Rebased to `main`)
+## Open Draft PRs (Blocked on First Mac Unity Import)
 
 | PR | Scope | Status |
 | --- | --- | --- |
-| `#2` (`feat/ci-bootstrap`) | Fast-tier CI, Unity CI, CodeQL, draft release workflow | Open draft on `main` (needs Unity secrets for Unity job) |
-| `#5` (`feat/editor-bootstrap`) | Mac Unity 6.7 setup script, `Microsoft.Unity.Analyzers` pin, `.meta` bootstrap | Open draft on `main` (needs live Mac Unity import) |
-| `#3` (`feat/core-assemblies`) | Engine-free `Simulation` / `Presentation` / `Net` assembly boundaries | Open draft on `main` |
-| `#4` (`feat/simulation-clock`) | Deterministic fixed-timestep `SimulationClock` + `.NET` replay suite | Open draft stacked on `#3` |
-| `#6` (`feat/player-motion`) | Engine-free `PlayerMovement` (run, sprint, crouch, air control, jump buffer, ledge grace) | Open draft stacked on `#4` |
+| `#5` (`feat/editor-bootstrap`) | Mac Unity 6.7 setup script, `Microsoft.Unity.Analyzers` pin, `.meta` bootstrap | Open draft on `main` (needs live Mac Unity import verification) |
+| `#2` (`feat/ci-bootstrap`) | Fast-tier CI, Unity CI, CodeQL, draft release workflow | Open draft on `main` (needs `.meta` files from `#5` and Unity CI secrets; workflows also need `develop` -> `main` update) |
 
-Old Plaza Sprint prototype PRs (`#7`, `#9`) are superseded by the new four-map favela direction and marked for closure.
+Superseded Plaza Sprint prototype PRs (`#7`, `#9`) are closed.
 
 ## Next Vertical-Slice Milestones (`Barrio Doble`)
 
@@ -45,9 +46,8 @@ Run two parallel tracks to reach a playable, dressed vertical slice of Map 1 bef
 
 ## Needs Owner Action
 
-1. Close superseded Plaza Sprint draft PRs (`#7` and `#9`) on GitHub.
-2. Activate Unity 6.7 LTS Personal on macOS and run `./scripts/bootstrap-unity-project` to generate initial `.meta` files.
-3. Optionally configure `UNITY_LICENSE`, `UNITY_EMAIL`, and `UNITY_PASSWORD` in GitHub Actions secrets for hosted Unity CI.
+1. Activate Unity 6.7 LTS Personal on macOS and run `./scripts/setup-mac.sh` + `./scripts/verify-bootstrap` on PR `#5` (`feat/editor-bootstrap`) to generate and verify initial `.meta` files.
+2. Optionally configure `UNITY_LICENSE`, `UNITY_EMAIL`, and `UNITY_PASSWORD` in GitHub Actions secrets before finalizing PR `#2` (`feat/ci-bootstrap`).
 
 ## Sources
 

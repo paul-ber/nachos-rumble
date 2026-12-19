@@ -1,5 +1,6 @@
 using NachosRumble.Core;
 using NUnit.Framework;
+using UnityEditor;
 
 namespace NachosRumble.Tests.EditMode
 {
@@ -13,6 +14,38 @@ namespace NachosRumble.Tests.EditMode
                 BootstrapMetadata.IsValidTickRate(BootstrapMetadata.SimulationTickRateHz),
                 Is.True
             );
+        }
+
+        [Test]
+        public void BootstrapIsTheOnlyEnabledScene()
+        {
+            EditorBuildSettingsScene[] scenes = EditorBuildSettings.scenes;
+            Assert.That(scenes, Has.Length.EqualTo(1));
+            Assert.That(scenes[0].enabled, Is.True);
+            Assert.That(scenes[0].path, Is.EqualTo("Assets/Scenes/Bootstrap.unity"));
+            Assert.That(AssetDatabase.LoadAssetAtPath<SceneAsset>(scenes[0].path), Is.Not.Null);
+        }
+
+        [Test]
+        public void AnalyzerIsLabeledAndExcludedFromPlayers()
+        {
+            const string path = "Assets/Analyzers/Microsoft.Unity.Analyzers.dll";
+            var importer = AssetImporter.GetAtPath(path) as PluginImporter;
+            Assert.That(importer, Is.Not.Null);
+            Assert.That(AssetDatabase.GetLabels(importer), Does.Contain("RoslynAnalyzer"));
+            Assert.That(importer.GetCompatibleWithAnyPlatform(), Is.False);
+            Assert.That(importer.GetCompatibleWithEditor(), Is.False);
+            foreach (
+                var platform in new[]
+                {
+                    BuildTarget.StandaloneWindows64,
+                    BuildTarget.StandaloneLinux64,
+                    BuildTarget.StandaloneOSX,
+                }
+            )
+            {
+                Assert.That(importer.GetCompatibleWithPlatform(platform), Is.False);
+            }
         }
 
         [TestCase(0)]

@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "$0")/.."
+export PATH="$HOME/.dotnet/tools:$PATH"
+./scripts/bootstrap-unity-project
+./scripts/lint
+./scripts/compile
+./scripts/test editmode
+./scripts/test playmode
+echo 'PASS: editor bootstrap, lint, compile and tests. The live MCP screenshot check is separate.'

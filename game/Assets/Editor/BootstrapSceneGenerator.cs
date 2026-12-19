@@ -2,6 +2,7 @@ using System.IO;
 using NachosRumble.Bootstrap;
 using UnityEditor;
 using UnityEditor.SceneManagement;
+using UnityEditor.VersionControl;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -19,6 +20,17 @@ namespace NachosRumble.Editor
             GenerateBootstrapScene();
             AssetDatabase.SaveAssets();
             AssetDatabase.Refresh();
+
+            EditorBuildSettingsScene[] scenes = EditorBuildSettings.scenes;
+            if (
+                scenes.Length != 1
+                || !scenes[0].enabled
+                || scenes[0].path != BootstrapScenePath
+                || AssetDatabase.LoadAssetAtPath<SceneAsset>(BootstrapScenePath) == null
+            )
+            {
+                throw new System.InvalidOperationException("Expected one enabled Bootstrap scene.");
+            }
             Debug.Log(
                 "[BootstrapSceneGenerator] Completed project settings and Bootstrap.unity generation."
             );
@@ -37,7 +49,7 @@ namespace NachosRumble.Editor
         {
             if (!Directory.Exists(ScenesFolder))
             {
-                Directory.CreateDirectory(ScenesFolder);
+                AssetDatabase.CreateFolder("Assets", "Scenes");
             }
 
             Scene scene = EditorSceneManager.NewScene(
@@ -53,7 +65,10 @@ namespace NachosRumble.Editor
             cameraObject.AddComponent<Camera>();
             cameraObject.AddComponent<AudioListener>();
 
-            EditorSceneManager.SaveScene(scene, BootstrapScenePath);
+            if (!EditorSceneManager.SaveScene(scene, BootstrapScenePath))
+            {
+                throw new IOException("Unity could not save the bootstrap scene.");
+            }
             EditorBuildSettings.scenes = new[]
             {
                 new EditorBuildSettingsScene(BootstrapScenePath, true),

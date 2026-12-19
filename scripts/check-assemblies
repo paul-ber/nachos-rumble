@@ -1,0 +1,74 @@
+#!/usr/bin/env python3
+"""Validate project assembly boundaries and warning policy before launching Unity."""
+import json
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1] / "game/Assets"
+PREFIX = "NachosRumble."
+LAYERS = {
+    "Core": set(),
+    "Simulation": {"Core"},
+    "Presentation": {"Core", "Simulation"},
+    "Net": {"Core", "Simulation"},
+    "Bootstrap": {"Core", "Simulation", "Presentation", "Net"},
+}
+
+
+def check(root):
+    specs = {}
+    for path in sorted(root.rglob("*.asmdef")):
+        spec = json.loads(path.read_text())
+        name = spec["name"]
+        if not name.startswith(PREFIX):
+            continue
+        layer = name[len(PREFIX):]
+        if layer in specs:
+            raise ValueError(f"duplicate assembly {name}")
+        rsp = path.with_name("csc.rsp")
+        if not rsp.is_file() or "-warnaserror" not in rsp.read_text().splitlines():
+            raise ValueError(f"warnings must be errors in {name}")
+        if layer in {"Core", "Simulation"} and spec.get("noEngineReferences") is not True:
+            raise ValueError(f"engine references enabled in {layer}")
+        specs[layer] = spec
+
+    missing = LAYERS.keys() - specs.keys()
+    if missing:
+        raise ValueError(f"missing assemblies {sorted(missing)}")
+    graph = {}
+    for layer, spec in specs.items():
+        references = spec.get("references", [])
+        if any(ref.startswith("GUID:") for ref in references):
+            raise ValueError(f"use assembly names for auditable dependencies in {layer}")
+        graph[layer] = {ref[len(PREFIX):] for ref in references if ref.startswith(PREFIX)}
+        if graph[layer] - specs.keys():
+            raise ValueError(f"unknown project assembly referenced by {layer}")
+
+    done = set()
+    def visit(layer, path):
+        if layer in path:
+            raise ValueError("assembly cycle " + " -> ".join(path + [layer]))
+        if layer not in done:
+            for dependency in sorted(graph[layer]):
+                visit(dependency, path + [layer])
+            done.add(layer)
+
+    for layer in graph:
+        visit(layer, [])
+    for layer, allowed in LAYERS.items():
+        if graph[layer] - allowed:
+            raise ValueError(f"forbidden dependency from {layer} to {graph[layer] - allowed}")
+        if layer in {"Core", "Simulation"}:
+            spec = specs[layer]
+            if spec.get("precompiledReferences") or any(
+                not ref.startswith(PREFIX) for ref in spec.get("references", [])
+            ):
+                raise ValueError(f"external reference in {layer}")
+    return len(specs)
+
+
+if __name__ == "__main__":
+    try:
+        print(f"PASS: {check(ROOT)} assembly definitions satisfy the dependency and warning rules.")
+    except (ValueError, KeyError, OSError) as error:
+        sys.exit(f"FAIL: {error}")

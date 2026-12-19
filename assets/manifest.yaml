@@ -255,3 +255,783 @@ assets:
     prompt: "N/A"
     date: "2026-12-12"
     approved_by: "Paul"
+  - path: "assets-src/concept-art/characters/00_male_sombrero/back.png"
+    source: "Generated project concept art"
+    sha256: "aea42a3203f45edd09258999b8c42d35156b971e26159a225d2438413dea61d5"
+    tool_or_model: "OpenAI GPT Image"
+    license: "Original-Author"
+    commercial_use: true
+    eu_valid: true
+    output_owner: "Project Author"
+    attribution: "None"
+    redistributable_public_repo: true
+    prompt: "Approved SSX-inspired Mexican fighter turnaround concept view (see docs/design/characters.md)"
+    date: "2026-12-18"
+    approved_by: "Paul"
+  - path: "assets-src/concept-art/characters/00_male_sombrero/front.png"
+    source: "Generated project concept art"
+    sha256: "6ea08f6347c7be9a0fd8ab03673509fd78805d93c1af0a446ed763989f929937"
+    tool_or_model: "OpenAI GPT Image"
+    license: "Original-Author"
+    commercial_use: true
+    eu_valid: true
+    output_owner: "Project Author"
+    attribution: "None"
+    redistributable_public_repo: true
+    prompt: "Approved SSX-inspired Mexican fighter turnaround concept view (see docs/design/characters.md)"
+    date: "2026-12-18"
+    approved_by: "Paul"
+  - path: "assets-src/concept-art/characters/00_male_sombrero/front_left_45.png"
+    source: "Generated project concept art"
+    sha256: "c483eb6e44cd3afbf83e842be58136dc57ea756cc1b225440887f0176044d3fc"
+    tool_or_model: "OpenAI GPT Image"
+    license: "Original-Author"
+    commercial_use: true
+    eu_valid: true
+    output_owner: "Project Author"
+    attribution: "None"
+    redistributable_public_repo: true
+    prompt: "Approved SSX-inspired Mexican fighter turnaround concept view (see docs/design/characters.md)"
+    date: "2026-12-18"
+    approved_by: "Paul"
+  - path: "assets-src/concept-art/characters/00_male_sombrero/front_right_45.png"
+    source: "Generated project concept art"
+    sha256: "000bc41c93dd7a923e2cec54f9cff409b30bd8ecb3f56dad714bd17b2fef9d32"
+    tool_or_model: "OpenAI GPT Image"
+    license: "Original-Author"
+    commercial_use: true
+    eu_valid: true
+    output_owner: "Project Author"
+    attribution: "None"
+    redistributable_public_repo: true
+    prompt: "Approved SSX-inspired Mexican fighter turnaround concept view (see docs/design/characters.md)"
+    date: "2026-12-18"
+    approved_by: "Paul"
+  - path: "assets-src/concept-art/characters/00_male_sombrero/left.png"
+    source: "Generated project concept art"
+    sha256: "f1d015f968d7ae87e97a813d551f12002fc8dd26b679eabf543d3987db3490c8"
+    tool_or_model: "OpenAI GPT Image"
+    license: "Original-Author"
+    commercial_use: true
+    eu_valid: true
+    output_owner: "Project Author"
+    attribution: "None"
+    redistributable_public_repo: true
+    prompt: "Approved SSX-inspired Mexican fighter turnaround concept view (see docs/design/characters.md)"
+    date: "2026-12-18"
+    approved_by: "Paul"
+  - path: "assets-src/concept-art/characters/00_male_sombrero/right.png"
+    source: "Generated project concept art"
+    sha256: "4c194b9340327cc66e773a8b7b8891763cb55c8782cbd66fd1ebab2f9ac3ecf6"
+    tool_or_model: "OpenAI GPT Image"
+    license: "Original-Author"
+    commercial_use: true
+    eu_valid: true
+    output_owner: "Project Author"
+    attribution: "None"
+    redistributable_public_repo: true
+    prompt: "Approved SSX-inspired Mexican fighter turnaround concept view (see docs/design/characters.md)"
+    date: "2026-12-18"
+    approved_by: "Paul"
+  - path: "assets-src/concept-art/characters/00_male_sombrero/top.png"
+    source: "Generated project concept art"
+    sha256: "d5a9342cb027426d44863b6130c89875333dc904e9b064d33c44d2713ed923a4"
+    tool_or_model: "OpenAI GPT Image"
+    license: "Original-Author"
+    commercial_use: true
+    eu_valid: true
+    output_owner: "Project Author"
+    attribution: "None"
+    redistributable_public_repo: true
+    prompt: "Approved SSX-inspired Mexican fighter turnaround concept view (see docs/design/characters.md)"
+    date: "2026-12-18"
+    approved_by: "Paul"
+  - path: "assets-src/concept-art/characters/00_male_sombrero/turnaround_7view.png"
+    source: "Generated project concept art"
+    sha256: "f1cafcc7c5cb32d42393c160836d5e8bc3c79a8f580324e15c3cee2f73999258"
+    tool_or_model: "OpenAI GPT Image"
+    license: "Original-Author"
+    commercial_use: true
+    eu_valid: true
+    output_owner: "Project Author"
+    attribution: "None"
+    redistributable_public_repo: true
+    prompt: "Approved SSX-inspired Mexican fighter turnaround concept view (see docs/design/characters.md)"
+    date: "2026-12-18"
+    approved_by: "Paul"
+  - path: "assets-src/concept-art/characters/01_luchadora/back.png"
+    source: "Generated project concept art"
+    sha256: "5f4fb58a28322b54a6e8c8fd435f04aa5699354f674dc5c6611c66a000c7a1f7"
+    tool_or_model: "OpenAI GPT Image"
+    license: "Original-Author"
+    commercial_use: true
+    eu_valid: true
+    output_owner: "Project Author"
+    attribution: "None"
+    redistributable_public_repo: true
+    prompt: "Approved SSX-inspired Mexican fighter turnaround concept view (see docs/design/characters.md)"
+    date: "2026-12-18"
+    approved_by: "Paul"
+  - path: "assets-src/concept-art/characters/01_luchadora/front.png"
+    source: "Generated project concept art"
+    sha256: "149979a2f3345c0cd2bc8b4fd04adc18de70d6c2316dbdd73932f91fc0baa0d6"
+    tool_or_model: "OpenAI GPT Image"
+    license: "Original-Author"
+    commercial_use: true
+    eu_valid: true
+    output_owner: "Project Author"
+    attribution: "None"
+    redistributable_public_repo: true
+    prompt: "Approved SSX-inspired Mexican fighter turnaround concept view (see docs/design/characters.md)"
+    date: "2026-12-18"
+    approved_by: "Paul"
+  - path: "assets-src/concept-art/characters/01_luchadora/front_left_45.png"
+    source: "Generated project concept art"
+    sha256: "53813ace232bd67f7b14ee5b6d85948226849028de6412966d59a82eda673d50"
+    tool_or_model: "OpenAI GPT Image"
+    license: "Original-Author"
+    commercial_use: true
+    eu_valid: true
+    output_owner: "Project Author"
+    attribution: "None"
+    redistributable_public_repo: true
+    prompt: "Approved SSX-inspired Mexican fighter turnaround concept view (see docs/design/characters.md)"
+    date: "2026-12-18"
+    approved_by: "Paul"
+  - path: "assets-src/concept-art/characters/01_luchadora/front_right_45.png"
+    source: "Generated project concept art"
+    sha256: "5e1d6e91f3045d17414085c1dd2cec20542efa5238b53fb0d6d319bfa77741ff"
+    tool_or_model: "OpenAI GPT Image"
+    license: "Original-Author"
+    commercial_use: true
+    eu_valid: true
+    output_owner: "Project Author"
+    attribution: "None"
+    redistributable_public_repo: true
+    prompt: "Approved SSX-inspired Mexican fighter turnaround concept view (see docs/design/characters.md)"
+    date: "2026-12-18"
+    approved_by: "Paul"
+  - path: "assets-src/concept-art/characters/01_luchadora/left.png"
+    source: "Generated project concept art"
+    sha256: "f1acb98713186b312cd650b52831a1448c490176d8083780a4e411b86254dd27"
+    tool_or_model: "OpenAI GPT Image"
+    license: "Original-Author"
+    commercial_use: true
+    eu_valid: true
+    output_owner: "Project Author"
+    attribution: "None"
+    redistributable_public_repo: true
+    prompt: "Approved SSX-inspired Mexican fighter turnaround concept view (see docs/design/characters.md)"
+    date: "2026-12-18"
+    approved_by: "Paul"
+  - path: "assets-src/concept-art/characters/01_luchadora/right.png"
+    source: "Generated project concept art"
+    sha256: "2c56ed1c53eb3d479d8eb506c9311bf401a7ef537403c47413416fad71f3aa89"
+    tool_or_model: "OpenAI GPT Image"
+    license: "Original-Author"
+    commercial_use: true
+    eu_valid: true
+    output_owner: "Project Author"
+    attribution: "None"
+    redistributable_public_repo: true
+    prompt: "Approved SSX-inspired Mexican fighter turnaround concept view (see docs/design/characters.md)"
+    date: "2026-12-18"
+    approved_by: "Paul"
+  - path: "assets-src/concept-art/characters/01_luchadora/top.png"
+    source: "Generated project concept art"
+    sha256: "63aea435b088529b058ed21cb9cf459ddcc75a7b0fcc86edbe2345741a2b9e7e"
+    tool_or_model: "OpenAI GPT Image"
+    license: "Original-Author"
+    commercial_use: true
+    eu_valid: true
+    output_owner: "Project Author"
+    attribution: "None"
+    redistributable_public_repo: true
+    prompt: "Approved SSX-inspired Mexican fighter turnaround concept view (see docs/design/characters.md)"
+    date: "2026-12-18"
+    approved_by: "Paul"
+  - path: "assets-src/concept-art/characters/01_luchadora/turnaround_7view.png"
+    source: "Generated project concept art"
+    sha256: "5d94c31260026442db7ab6a9160b84a08b8fd786dcc6923a2763ab5847e467bc"
+    tool_or_model: "OpenAI GPT Image"
+    license: "Original-Author"
+    commercial_use: true
+    eu_valid: true
+    output_owner: "Project Author"
+    attribution: "None"
+    redistributable_public_repo: true
+    prompt: "Approved SSX-inspired Mexican fighter turnaround concept view (see docs/design/characters.md)"
+    date: "2026-12-18"
+    approved_by: "Paul"
+  - path: "assets-src/concept-art/characters/02_catrina/back.png"
+    source: "Generated project concept art"
+    sha256: "b6a9f99855a4405d391f2aca19567efb0b1e658a010041fab01b9acc160f858b"
+    tool_or_model: "OpenAI GPT Image"
+    license: "Original-Author"
+    commercial_use: true
+    eu_valid: true
+    output_owner: "Project Author"
+    attribution: "None"
+    redistributable_public_repo: true
+    prompt: "Approved SSX-inspired Mexican fighter turnaround concept view (see docs/design/characters.md)"
+    date: "2026-12-18"
+    approved_by: "Paul"
+  - path: "assets-src/concept-art/characters/02_catrina/front.png"
+    source: "Generated project concept art"
+    sha256: "1ee658c376be042b563858a9702e87ebda6fad734aac668993a1864eabbcbb9e"
+    tool_or_model: "OpenAI GPT Image"
+    license: "Original-Author"
+    commercial_use: true
+    eu_valid: true
+    output_owner: "Project Author"
+    attribution: "None"
+    redistributable_public_repo: true
+    prompt: "Approved SSX-inspired Mexican fighter turnaround concept view (see docs/design/characters.md)"
+    date: "2026-12-18"
+    approved_by: "Paul"
+  - path: "assets-src/concept-art/characters/02_catrina/front_left_45.png"
+    source: "Generated project concept art"
+    sha256: "45822a0119b1b4813d2d8f5aa659b217a7388e8ff789074298fab5f85512d77a"
+    tool_or_model: "OpenAI GPT Image"
+    license: "Original-Author"
+    commercial_use: true
+    eu_valid: true
+    output_owner: "Project Author"
+    attribution: "None"
+    redistributable_public_repo: true
+    prompt: "Approved SSX-inspired Mexican fighter turnaround concept view (see docs/design/characters.md)"
+    date: "2026-12-18"
+    approved_by: "Paul"
+  - path: "assets-src/concept-art/characters/02_catrina/front_right_45.png"
+    source: "Generated project concept art"
+    sha256: "a679a89538ac9db71091142af3b4b13a2e73e47ad4e58edf37711a70a9be5d45"
+    tool_or_model: "OpenAI GPT Image"
+    license: "Original-Author"
+    commercial_use: true
+    eu_valid: true
+    output_owner: "Project Author"
+    attribution: "None"
+    redistributable_public_repo: true
+    prompt: "Approved SSX-inspired Mexican fighter turnaround concept view (see docs/design/characters.md)"
+    date: "2026-12-18"
+    approved_by: "Paul"
+  - path: "assets-src/concept-art/characters/02_catrina/left.png"
+    source: "Generated project concept art"
+    sha256: "09883b3a01ece6f5e17ad5b9a3245464a15ba3e5af378a92dd5e296448ca3c37"
+    tool_or_model: "OpenAI GPT Image"
+    license: "Original-Author"
+    commercial_use: true
+    eu_valid: true
+    output_owner: "Project Author"
+    attribution: "None"
+    redistributable_public_repo: true
+    prompt: "Approved SSX-inspired Mexican fighter turnaround concept view (see docs/design/characters.md)"
+    date: "2026-12-18"
+    approved_by: "Paul"
+  - path: "assets-src/concept-art/characters/02_catrina/right.png"
+    source: "Generated project concept art"
+    sha256: "5dacfec7248c92dfc88d29bc77e26ab776668af9de75ebc2647bc5d8f86b376b"
+    tool_or_model: "OpenAI GPT Image"
+    license: "Original-Author"
+    commercial_use: true
+    eu_valid: true
+    output_owner: "Project Author"
+    attribution: "None"
+    redistributable_public_repo: true
+    prompt: "Approved SSX-inspired Mexican fighter turnaround concept view (see docs/design/characters.md)"
+    date: "2026-12-18"
+    approved_by: "Paul"
+  - path: "assets-src/concept-art/characters/02_catrina/top.png"
+    source: "Generated project concept art"
+    sha256: "0c3e038f9245dbba4ae394b62c56b4b135f0293cc86e6a565a136a72bbaa73cb"
+    tool_or_model: "OpenAI GPT Image"
+    license: "Original-Author"
+    commercial_use: true
+    eu_valid: true
+    output_owner: "Project Author"
+    attribution: "None"
+    redistributable_public_repo: true
+    prompt: "Approved SSX-inspired Mexican fighter turnaround concept view (see docs/design/characters.md)"
+    date: "2026-12-18"
+    approved_by: "Paul"
+  - path: "assets-src/concept-art/characters/02_catrina/turnaround_7view.png"
+    source: "Generated project concept art"
+    sha256: "a02299b0703ddbc463f1b7188d536ed65c09c91387340d7099ac6a4f995b7e0e"
+    tool_or_model: "OpenAI GPT Image"
+    license: "Original-Author"
+    commercial_use: true
+    eu_valid: true
+    output_owner: "Project Author"
+    attribution: "None"
+    redistributable_public_repo: true
+    prompt: "Approved SSX-inspired Mexican fighter turnaround concept view (see docs/design/characters.md)"
+    date: "2026-12-18"
+    approved_by: "Paul"
+  - path: "assets-src/concept-art/characters/03_adelita/back.png"
+    source: "Generated project concept art"
+    sha256: "09ad684bc348583293695bd02279b9f4eaf015ca1138afa44a59623d5cff6bc2"
+    tool_or_model: "OpenAI GPT Image"
+    license: "Original-Author"
+    commercial_use: true
+    eu_valid: true
+    output_owner: "Project Author"
+    attribution: "None"
+    redistributable_public_repo: true
+    prompt: "Approved SSX-inspired Mexican fighter turnaround concept view (see docs/design/characters.md)"
+    date: "2026-12-18"
+    approved_by: "Paul"
+  - path: "assets-src/concept-art/characters/03_adelita/front.png"
+    source: "Generated project concept art"
+    sha256: "9bb08d95691992db288ed83e1db8c821ac7d9c746d9a933d35958a63f389adde"
+    tool_or_model: "OpenAI GPT Image"
+    license: "Original-Author"
+    commercial_use: true
+    eu_valid: true
+    output_owner: "Project Author"
+    attribution: "None"
+    redistributable_public_repo: true
+    prompt: "Approved SSX-inspired Mexican fighter turnaround concept view (see docs/design/characters.md)"
+    date: "2026-12-18"
+    approved_by: "Paul"
+  - path: "assets-src/concept-art/characters/03_adelita/front_left_45.png"
+    source: "Generated project concept art"
+    sha256: "cd8862fe5702deb8f360822833b32ac44b7615c73c2f16984015a1dd8e3c2dc2"
+    tool_or_model: "OpenAI GPT Image"
+    license: "Original-Author"
+    commercial_use: true
+    eu_valid: true
+    output_owner: "Project Author"
+    attribution: "None"
+    redistributable_public_repo: true
+    prompt: "Approved SSX-inspired Mexican fighter turnaround concept view (see docs/design/characters.md)"
+    date: "2026-12-18"
+    approved_by: "Paul"
+  - path: "assets-src/concept-art/characters/03_adelita/front_right_45.png"
+    source: "Generated project concept art"
+    sha256: "982a60129d50cb2c5bdff742a96f22d8fdd1bf05e1d59fe8bafef3514fb98e21"
+    tool_or_model: "OpenAI GPT Image"
+    license: "Original-Author"
+    commercial_use: true
+    eu_valid: true
+    output_owner: "Project Author"
+    attribution: "None"
+    redistributable_public_repo: true
+    prompt: "Approved SSX-inspired Mexican fighter turnaround concept view (see docs/design/characters.md)"
+    date: "2026-12-18"
+    approved_by: "Paul"
+  - path: "assets-src/concept-art/characters/03_adelita/left.png"
+    source: "Generated project concept art"
+    sha256: "766933d964549a696540d3649dfd428a7a34e7e2324d6e731cef6c4efb5c904b"
+    tool_or_model: "OpenAI GPT Image"
+    license: "Original-Author"
+    commercial_use: true
+    eu_valid: true
+    output_owner: "Project Author"
+    attribution: "None"
+    redistributable_public_repo: true
+    prompt: "Approved SSX-inspired Mexican fighter turnaround concept view (see docs/design/characters.md)"
+    date: "2026-12-18"
+    approved_by: "Paul"
+  - path: "assets-src/concept-art/characters/03_adelita/right.png"
+    source: "Generated project concept art"
+    sha256: "e2e493280268bbb7482aeee1874c490e9ad539ce374e084b55f5b0de79f69d3a"
+    tool_or_model: "OpenAI GPT Image"
+    license: "Original-Author"
+    commercial_use: true
+    eu_valid: true
+    output_owner: "Project Author"
+    attribution: "None"
+    redistributable_public_repo: true
+    prompt: "Approved SSX-inspired Mexican fighter turnaround concept view (see docs/design/characters.md)"
+    date: "2026-12-18"
+    approved_by: "Paul"
+  - path: "assets-src/concept-art/characters/03_adelita/top.png"
+    source: "Generated project concept art"
+    sha256: "8cac1e9dd416e9068f419574da16d27c71248ae862ec23c91f46458da9348a6a"
+    tool_or_model: "OpenAI GPT Image"
+    license: "Original-Author"
+    commercial_use: true
+    eu_valid: true
+    output_owner: "Project Author"
+    attribution: "None"
+    redistributable_public_repo: true
+    prompt: "Approved SSX-inspired Mexican fighter turnaround concept view (see docs/design/characters.md)"
+    date: "2026-12-18"
+    approved_by: "Paul"
+  - path: "assets-src/concept-art/characters/03_adelita/turnaround_7view.png"
+    source: "Generated project concept art"
+    sha256: "bc6cf5b0f5f600749fca07a19193bd9cadedafe3adf491ee54bbb231648b39d7"
+    tool_or_model: "OpenAI GPT Image"
+    license: "Original-Author"
+    commercial_use: true
+    eu_valid: true
+    output_owner: "Project Author"
+    attribution: "None"
+    redistributable_public_repo: true
+    prompt: "Approved SSX-inspired Mexican fighter turnaround concept view (see docs/design/characters.md)"
+    date: "2026-12-18"
+    approved_by: "Paul"
+  - path: "assets-src/concept-art/characters/04_charra/back.png"
+    source: "Generated project concept art"
+    sha256: "9c7089dce3811fe89aaffd02c9766466d795d8621e689e17c0073043dccdc42a"
+    tool_or_model: "OpenAI GPT Image"
+    license: "Original-Author"
+    commercial_use: true
+    eu_valid: true
+    output_owner: "Project Author"
+    attribution: "None"
+    redistributable_public_repo: true
+    prompt: "Approved SSX-inspired Mexican fighter turnaround concept view (see docs/design/characters.md)"
+    date: "2026-12-18"
+    approved_by: "Paul"
+  - path: "assets-src/concept-art/characters/04_charra/front.png"
+    source: "Generated project concept art"
+    sha256: "108251c51dbbac6300e12f9b46d83457913c346b02e0debfff87f75c33d5a6ca"
+    tool_or_model: "OpenAI GPT Image"
+    license: "Original-Author"
+    commercial_use: true
+    eu_valid: true
+    output_owner: "Project Author"
+    attribution: "None"
+    redistributable_public_repo: true
+    prompt: "Approved SSX-inspired Mexican fighter turnaround concept view (see docs/design/characters.md)"
+    date: "2026-12-18"
+    approved_by: "Paul"
+  - path: "assets-src/concept-art/characters/04_charra/front_left_45.png"
+    source: "Generated project concept art"
+    sha256: "81ab37a1de0856a46d5fad04c353455cce397c7940cdacbced0290d4e2e3d04c"
+    tool_or_model: "OpenAI GPT Image"
+    license: "Original-Author"
+    commercial_use: true
+    eu_valid: true
+    output_owner: "Project Author"
+    attribution: "None"
+    redistributable_public_repo: true
+    prompt: "Approved SSX-inspired Mexican fighter turnaround concept view (see docs/design/characters.md)"
+    date: "2026-12-18"
+    approved_by: "Paul"
+  - path: "assets-src/concept-art/characters/04_charra/front_right_45.png"
+    source: "Generated project concept art"
+    sha256: "510f116fc2401a0f1709d1726f0a641cb007f2f6c8c801c9c865d11528f12de2"
+    tool_or_model: "OpenAI GPT Image"
+    license: "Original-Author"
+    commercial_use: true
+    eu_valid: true
+    output_owner: "Project Author"
+    attribution: "None"
+    redistributable_public_repo: true
+    prompt: "Approved SSX-inspired Mexican fighter turnaround concept view (see docs/design/characters.md)"
+    date: "2026-12-18"
+    approved_by: "Paul"
+  - path: "assets-src/concept-art/characters/04_charra/left.png"
+    source: "Generated project concept art"
+    sha256: "39cad87b278b9abc2c465f977853f22d3da8a68b3ec4f540dee50a92a9942787"
+    tool_or_model: "OpenAI GPT Image"
+    license: "Original-Author"
+    commercial_use: true
+    eu_valid: true
+    output_owner: "Project Author"
+    attribution: "None"
+    redistributable_public_repo: true
+    prompt: "Approved SSX-inspired Mexican fighter turnaround concept view (see docs/design/characters.md)"
+    date: "2026-12-18"
+    approved_by: "Paul"
+  - path: "assets-src/concept-art/characters/04_charra/right.png"
+    source: "Generated project concept art"
+    sha256: "90e884bcd5a3cb27be5c37c081dbb48431f6d52e5a218f02adbcc9d0996dd9b4"
+    tool_or_model: "OpenAI GPT Image"
+    license: "Original-Author"
+    commercial_use: true
+    eu_valid: true
+    output_owner: "Project Author"
+    attribution: "None"
+    redistributable_public_repo: true
+    prompt: "Approved SSX-inspired Mexican fighter turnaround concept view (see docs/design/characters.md)"
+    date: "2026-12-18"
+    approved_by: "Paul"
+  - path: "assets-src/concept-art/characters/04_charra/top.png"
+    source: "Generated project concept art"
+    sha256: "3a16a0bbffd819152c328268cb36ab694bb5663f4113c86fcb8bd6e134492b02"
+    tool_or_model: "OpenAI GPT Image"
+    license: "Original-Author"
+    commercial_use: true
+    eu_valid: true
+    output_owner: "Project Author"
+    attribution: "None"
+    redistributable_public_repo: true
+    prompt: "Approved SSX-inspired Mexican fighter turnaround concept view (see docs/design/characters.md)"
+    date: "2026-12-18"
+    approved_by: "Paul"
+  - path: "assets-src/concept-art/characters/04_charra/turnaround_7view.png"
+    source: "Generated project concept art"
+    sha256: "1c644ef2914afd94f853dcfc9af6d988f03ea8326783da552445b150aac567f8"
+    tool_or_model: "OpenAI GPT Image"
+    license: "Original-Author"
+    commercial_use: true
+    eu_valid: true
+    output_owner: "Project Author"
+    attribution: "None"
+    redistributable_public_repo: true
+    prompt: "Approved SSX-inspired Mexican fighter turnaround concept view (see docs/design/characters.md)"
+    date: "2026-12-18"
+    approved_by: "Paul"
+  - path: "assets-src/concept-art/characters/05_runner/back.png"
+    source: "Generated project concept art"
+    sha256: "938f5c7581317f02e54bd2a0143260503e47e074a068196030f98a05c55df9ed"
+    tool_or_model: "OpenAI GPT Image"
+    license: "Original-Author"
+    commercial_use: true
+    eu_valid: true
+    output_owner: "Project Author"
+    attribution: "None"
+    redistributable_public_repo: true
+    prompt: "Approved SSX-inspired Mexican fighter turnaround concept view (see docs/design/characters.md)"
+    date: "2026-12-18"
+    approved_by: "Paul"
+  - path: "assets-src/concept-art/characters/05_runner/front.png"
+    source: "Generated project concept art"
+    sha256: "5021cc04a528f8b475d1a199279e38186b223becb93bba64f1c0e1d2673b43ba"
+    tool_or_model: "OpenAI GPT Image"
+    license: "Original-Author"
+    commercial_use: true
+    eu_valid: true
+    output_owner: "Project Author"
+    attribution: "None"
+    redistributable_public_repo: true
+    prompt: "Approved SSX-inspired Mexican fighter turnaround concept view (see docs/design/characters.md)"
+    date: "2026-12-18"
+    approved_by: "Paul"
+  - path: "assets-src/concept-art/characters/05_runner/front_left_45.png"
+    source: "Generated project concept art"
+    sha256: "2e0ca6fb7eea4c2d212515e2242e29fab8e5a2340dfabdca23adfda24f50373a"
+    tool_or_model: "OpenAI GPT Image"
+    license: "Original-Author"
+    commercial_use: true
+    eu_valid: true
+    output_owner: "Project Author"
+    attribution: "None"
+    redistributable_public_repo: true
+    prompt: "Approved SSX-inspired Mexican fighter turnaround concept view (see docs/design/characters.md)"
+    date: "2026-12-18"
+    approved_by: "Paul"
+  - path: "assets-src/concept-art/characters/05_runner/front_right_45.png"
+    source: "Generated project concept art"
+    sha256: "07d9d897e5fa4994838151c45bbd10d3cfa8649fadac9944a8624286f845d259"
+    tool_or_model: "OpenAI GPT Image"
+    license: "Original-Author"
+    commercial_use: true
+    eu_valid: true
+    output_owner: "Project Author"
+    attribution: "None"
+    redistributable_public_repo: true
+    prompt: "Approved SSX-inspired Mexican fighter turnaround concept view (see docs/design/characters.md)"
+    date: "2026-12-18"
+    approved_by: "Paul"
+  - path: "assets-src/concept-art/characters/05_runner/left.png"
+    source: "Generated project concept art"
+    sha256: "07eddc665a7ec8dcab96733a5a8a4f100a3d4b32fc4d0d9c1860cf1eb0b6a189"
+    tool_or_model: "OpenAI GPT Image"
+    license: "Original-Author"
+    commercial_use: true
+    eu_valid: true
+    output_owner: "Project Author"
+    attribution: "None"
+    redistributable_public_repo: true
+    prompt: "Approved SSX-inspired Mexican fighter turnaround concept view (see docs/design/characters.md)"
+    date: "2026-12-18"
+    approved_by: "Paul"
+  - path: "assets-src/concept-art/characters/05_runner/right.png"
+    source: "Generated project concept art"
+    sha256: "d26a7fd8398a256f7c0d97b4761d2340c6817be6059ea9967043794e192cdd21"
+    tool_or_model: "OpenAI GPT Image"
+    license: "Original-Author"
+    commercial_use: true
+    eu_valid: true
+    output_owner: "Project Author"
+    attribution: "None"
+    redistributable_public_repo: true
+    prompt: "Approved SSX-inspired Mexican fighter turnaround concept view (see docs/design/characters.md)"
+    date: "2026-12-18"
+    approved_by: "Paul"
+  - path: "assets-src/concept-art/characters/05_runner/top.png"
+    source: "Generated project concept art"
+    sha256: "0b7dd39d4616acbb8ef8460a12e2055a943719a91afc9b0e0ffd24f4a2eecfea"
+    tool_or_model: "OpenAI GPT Image"
+    license: "Original-Author"
+    commercial_use: true
+    eu_valid: true
+    output_owner: "Project Author"
+    attribution: "None"
+    redistributable_public_repo: true
+    prompt: "Approved SSX-inspired Mexican fighter turnaround concept view (see docs/design/characters.md)"
+    date: "2026-12-18"
+    approved_by: "Paul"
+  - path: "assets-src/concept-art/characters/05_runner/turnaround_7view.png"
+    source: "Generated project concept art"
+    sha256: "03cd9801e47d0fb7596e25dc08629881f22830013cdc517195df824bb7bbe982"
+    tool_or_model: "OpenAI GPT Image"
+    license: "Original-Author"
+    commercial_use: true
+    eu_valid: true
+    output_owner: "Project Author"
+    attribution: "None"
+    redistributable_public_repo: true
+    prompt: "Approved SSX-inspired Mexican fighter turnaround concept view (see docs/design/characters.md)"
+    date: "2026-12-18"
+    approved_by: "Paul"
+  - path: "assets-src/concept-art/maps/map01_barrio_doble_nuketown.png"
+    source: "Generated project concept art"
+    sha256: "c18133b4d9938042d35faec0a997524b9a2acf9cca5c78579a81b7fc0f595bbd"
+    tool_or_model: "OpenAI GPT Image"
+    license: "Original-Author"
+    commercial_use: true
+    eu_valid: true
+    output_owner: "Project Author"
+    attribution: "None"
+    redistributable_public_repo: true
+    prompt: "Approved Mexican favela low-poly 3D map vista (see docs/design/art-direction.md and docs/design/maps.md)"
+    date: "2026-12-19"
+    approved_by: "Paul"
+  - path: "assets-src/concept-art/maps/map02_mirador_mezcal_rust.png"
+    source: "Generated project concept art"
+    sha256: "fe8abf34c82d32b732d5db8d4fc8cc12aadecea22a9ca13a33f603b1c6b0b981"
+    tool_or_model: "OpenAI GPT Image"
+    license: "Original-Author"
+    commercial_use: true
+    eu_valid: true
+    output_owner: "Project Author"
+    attribution: "None"
+    redistributable_public_repo: true
+    prompt: "Approved Mexican favela low-poly 3D map vista (see docs/design/art-direction.md and docs/design/maps.md)"
+    date: "2026-12-19"
+    approved_by: "Paul"
+  - path: "assets-src/concept-art/maps/map03_el_barco_dorado_hijacked.png"
+    source: "Generated project concept art"
+    sha256: "02743e171401fda6d7f603f01fd2cbde3309ed035426dc7a1d8b197d92b862b5"
+    tool_or_model: "OpenAI GPT Image"
+    license: "Original-Author"
+    commercial_use: true
+    eu_valid: true
+    output_owner: "Project Author"
+    attribution: "None"
+    redistributable_public_repo: true
+    prompt: "Approved Mexican favela low-poly 3D map vista (see docs/design/art-direction.md and docs/design/maps.md)"
+    date: "2026-12-19"
+    approved_by: "Paul"
+  - path: "assets-src/concept-art/maps/map04_mercado_puerto_shipment.png"
+    source: "Generated project concept art"
+    sha256: "9cb4dd3638edda784af128eb00683f7f48afc2aebee266c7e68fecf9e6a06d7c"
+    tool_or_model: "OpenAI GPT Image"
+    license: "Original-Author"
+    commercial_use: true
+    eu_valid: true
+    output_owner: "Project Author"
+    attribution: "None"
+    redistributable_public_repo: true
+    prompt: "Approved Mexican favela low-poly 3D map vista (see docs/design/art-direction.md and docs/design/maps.md)"
+    date: "2026-12-19"
+    approved_by: "Paul"
+  - path: "assets-src/concept-art/maps/plan01_barrio_doble_nuketown.png"
+    source: "Generated project concept art"
+    sha256: "3a00cf235f62b6e83071ea82435e6104b1053d7b9101005a083c0c4380ad4ce0"
+    tool_or_model: "OpenAI GPT Image"
+    license: "Original-Author"
+    commercial_use: true
+    eu_valid: true
+    output_owner: "Project Author"
+    attribution: "None"
+    redistributable_public_repo: true
+    prompt: "Approved top-down orthographic tactical radar map plan (see docs/design/maps.md)"
+    date: "2026-12-19"
+    approved_by: "Paul"
+  - path: "assets-src/concept-art/maps/plan02_mirador_mezcal_rust.png"
+    source: "Generated project concept art"
+    sha256: "fa095344281fe68bc4993b1a24fe647624bf7432106d98bfbd6f3362f2afdbd7"
+    tool_or_model: "OpenAI GPT Image"
+    license: "Original-Author"
+    commercial_use: true
+    eu_valid: true
+    output_owner: "Project Author"
+    attribution: "None"
+    redistributable_public_repo: true
+    prompt: "Approved top-down orthographic tactical radar map plan (see docs/design/maps.md)"
+    date: "2026-12-19"
+    approved_by: "Paul"
+  - path: "assets-src/concept-art/maps/plan03_el_barco_dorado_hijacked.png"
+    source: "Generated project concept art"
+    sha256: "93ed0c7bea5e2cab121f26ba4b0bbd609f99b2ed02a63f5cfad1a13d8b3a9ba1"
+    tool_or_model: "OpenAI GPT Image"
+    license: "Original-Author"
+    commercial_use: true
+    eu_valid: true
+    output_owner: "Project Author"
+    attribution: "None"
+    redistributable_public_repo: true
+    prompt: "Approved top-down orthographic tactical radar map plan (see docs/design/maps.md)"
+    date: "2026-12-19"
+    approved_by: "Paul"
+  - path: "assets-src/concept-art/maps/plan04_mercado_puerto_shipment.png"
+    source: "Generated project concept art"
+    sha256: "a7c9041768f86fa9a91085629e205e3eafc0e64908e2a633aad01402aa09de45"
+    tool_or_model: "OpenAI GPT Image"
+    license: "Original-Author"
+    commercial_use: true
+    eu_valid: true
+    output_owner: "Project Author"
+    attribution: "None"
+    redistributable_public_repo: true
+    prompt: "Approved top-down orthographic tactical radar map plan (see docs/design/maps.md)"
+    date: "2026-12-19"
+    approved_by: "Paul"
+  - path: "assets-src/concept-art/props/prop01_favela_pickup_truck.png"
+    source: "Generated project concept art"
+    sha256: "30fd2dee1c28e29e88124c0b15b95bff6743d101480a4aa8fa4921e2a50636f4"
+    tool_or_model: "OpenAI GPT Image"
+    license: "Original-Author"
+    commercial_use: true
+    eu_valid: true
+    output_owner: "Project Author"
+    attribution: "None"
+    redistributable_public_repo: true
+    prompt: "Approved standalone low-poly 3D prop lookdev render on neutral 50% mid-gray studio backdrop (see docs/design/art-direction.md)"
+    date: "2026-12-19"
+    approved_by: "Paul"
+  - path: "assets-src/concept-art/props/prop02_market_stall_awning.png"
+    source: "Generated project concept art"
+    sha256: "a07c44b9e0721bb77d1590174e2b993d2a19609dff0e9c10e626f6633d983f2b"
+    tool_or_model: "OpenAI GPT Image"
+    license: "Original-Author"
+    commercial_use: true
+    eu_valid: true
+    output_owner: "Project Author"
+    attribution: "None"
+    redistributable_public_repo: true
+    prompt: "Approved standalone low-poly 3D prop lookdev render on neutral 50% mid-gray studio backdrop (see docs/design/art-direction.md)"
+    date: "2026-12-19"
+    approved_by: "Paul"
+  - path: "assets-src/concept-art/props/prop03_mezcal_barrel_cover.png"
+    source: "Generated project concept art"
+    sha256: "e7e2ace9925dbfe7e3abb8f8479c1520f1fb0f8243463c5718e69ca7b698bfe2"
+    tool_or_model: "OpenAI GPT Image"
+    license: "Original-Author"
+    commercial_use: true
+    eu_valid: true
+    output_owner: "Project Author"
+    attribution: "None"
+    redistributable_public_repo: true
+    prompt: "Approved standalone low-poly 3D prop lookdev render on neutral 50% mid-gray studio backdrop (see docs/design/art-direction.md)"
+    date: "2026-12-19"
+    approved_by: "Paul"
+  - path: "assets-src/concept-art/props/prop04_container_with_ramp.png"
+    source: "Generated project concept art"
+    sha256: "3ba25b85688616ab9e4bed29023887f1989b4e21c9c46e77c91b3f245a70abf1"
+    tool_or_model: "OpenAI GPT Image"
+    license: "Original-Author"
+    commercial_use: true
+    eu_valid: true
+    output_owner: "Project Author"
+    attribution: "None"
+    redistributable_public_repo: true
+    prompt: "Approved standalone low-poly 3D prop lookdev render on neutral 50% mid-gray studio backdrop (see docs/design/art-direction.md)"
+    date: "2026-12-19"
+    approved_by: "Paul"

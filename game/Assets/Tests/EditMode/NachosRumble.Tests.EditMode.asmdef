@@ -5,6 +5,7 @@
     "UnityEngine.TestRunner",
     "UnityEditor.TestRunner",
     "NachosRumble.Core",
+    "NachosRumble.Simulation",
     "NachosRumble.Bootstrap",
     "NachosRumble.Editor"
   ],

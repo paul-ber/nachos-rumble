@@ -1,29 +1,71 @@
 # Nachos Rumble 2
 
-**Gate 1 approved on 2026-12-12.** Phase 3 design is in progress. Gameplay waits for Gate 2. See the [decision record](00-intent/gate-1-packet.md), [vision](00-intent/vision.md) and [source audit](research/old-project-audit.md).
+**Gate 2 is approved. Art direction, 4 launch maps, 6 character turnarounds, and the 3D asset pipeline are locked.** Development now targets a clean **single-map vertical slice (`Barrio Doble`)** on protected `main` with a fast-forward `release` branch.
 
 ## Completed
 
-- Phase 0 scaffolding includes Unity editor scripts, assembly definitions, hooks, command wrappers, CI and release workflows. The public repo is under the approved personal account.
-- Phase 1 produced the [direction study](research/game-direction.md), [feel research](research/feel-references.md), [tool evaluations](research/tooling.md), [review](research/red-team-review.md), [cost audit](research/license-cost-audit.md) and [12 ADRs](adr/).
-- Paul confirmed his GitHub noreply identity, the public repository name and no project LICENSE. Fourteen original FBXs have owner approval and [manifest entries](../assets/manifest.yaml). No old source code or third-party animation pack was imported.
-- M1 includes both cameras and twelve choices. Target 120 FPS on a mid-range desktop and 240 FPS as a stretch goal. Both use native 1080p. Casting is deferred.
+- **Repository & Branching:** Protected `main` (pull requests required, repo admin bypass enabled) plus fast-forward `release` branch (`develop` retired). Release manifest, release notes workflow (`#10`), local git identity hooks, Gitleaks, CSharpier, and Git LFS manifest checks are active.
+- **Architecture & Planning:** Approved [Gate 1 vision](00-intent/vision.md), [12 ADRs](adr/), [Gate 2 design packet](design/gate-2-packet.md), [roadmap](roadmap.md), and [task backlog](backlog-index.md).
+- **Engine-Free Core Simulation (Merged on `main`):**
+  - Assembly boundaries (`Simulation`, `Presentation`, `Net`) with static dependency checks (`#3`).
+  - Deterministic 60 Hz `SimulationClock` with frame-rate replay tests (`#4`).
+  - Deterministic `PlayerMovement` covering run, sprint, crouch, air steering, jump buffer, and ledge grace (`#6`).
+- **Visual Direction & Concept Pack (Locked):**
+  - Frozen Mexican hillside favela low-poly art bible: [`docs/design/art-direction.md`](design/art-direction.md).
+  - Four CoD-inspired multi-level arenas (`Barrio Doble`, `Mirador Mezcal`, `El Barco Dorado`, `Mercado Puerto`) with vistas and top-down tactical radar plans: [`docs/design/maps.md`](design/maps.md).
+  - Six approved fighter 7-view turnarounds (`00_male_sombrero` through `05_runner`): [`docs/design/characters.md`](design/characters.md).
+  - EU-compliant RTX 5070 ComfyUI + Blender `5.2 LTS` 3D pipeline: [`docs/design/3d-asset-pipeline.md`](design/3d-asset-pipeline.md).
+  - Twenty-two curated local agent skills installed under `.agents/skills/` (documented in [`.agents/skills/UPSTREAM_SKILLS.md`](../.agents/skills/UPSTREAM_SKILLS.md)).
+  - Sixty approved concept PNGs committed under `assets-src/concept-art/` (Git LFS + [`assets/manifest.yaml`](../assets/manifest.yaml)).
 
-## Verification and blockers
+## Open Draft PRs (Blocked on First Mac Unity Import)
 
-| Check | State | Evidence |
+| PR | Scope | Status |
 | --- | --- | --- |
-| FBX preservation | Passed | 3,604 arrays matched the read-only originals after sanitization. The palette is separate and remains excluded. |
-| Pre-bootstrap checks | Passed | Local lint in the existing pre-import mode, owner identity, and negative tests for raw Git blobs and mismatched LFS hashes. |
-| Strict hygiene | Failed | 45 files or folders await Unity-generated metadata. Keep the strict CI check. |
-| Editor, MCP, tests, builds and performance | Blocked | No editor or GPU on the Linux ARM64 host. The Mac specifications were supplied privately. |
-| Live Unity jobs | Blocked | No Unity secrets configured at inspection. |
-| Voice quality | Inconclusive | No takes auditioned. |
+| `#5` (`feat/editor-bootstrap`) | Mac Unity 6.7 setup script, `Microsoft.Unity.Analyzers` pin, `.meta` bootstrap | Open draft on `main` (needs live Mac Unity import verification) |
+| `#2` (`feat/ci-bootstrap`) | Fast-tier CI, Unity CI, CodeQL, draft release workflow | Open draft on `main` (needs `.meta` files from `#5` and Unity CI secrets; workflows also need `develop` -> `main` update) |
 
-## Needs Paul
+Superseded Plaza Sprint prototype PRs (`#7`, `#9`) are closed.
 
-Unity Hub sign-in and Personal activation on the Mac, then the Unity CI secrets in GitHub. Do not paste credentials in chat. Run the [bootstrap procedure](../README.md) on the Mac, generate real metadata and the bootstrap scene, and verify the editor and MCP before treating Phase 0 as complete.
+## Next Vertical-Slice Milestones (`Barrio Doble`)
 
-## Publishing status
+Run two parallel tracks to reach a playable, dressed vertical slice of Map 1 before scaling to Maps 2 to 4:
 
-GitHub rejected the initial branch update because the personal CLI lacks workflow permission. The four Actions files are held locally for a separate commit. Hosted checks and branch rules are pending.
+1. **Track A (Unity Gameplay on Mac):**
+   - Run `./scripts/bootstrap-unity-project` on macOS with Unity 6.7 LTS (`6000.7.0f1`) so Unity generates deterministic `.meta` files and `Bootstrap.unity`.
+   - Build a metric graybox of **`Barrio Doble`** from [`plan01_barrio_doble_nuketown.png`](../assets-src/concept-art/maps/plan01_barrio_doble_nuketown.png) (`45m x 32m`, `3m` floors, `1.1m` street cover, Level 2 balconies and skybridge, Level 3 roofs).
+   - Playtest movement, over-the-shoulder third-person and first-person cameras, basic hitscan shooting, and bots in graybox before final art dressing.
+2. **Track B (3D Assets on Windows RTX 5070 PC + Blender `5.2 LTS`):**
+   - Pilot 1 prop end-to-end: `prop01_favela_pickup_truck.png` -> ComfyUI 3D + PBR -> Blender low-poly cleanup -> Unity scale check.
+   - Batch the next 3 approved hero props (`market_stall`, `mezcal_barrel_cover`, `container_with_ramp`).
+   - Pilot 2 playable fighters: `00_male_sombrero` then `02_catrina` (ComfyUI 3D -> Blender cleanup + Rigify Unity Humanoid rig).
+   - Script the reusable **Favela Modular Building Kit** in headless Blender Python (stucco walls, arches, stairs, balconies, striped awnings, flagstone trimsheets).
+3. **Dress and Scale:**
+   - Replace `Barrio Doble` graybox blocks with the modular kit, 4 hero props, and URP golden sun / cool indigo shadow / canyon haze lighting matching `map01`.
+   - Reuse the validated kit to build `Mirador Mezcal`, `El Barco Dorado`, and `Mercado Puerto`, then wire online multiplayer (`Netcode for GameObjects` + Relay).
+
+## Needs Owner Action
+
+1. Activate Unity 6.7 LTS Personal on macOS and run `./scripts/setup-mac.sh` + `./scripts/verify-bootstrap` on PR `#5` (`feat/editor-bootstrap`) to generate and verify initial `.meta` files.
+2. Optionally configure `UNITY_LICENSE`, `UNITY_EMAIL`, and `UNITY_PASSWORD` in GitHub Actions secrets before finalizing PR `#2` (`feat/ci-bootstrap`).
+
+## Sources
+
+- [`docs/00-intent/gate-1-packet.md`](00-intent/gate-1-packet.md)
+- [`docs/design/gate-2-packet.md`](design/gate-2-packet.md)
+- [`docs/design/art-direction.md`](design/art-direction.md)
+- [`docs/design/maps.md`](design/maps.md)
+- [`docs/design/characters.md`](design/characters.md)
+- [`docs/design/3d-asset-pipeline.md`](design/3d-asset-pipeline.md)
+
+## Assumptions
+
+- Initial Unity `.meta` generation runs on macOS Apple Silicon; bulk AI 3D mesh generation runs on the Windows RTX 5070 PC.
+
+## Open Questions
+
+- Exact URP lighting values and spawn mask count for `Barrio Doble` will be locked during the first playable Mac graybox test.
+
+## Confidence
+
+High (95%) for repository state, locked visual targets, and license hygiene. Live Unity Editor import and rendered frame rates remain to be measured on macOS.
